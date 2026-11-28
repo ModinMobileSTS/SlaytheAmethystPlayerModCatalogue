@@ -843,6 +843,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`0.0.6`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/simplemap/Simple%20Map%20%E5%B4%A9%E5%9D%A0%E5%9C%B0%E5%9B%BE%E9%80%82%E9%85%8D-apricityx/amethyst.ai.patch.simplemap.patch-1794147939680-fdaa0bbe.jar)
 
+### 横版地图紫音兼容
+
+修复 Simple Map 横版地图与紫音模组地图界面的冲突：重算紫音连线所需的坐标/长度/角度并在打开地图时再校正，节点连线恢复正常；横版模式下把紫音的上窄下宽透视投影换成与矩形横版布局一致的平投影，避免最下方节点跑出屏幕，并让 Boss 连线指向右端 Boss 图标；在横版 Boss 位置补绘 Boss 图标，并在原版点击判定前对齐判定区与悬停状态，使 Boss 可悬停可点击。
+
+- **补丁版本**：`1.2.0`
+- **作者**：Yemingxi
+- **适用版本**：`0.0.6`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/simplemap/%E6%A8%AA%E7%89%88%E5%9C%B0%E5%9B%BE%E7%B4%AB%E9%9F%B3%E5%85%BC%E5%AE%B9-Yemingxi/amethyst.ai.patch.simplemap.patch-1795885421497-720a8c5d.jar)
+
 ---
 
 ## skulmod
