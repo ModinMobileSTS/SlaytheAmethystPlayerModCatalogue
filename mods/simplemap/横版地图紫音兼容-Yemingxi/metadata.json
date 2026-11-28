@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "横版地图紫音兼容",
+  "description": "修复 Simple Map 横版地图与紫音模组地图界面的冲突：重算紫音连线所需的坐标/长度/角度并在打开地图时再校正，节点连线恢复正常；横版模式下把紫音的上窄下宽透视投影换成与矩形横版布局一致的平投影，避免最下方节点跑出屏幕，并让 Boss 连线指向右端 Boss 图标；在横版 Boss 位置补绘 Boss 图标，并在原版点击判定前对齐判定区与悬停状态，使 Boss 可悬停可点击。",
+  "version": "1.2.0",
+  "author": {
+    "name": "Yemingxi",
+    "email": "3051431326@qq.com"
+  },
+  "target": {
+    "modId": "simplemap",
+    "versions": [
+      "0.0.6"
+    ]
+  },
+  "jar": "amethyst.ai.patch.simplemap.patch-1795885421497-720a8c5d.jar"
+}
