@@ -142,6 +142,19 @@
 
 ---
 
+## MonsterToElite
+
+### 精英带火化
+
+配合 MonsterToElite（把小怪房全部变成精英房），把所有精英房标记为原版“带火精英”：地图节点显示火焰，进战时获得带火精英的随机强化，并保留翡翠钥匙奖励逻辑。修补了原版对“心脏解锁”开关的限制，未解锁心脏的存档同样能正常带火。
+
+- **补丁版本**：`1.0.1`
+- **作者**：Gingai
+- **适用版本**：`1.0.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/MonsterToElite/%E7%B2%BE%E8%8B%B1%E5%B8%A6%E7%81%AB%E5%8C%96-Gingai/amethyst.ai.patch.monstertoelite.patch-1795936251753-b9e6ac0b.jar)
+
+---
+
 ## PickAllBossRelics
 
 ### Pick All Boss Relics 修复
