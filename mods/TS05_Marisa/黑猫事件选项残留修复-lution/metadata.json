@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "黑猫事件选项残留修复",
+  "description": "修复黑猫事件重掷后选项残留：魔理沙模组在 AbstractDungeon.getEvent 之后丢弃已构造的事件（黑猫/蘑菇事件）并重抽，被丢弃实例已写入全局静态 RoomEventDialog.optionList 的选项按钮不会被撤销，导致真正事件的房间里同时出现猫事件选项、且真正事件的选项因共享列表长度参与坐标计算而错位跑出屏幕。补丁在每次抽取事件前清空残留选项，并在图像类事件房间入场后清空房间对话列表、纠正共享事件类型为 IMAGE。",
+  "version": "1.0.0",
+  "author": {
+    "name": "lution",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "TS05_Marisa",
+    "workshopId": "1614104912",
+    "versions": [
+      "0.15.4"
+    ]
+  },
+  "jar": "amethyst.ai.patch.ts05_marisa.patch-1796046315960-4d559d9d.jar"
+}
