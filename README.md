@@ -44,15 +44,6 @@
 
 ## DNKmod
 
-### DNKmod 中文汉化
-
-将 DNKmod 界面上的英文文本替换为中文：模组配置面板的开关标签（初始生命值/初始金币/初始能量/药水槽上限/初始随机药水/初始随机遗物/手牌上限/启用随从/启用坦克随从）、主菜单模组徽章的悬停简介，以及随从名称（随从/坦克随从）与其技能提示（攻击、防御、嘲讽及对应说明）。只替换显示文本，不改变任何数值和逻辑。
-
-- **补丁版本**：`1.0.0`
-- **作者**：枫陵
-- **适用版本**：`2.3.0`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/DNKmod/DNKmod%20%E4%B8%AD%E6%96%87%E6%B1%89%E5%8C%96-%E6%9E%AB%E9%99%B5/amethyst.ai.patch.dnkmod.patch-1793374002735-342aafcd.jar)
-
 ### DNKmod 汉化与金币倍率
 
 保留 DNKmod 界面汉化（配置面板开关标签、模组徽章悬停简介、随从名称与技能提示），并在 DNKmod 配置面板新增“金币倍率”滑块（1\~100 倍，默认 1 倍，数值保存在本补丁独立配置文件中）。倍率作用于战斗（普通/精英/Boss，以及战斗事件）掉落的金币奖励，奖励卡片显示的数字与实际获得的金币一致。
@@ -502,15 +493,6 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ## card\-forge
 
-### Card Forge 汉化
-
-将 Card Forge 的三个遗物（灼热之火、雷神之锤、众神之砧）的遗物名、遗物描述、风味文本以及选卡界面的提示文字汉化为中文，仅在游戏语言为中文时生效；顺带修正「雷神之锤」英文名中多余的重复空格。
-
-- **补丁版本**：`1.0.1`
-- **作者**：dhdkfkfkf
-- **适用版本**：`1.4`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/card-forge/Card%20Forge%20%E6%B1%89%E5%8C%96-dhdkfkfkf/amethyst.ai.patch.card-forge.patch-1794619003678-3033c233.jar)
-
 ### Card Forge 汉化与铸卡界面
 
 为 Card Forge 提供中文汉化（遗物名、风味文字、描述、选卡提示），并重写雷神之锤的铸卡界面：卡牌固定格位不再抖动，可按角色卡包筛选（默认当前角色），右侧竖条可长按拖动、两端 ▲▼ 翻页；已移除搜索输入功能。
@@ -519,15 +501,6 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 - **作者**：dhdkfkfkf
 - **适用版本**：`1.4`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/card-forge/Card%20Forge%20%E6%B1%89%E5%8C%96%E4%B8%8E%E9%93%B8%E5%8D%A1%E7%95%8C%E9%9D%A2-dhdkfkfkf/amethyst.ai.patch.card-forge.patch-1794619003678-3033c233.jar)
-
-### Card Forge 汉化与铸卡筛选
-
-Card Forge 中文汉化，并重写雷神之锤的选卡界面：固定格位消除抖动、按角色卡包筛选（默认当前角色）、卡名搜索。右上角显示“输入中… / 搜索：xx”；右侧竖条可点轨道跳转、按住滑块拖动、两端 ▲/▼ 翻一屏。键盘预览横条由加载器绘制，游戏内只负责接收输入法与显示文本。
-
-- **补丁版本**：`1.5.1`
-- **作者**：dhdkfkfkf
-- **适用版本**：`1.4`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/card-forge/Card%20Forge%20%E6%B1%89%E5%8C%96%E4%B8%8E%E9%93%B8%E5%8D%A1%E7%AD%9B%E9%80%89-dhdkfkfkf/amethyst.ai.patch.card-forge.patch-1794619003678-3033c233.jar)
 
 ---
 
@@ -582,46 +555,6 @@ Card Forge 中文汉化，并重写雷神之锤的选卡界面：固定格位消
 - **作者**：yanx
 - **适用版本**：`1.1.0`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/com.dsaita.NavSys/NavSys%20%E4%BC%98%E9%80%89%E8%B7%AF%E7%BA%BF-yanx/amethyst.ai.patch.com.dsaita.navsys.patch-1794815217126-ed53f487.jar)
-
-### NavSys 路线面板修复
-
-把 NavSys 设置全部移入模组列表的 Config 页面，并清理地图上的多余按钮。配置页用 BaseMod EasyConfigPanel（与其它补丁同款开关/滑条控件）：显示左侧路线列表（默认关）、显示安全路线（金线）、显示激进路线（红线）、标记模式、安全线与激进线的 RGB 三个 0\-255 滑条；改动即时写入 SpireConfig，开局时也按存档值加载。地图上不再显示 \[M\]/\[S\]/\[C\] 文字按钮，左侧面板默认关闭。两条路线经过的图标外围新增一圈半透明小黑点作为阴影环，图标更有立体感。同时保留：按 RouteSuggest 权重计算安全/激进最优路线并绘制金红双线（激进先画、安全在上）；路线枚举异常（改深度优先）；离开地图屏后 4x 缩放不还原；当前节点为空时空指针；面板行热区错位与分辨率变化失效；同构成不同路线被去重丢弃；compareTo 与 equals 不一致；ShapeRenderer 未释放；clearCurrentAct 清空其他章节标记；损坏标记数据导致每帧解析异常。
-
-- **补丁版本**：`1.4.0`
-- **作者**：yanx
-- **适用版本**：`1.1.0`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/com.dsaita.NavSys/NavSys%20%E8%B7%AF%E7%BA%BF%E9%9D%A2%E6%9D%BF%E4%BF%AE%E5%A4%8D-yanx/amethyst.ai.patch.com.dsaita.navsys.patch-1794815217126-ed53f487.jar)
-
----
-
-## downfall
-
-### 崩坠史莱姆凝滞能量球等栏位bug修复
-
-修复 Downfall 内置 Slimebound 的废料史莱姆球（ScrapOozeSlime）在球还没渲染出特效就被唤起时，cleanUpVFX 对空特效对象调用 finish\(\) 造成的空指针闪退；同一处缺陷也存在于冠军史莱姆球（ChampSlime），一并修复。补丁给这两个方法加了空值保护：特效对象不存在时跳过清理（已存在的特效照常结束），从而不再抛异常；Downfall 中同类写法（CultistSlime / SlowingSlime）已有判空，未做改动。
-
-- **补丁版本**：`1.0.0`
-- **作者**：dtl
-- **适用版本**：`6.0.20`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E5%B4%A9%E5%9D%A0%E5%8F%B2%E8%8E%B1%E5%A7%86%E5%87%9D%E6%BB%9E%E8%83%BD%E9%87%8F%E7%90%83%E7%AD%89%E6%A0%8F%E4%BD%8Dbug%E4%BF%AE%E5%A4%8D-dtl/amethyst.ai.patch.downfall.patch-1794848217678-de4538b6.jar)
-
-### 崩坠联机兼容修复
-
-修复联机游玩崩坠（Downfall）时的三个问题：1\) 大厅勾选“崩坠地图”后地图不翻转、不进入崩坠流程：在开局与地图生成前把大厅设置（勾选框或自定义模组“崩坠”）同步到 Downfall 的 evilMode，绕过被汉化补丁替换掉的大厅出发按钮；2\) 翻转地图节点错位：地图生成结束时检测联机模组的节点抖动同步是否覆盖了 Downfall 给节点加的 400\*scale 上移量，被覆盖则补回并重建连线点阵；3\) 逃跑商人血量错乱与心脏商店看不到队友/无法交易：商人改用“剩余血量比例”在两个客户端间保持一致，保留崩坠“残血继承”的反制玩法，避免 400/800、0 血开打；商店与篝火中把“同一地图格子”队友的房间阶段编号对齐到本地（崩坠心脏商店会让编号多加，导致先到与后到两台机器编号不一致），使队友人物与交易名单恢复，坐标、幕、幕内计数一概不改、战斗不生效。
-
-- **补丁版本**：`1.4.0`
-- **作者**：dtl
-- **适用版本**：`6.0.20`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E5%B4%A9%E5%9D%A0%E8%81%94%E6%9C%BA%E5%85%BC%E5%AE%B9%E4%BF%AE%E5%A4%8D-dtl/amethyst.ai.patch.downfall.patch-1795097180731-e8e73565.jar)
-
-### 崩坠遗物扩展
-
-联机自定义房间的初始遗物「智械指令分支\-编译」：每完成一次方法编译获得 3 点格挡，格挡不受次数限制；每完成 3 次编译额外回复 1 点生命，每场战斗最多回复 3 次，战斗中右下角数字显示剩余回血次数，生命已满时不消耗次数。与「知识库」「前世记忆」一样保留房间配置选项，不进入随机遗物池；「知识库」在有选牌奖励的战斗胜利后额外提供一组青铜人偶选牌，「前世记忆」在编码与打出方法时分别给予 1 点和 3 点活力。保留「巫师长袍」。
-
-- **补丁版本**：`1.5.0`
-- **作者**：dtl
-- **适用版本**：`6.0.20`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E5%B4%A9%E5%9D%A0%E9%81%97%E7%89%A9%E6%89%A9%E5%B1%95-dtl/amethyst.ai.patch.downfall.patch-1794932358720-f7f767a3.jar)
 
 ---
 
@@ -938,15 +871,6 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **作者**：apricityx
 - **适用版本**：`6.4.20`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/spireTogether/Skindex%E5%85%A8%E7%9A%AE%E8%82%A4%E8%A7%A3%E9%94%81-apricityx/amethyst.ai.patch.spiretogether.patch-1794016797685-8cfa4e44.jar)
-
-### 联机尖塔·崩坠与地精修复
-
-合并三个联机补丁：修复崩坠开关、读档、地图点位和心脏开场初始遗物及荒疫漏发；防止提前结算误判地精小队未登场成员阵亡；地精大块头按参战人数累计全队技能牌，保留原版力量增幅。
-
-- **补丁版本**：`2.0.0`
-- **作者**：dtl
-- **适用版本**：`6.4.20`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/spireTogether/%E8%81%94%E6%9C%BA%E5%B0%96%E5%A1%94%C2%B7%E5%B4%A9%E5%9D%A0%E4%B8%8E%E5%9C%B0%E7%B2%BE%E4%BF%AE%E5%A4%8D-dtl/amethyst.ai.patch.spiretogether.patch-1795344223517-5793bf3f.jar)
 
 ---
 
