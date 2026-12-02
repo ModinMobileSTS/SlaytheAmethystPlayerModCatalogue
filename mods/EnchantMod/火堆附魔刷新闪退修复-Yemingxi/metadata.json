@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "火堆附魔刷新闪退修复",
+  "description": "修复营火附魔在刷新货架后再点附魔时闪退（AbstractDungeon.update 遍历效果列表时抛 ConcurrentModificationException）：把 CampfireEnchantEffect 的结算逻辑（扣金币触发遗物钩子、附加附魔触发卡牌修改器钩子、开关选牌与营火界面）从效果列表遍历中移到遍历结束后统一执行；营火「附魔」按钮改为通过 effectsQueue 入队效果，不再直接写 effectList。",
+  "version": "0.1.1",
+  "author": {
+    "name": "Yemingxi",
+    "email": "3051431326@qq.com"
+  },
+  "target": {
+    "modId": "EnchantMod",
+    "workshopId": "3836690046",
+    "versions": [
+      "2.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.enchantmod.patch-1796189903487-118b2a6c.jar"
+}
