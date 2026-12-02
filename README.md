@@ -711,6 +711,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## loadout
+
+### Loadout模组卡牌打补丁修复
+
+修复 Loadout 对 mod 卡牌动态打补丁时异常被吞、日志刷出数千条 Error patching 的问题：前缀接管 CardClassPatcher\.run，构造器/upgrade/头像三步各自容错；upgrade 与 getPortraitImage 改为沿继承链查找（不再只用 getDeclaredMethod）；头像插入改为空值安全；真实异常带堆栈输出并打印每批统计。
+
+- **补丁版本**：`0.1.1`
+- **作者**：Yemingxi
+- **适用版本**：`1.2.4`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/Loadout%E6%A8%A1%E7%BB%84%E5%8D%A1%E7%89%8C%E6%89%93%E8%A1%A5%E4%B8%81%E4%BF%AE%E5%A4%8D-Yemingxi/amethyst.ai.patch.loadout.patch-1796187657936-f4a127cb.jar)
+
+---
+
 ## morerelics
 
 ### More Relics 简体中文汉化
