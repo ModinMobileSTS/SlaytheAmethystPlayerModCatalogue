@@ -55,6 +55,19 @@
 
 ---
 
+## EnchantMod
+
+### 火堆附魔刷新闪退修复
+
+修复营火附魔在刷新货架后再点附魔时闪退（AbstractDungeon\.update 遍历效果列表时抛 ConcurrentModificationException）：把 CampfireEnchantEffect 的结算逻辑（扣金币触发遗物钩子、附加附魔触发卡牌修改器钩子、开关选牌与营火界面）从效果列表遍历中移到遍历结束后统一执行；营火「附魔」按钮改为通过 effectsQueue 入队效果，不再直接写 effectList。
+
+- **补丁版本**：`0.1.1`
+- **作者**：Yemingxi
+- **适用版本**：`2.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/EnchantMod/%E7%81%AB%E5%A0%86%E9%99%84%E9%AD%94%E5%88%B7%E6%96%B0%E9%97%AA%E9%80%80%E4%BF%AE%E5%A4%8D-Yemingxi/amethyst.ai.patch.enchantmod.patch-1796189903487-118b2a6c.jar)
+
+---
+
 ## FlamingIronclad
 
 ### FlamingIronclad 简体中文翻译
