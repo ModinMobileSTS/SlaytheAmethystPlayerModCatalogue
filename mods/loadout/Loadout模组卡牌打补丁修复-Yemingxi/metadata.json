@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Loadout模组卡牌打补丁修复",
+  "description": "修复 Loadout 对 mod 卡牌动态打补丁时异常被吞、日志刷出数千条 Error patching 的问题：前缀接管 CardClassPatcher.run，构造器/upgrade/头像三步各自容错；upgrade 与 getPortraitImage 改为沿继承链查找（不再只用 getDeclaredMethod）；头像插入改为空值安全；真实异常带堆栈输出并打印每批统计。",
+  "version": "0.1.1",
+  "author": {
+    "name": "Yemingxi",
+    "email": "3051431326@qq.com"
+  },
+  "target": {
+    "modId": "loadout",
+    "workshopId": "2814267979",
+    "versions": [
+      "1.2.4"
+    ]
+  },
+  "jar": "amethyst.ai.patch.loadout.patch-1796187657936-f4a127cb.jar"
+}
