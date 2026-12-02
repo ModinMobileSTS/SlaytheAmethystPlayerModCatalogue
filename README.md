@@ -491,6 +491,19 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ---
 
+## buffinspect
+
+### Buff面板拖动滚动
+
+为 Buff 详情面板补上手机端操作：在面板列表区域按住并上下拖动即可滚动，拖动距离按行高换算成滚动行数；右上角提示文本改为「拖动或滚轮滚动 · 点面板外关闭」。原有滚轮滚动、点击外部/ESC/右键关闭与关闭按钮逻辑保持不变。
+
+- **补丁版本**：`1.0.0`
+- **作者**：Yemingxi
+- **适用版本**：`1.0.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/buffinspect/Buff%E9%9D%A2%E6%9D%BF%E6%8B%96%E5%8A%A8%E6%BB%9A%E5%8A%A8-Yemingxi/amethyst.ai.patch.buffinspect.patch-1796192219639-b8a5b7e0.jar)
+
+---
+
 ## bundle\_of\_content
 
 ### Bundle Of Content 中文本地化补全
