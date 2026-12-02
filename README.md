@@ -107,6 +107,19 @@
 
 ---
 
+## HextechRelics
+
+### PowerShield空指针崩溃修复
+
+修复 HextechRelics 遗物 PowerShield 在房间重启后 currRoom 为空时报空指针、把异常抛到渲染线程导致游戏直接退出的问题：为 PowerShield\.update 加空值守卫（房间状态不完整时跳过该方法）；并让 AbstractDungeon\.getCurrRoom 在 currMapNode 为空时返回 null 而不是抛异常，使其它遗物/模组的判空写法能生效。
+
+- **补丁版本**：`0.1.0`
+- **作者**：Yemingxi
+- **适用版本**：`0.0.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/HextechRelics/PowerShield%E7%A9%BA%E6%8C%87%E9%92%88%E5%B4%A9%E6%BA%83%E4%BF%AE%E5%A4%8D-Yemingxi/amethyst.ai.patch.hextechrelics.patch-1796186583902-0690a47d.jar)
+
+---
+
 ## HighwaymanMod
 
 ### Highwayman 简体中文汉化
