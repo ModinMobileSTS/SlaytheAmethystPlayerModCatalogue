@@ -517,6 +517,19 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ---
 
+## bundle\_of\_energy
+
+### Bundle Of Energy 汉化
+
+为 Bundle Of Energy 提供简体中文文本：56 件遗物的名称/简介/风味文本、诅咒牌“皮革鞭”、能力“反活力/能量流失”、3 个创作者关键词说明，以及模组简介。仅在游戏语言为简体中文时覆盖原英文文本，其他语言保持原样。
+
+- **补丁版本**：`1.0.1`
+- **作者**：csc001
+- **适用版本**：`2.2.3`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/bundle_of_energy/Bundle%20Of%20Energy%20%E6%B1%89%E5%8C%96-csc001/amethyst.ai.patch.bundle_of_energy.patch-1795259270750-ee371f64.jar)
+
+---
+
 ## bundle\_of\_food
 
 ### Bundle Of Food 遗物无法选中修复
