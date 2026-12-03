@@ -6,16 +6,13 @@ import java.util.List;
 import wizardrobe.GemRules;
 import wizardrobe.relics.HolePuncher;
 
-/** Campfire Auction exclusive lot: 30% chance per auction to offer the Hole Puncher relic. */
+/** Campfire Auction exclusive lot: always offer Hole Puncher while the custom modifier is enabled. */
 public final class AuctionExclusivePatch {
-    private static final float CHANCE = 0.3f;
-
     private AuctionExclusivePatch() {
     }
 
     public static List<?> addExclusive(List<?> __result) {
-        if (!(GemRules.auctionLoaded() && GemRules.enabled(GemRules.AUCTION) && AbstractDungeon.player != null
-                && AbstractDungeon.eventRng != null && AbstractDungeon.eventRng.randomBoolean(CHANCE))) {
+        if (!(GemRules.auctionLoaded() && GemRules.enabled(GemRules.AUCTION) && AbstractDungeon.player != null)) {
             return __result;
         }
         return AuctionExclusivePatch.appendLot(__result);

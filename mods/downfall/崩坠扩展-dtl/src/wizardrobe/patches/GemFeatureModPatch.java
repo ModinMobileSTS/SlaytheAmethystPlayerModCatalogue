@@ -19,7 +19,7 @@ public final class GemFeatureModPatch {
             return SpireReturn.Return(new AbstractDailyMod(id, "第七层女主人的怒火", "使用镶嵌宝石的牌时，随机获得1层虚弱、易伤或脆弱。", "cursed_run.png", false));
         }
         if (GemRules.AUCTION.equals(id)) {
-            return SpireReturn.Return(new AbstractDailyMod(id, "篝火拍卖会独家拍卖", "每次参加篝火拍卖会，有30%概率出现稀有遗物：打孔器。", "heirloom.png", true));
+            return SpireReturn.Return(new AbstractDailyMod(id, "篝火拍卖会独家拍卖", "每次参加篝火拍卖会将出现稀有遗物-打孔器。", "heirloom.png", true));
         }
         return SpireReturn.Continue();
     }
