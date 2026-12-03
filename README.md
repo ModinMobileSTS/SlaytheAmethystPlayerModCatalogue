@@ -597,6 +597,19 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ---
 
+## downfall
+
+### 崩坠扩展
+
+重建崩坠扩展，保留六种遗物、打孔镶嵌防护、战后选牌奖励、怒火与独家拍卖。宝石猎人改为无宝石伤害−30%、有宝石＋30%，在力量等修正后按7/10或13/10计算并向上取整，覆盖单体、群体和手牌显示，排除联机玩家目标；加入伤害回归自检，前世记忆损坏图标改用Downfall瓶装代码图标。
+
+- **补丁版本**：`1.9.2`
+- **作者**：dtl
+- **适用版本**：`6.0.20`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E5%B4%A9%E5%9D%A0%E6%89%A9%E5%B1%95-dtl/amethyst.ai.patch.downfall.patch-1796290165565-2e03f51b.jar)
+
+---
+
 ## estaliaspire1
 
 ### 艾斯塔利亚修复补丁
