@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Bundle Of Energy 汉化",
+  "description": "为 Bundle Of Energy 提供简体中文文本：56 件遗物的名称/简介/风味文本、诅咒牌“皮革鞭”、能力“反活力/能量流失”、3 个创作者关键词说明，以及模组简介。仅在游戏语言为简体中文时覆盖原英文文本，其他语言保持原样。",
+  "version": "1.0.1",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "bundle_of_energy",
+    "workshopId": "3437163868",
+    "versions": [
+      "2.2.3"
+    ]
+  },
+  "jar": "amethyst.ai.patch.bundle_of_energy.patch-1795259270750-ee371f64.jar"
+}
