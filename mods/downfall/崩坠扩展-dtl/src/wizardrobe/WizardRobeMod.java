@@ -30,13 +30,15 @@ import wizardrobe.relics.WizardRobe;
 @SpireInitializer
 public class WizardRobeMod implements EditStringsSubscriber, EditRelicsSubscriber, OnStartBattleSubscriber,
         PostDungeonUpdateSubscriber, PostInitializeSubscriber, AddCustomModeModsSubscriber, OnCardUseSubscriber,
-        basemod.interfaces.PostUpdateSubscriber {
+        basemod.interfaces.PostUpdateSubscriber, basemod.interfaces.PreDungeonUpdateSubscriber,
+        basemod.interfaces.PreStartGameSubscriber {
     public static final String MOD_ID = "wizardrobe";
     private static final int REPAIR_INTERVAL_FRAMES = 60;
     private int repairFrame = 0;
 
     public WizardRobeMod() {
         BaseMod.subscribe(this);
+        BaseMod.addSaveField(makeID("StartingRelicQueue"), StartingRelicQueue.INSTANCE);
     }
 
     public static void initialize() {
@@ -60,11 +62,24 @@ public class WizardRobeMod implements EditStringsSubscriber, EditRelicsSubscribe
     @Override
     public void receivePostUpdate() {
         DamageRegressionChecks.onUpdate();
+        InteractionRegressionChecks.onUpdate();
     }
 
     @Override
     public void receivePostInitialize() {
         SocketSafetyChecks.run();
+    }
+
+    @Override
+    public void receivePreStartGame() {
+        StartingRelicQueue.reset();
+        GunSelectionSafety.reset();
+    }
+
+    @Override
+    public void receivePreDungeonUpdate() {
+        StartingRelicQueue.tick();
+        GunSelectionSafety.tick();
     }
 
     @Override

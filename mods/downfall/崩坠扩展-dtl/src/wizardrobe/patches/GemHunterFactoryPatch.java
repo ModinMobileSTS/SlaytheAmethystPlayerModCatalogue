@@ -21,6 +21,21 @@ public final class GemHunterFactoryPatch {
     public static void optionalIntegrations(CtBehavior target) throws Exception {
         ClassPool pool = target.getDeclaringClass().getClassPool();
         if (Loader.isModLoaded("spireTogether")) {
+            CtClass starting = pool.get("spireTogether.patches.StartingItemsPatches");
+            javassist.CtMethod give = starting.getDeclaredMethod("GiveRewards", new CtClass[0]);
+            give.insertBefore("{ wizardrobe.StartingRelicQueue.beginCapture(); }");
+            give.instrument(new javassist.expr.ExprEditor() {
+                @Override public void edit(javassist.expr.MethodCall call) throws javassist.CannotCompileException {
+                    if ("Obtain".equals(call.getMethodName())) {
+                        call.replace("{ if (!wizardrobe.StartingRelicQueue.capture($0)) { $proceed($$); } }");
+                    } else if ("com.megacrit.cardcrawl.characters.AbstractPlayer".equals(call.getClassName())
+                            && "hasRelic".equals(call.getMethodName())) {
+                        // GiveRewards checks globals after startingRelics; deferred relics must count as owned here.
+                        call.replace("{ $_ = $proceed($$) || wizardrobe.StartingRelicQueue.hasQueuedRelic($1); }");
+                    }
+                }
+            });
+            give.insertAfter("{ wizardrobe.StartingRelicQueue.endCapture(); }", true);
             CtClass screen = pool.get("spireTogether.screens.misc.BlightSelectScreen");
             screen.getDeclaredConstructor(new CtClass[]{pool.get("java.util.ArrayList"), pool.get("java.util.ArrayList"), CtClass.intType})
                     .insertBeforeBody("{ wizardrobe.patches.GemHunterLobbyPatch.addOption($1); }");
