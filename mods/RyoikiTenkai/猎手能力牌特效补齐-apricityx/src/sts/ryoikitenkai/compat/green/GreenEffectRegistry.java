@@ -23,8 +23,8 @@ import java.util.WeakHashMap;
  * <p>
  * 所有「派生」特效（在别的特效 {@code update()} 里生成的）都必须走 {@link #queue}。
  * <p>
- * 配色取猎手的绿色系；例外是「精准」的标靶 —— 它取卡面的红白并压暗
- * （详见 {@link AccuracyFx}）。
+ * 配色取猎手的绿色系；「精准」使用原版卡面三刃聚焦的红白锐光。
+ * 其造型与配色见 {@link AccuracyFx}。
  */
 public final class GreenEffectRegistry {
     /** 能力 ID（与 {@code AbstractPower.ID} 完全一致，不是卡牌 ID）。 */
@@ -42,12 +42,10 @@ public final class GreenEffectRegistry {
     private static final Color GREEN = new Color(0.45f, 0.95f, 0.55f, 1.0f);
     private static final Color GREEN_BRIGHT = new Color(0.75f, 1.00f, 0.78f, 1.0f);
 
-    private static final WeakHashMap<AbstractCreature, AccuracyEdgeAuraEffect> ACCURACY_AURAS = new WeakHashMap<>();
-    /** 精准的常驻<b>曲线供能连线</b>（画在手牌之下，永不遮挡卡牌）。 */
-    private static final WeakHashMap<AbstractCreature, AccuracyLinkEffect> ACCURACY_LINKS = new WeakHashMap<>();
+    private static final WeakHashMap<AbstractCreature, AccuracyFocusEffect> ACCURACY_AURAS = new WeakHashMap<>();
     private static final WeakHashMap<AbstractCreature, BladesAuraEffect> BLADES_AURAS = new WeakHashMap<>();
-    private static final WeakHashMap<AbstractCreature, CardFloatAuraEffect> TRADE_AURAS = new WeakHashMap<>();
-    private static final WeakHashMap<AbstractCreature, CardFloatAuraEffect> RETAIN_AURAS = new WeakHashMap<>();
+    private static final WeakHashMap<AbstractCreature, TradeKitEffect> TRADE_AURAS = new WeakHashMap<>();
+    private static final WeakHashMap<AbstractCreature, PlanInkEffect> RETAIN_AURAS = new WeakHashMap<>();
 
     private GreenEffectRegistry() {
     }
@@ -76,8 +74,8 @@ public final class GreenEffectRegistry {
      * 放进 {@code topLevelEffectsQueue}：渲染在手牌与底部 UI <b>之上</b>。
      * <p>
      * <b>谨慎使用</b>：它压在手牌之上，会挡住卡牌。
-     * 「精准」的连线与本补丁的卡框都不走这里 ——
-     * 连线走 {@link #queue}（牌后），卡框由 {@link AccuracyCardRenderPatch} 画在卡牌自己身上。
+     * 「精准」常驻和命中走普通角色层；手牌刃光由
+     * {@link AccuracyCardRenderPatch} 跟随卡牌自身渲染。
      */
     public static void queueTop(AbstractGameEffect effect) {
         if (effect != null) {
@@ -102,16 +100,7 @@ public final class GreenEffectRegistry {
         return power == null ? 1 : Math.max(1, Math.abs(power.amount));
     }
 
-    /**
-     * 「精准」当前层数（0 表示没有这个能力）。
-     * <p>
-     * 本轮标靶上<b>不再画随层数增长的横条</b>，层数只用于两件事：
-     * <ul>
-     *   <li>判断「有没有精准」→ 决定要不要画连线与卡框（§2.9）</li>
-     *   <li>层数很高时让标靶轻微泛亮（{@link AccuracyFx#overdrive}）</li>
-     * </ul>
-     * 仍然<b>不 clamp</b>：叠加多少层都要能读出来。
-     */
+    /** 精准实际层数；0 表示没有能力。用于开关视觉和轻微调节锐光亮度。 */
     static int stacks(AbstractCreature owner) {
         if (owner == null || owner.powers == null) {
             return 0;
@@ -127,52 +116,27 @@ public final class GreenEffectRegistry {
 
     // ---------------- 常驻光效 ----------------
 
-    /**
-     * 精准的常驻：<b>左侧的红白标靶</b> + <b>常驻曲线供能连线</b>。
-     * <pre>
-     *   标靶        → {@link #queue}（角色层）
-     *   曲线连线    → {@link #queue}（角色层 / 手牌之下）：永不遮挡卡牌
-     *   卡牌附魔框  → 不在任何队列里，由 {@link AccuracyCardRenderPatch}
-     *                 在卡牌自己的渲染流程里画（沿用原版发光的参数）
-     * </pre>
-     */
+    /** 精准：身侧三道红白刃光汇入一枚锐点，叠加复用实例。 */
     public static void startAccuracy(AbstractCreature owner) {
-        if (owner == null || !isOn(ACCURACY_CARD)) {
-            return;
-        }
-        stopAccuracy(owner);
-        AccuracyEdgeAuraEffect aura = new AccuracyEdgeAuraEffect(owner);
+        if (owner == null || !isOn(ACCURACY_CARD)) return;
+        AccuracyFocusEffect old = ACCURACY_AURAS.get(owner);
+        if (old != null && !old.isDone && !old.isEnd) return;
+        AccuracyFocusEffect aura = new AccuracyFocusEffect(owner);
         ACCURACY_AURAS.put(owner, aura);
         queue(aura);
-
-        AccuracyLinkEffect link = new AccuracyLinkEffect();
-        ACCURACY_LINKS.put(owner, link);
-        queue(link);
     }
 
     public static void stopAccuracy(AbstractCreature owner) {
-        if (owner == null) {
-            return;
-        }
-        AccuracyEdgeAuraEffect aura = ACCURACY_AURAS.remove(owner);
-        if (aura != null) {
-            aura.isEnd = true;
-        }
-        AccuracyLinkEffect link = ACCURACY_LINKS.remove(owner);
-        if (link != null) {
-            link.isEnd = true;
-        }
+        if (owner == null) return;
+        AccuracyFocusEffect aura = ACCURACY_AURAS.remove(owner);
+        if (aura != null) aura.isEnd = true;
     }
 
-    /** 无限刀刃的常驻：一排匕首悬浮在人物右侧，刃尖朝右。 */
+    /** 无限刀刃：每名角色只维持一条回锋轨道。 */
     public static void startBlades(AbstractCreature owner) {
-        if (owner == null || !isOn(BLADES_CARD)) {
-            return;
-        }
-        BladesAuraEffect old = BLADES_AURAS.remove(owner);
-        if (old != null) {
-            old.isEnd = true;
-        }
+        if (owner == null || !isOn(BLADES_CARD)) return;
+        BladesAuraEffect old = BLADES_AURAS.get(owner);
+        if (old != null && !old.isDone && !old.isEnd) return;
         BladesAuraEffect aura = new BladesAuraEffect(owner);
         BLADES_AURAS.put(owner, aura);
         queue(aura);
@@ -192,11 +156,9 @@ public final class GreenEffectRegistry {
         if (owner == null || !isOn(TRADE_CARD)) {
             return;
         }
-        CardFloatAuraEffect old = TRADE_AURAS.remove(owner);
-        if (old != null) {
-            old.isEnd = true;
-        }
-        CardFloatAuraEffect aura = new CardFloatAuraEffect(owner, true);
+        TradeKitEffect old = TRADE_AURAS.get(owner);
+        if (old != null && !old.isDone && !old.isEnd) return;
+        TradeKitEffect aura = new TradeKitEffect(owner);
         TRADE_AURAS.put(owner, aura);
         queue(aura);
     }
@@ -205,7 +167,7 @@ public final class GreenEffectRegistry {
         if (owner == null) {
             return;
         }
-        CardFloatAuraEffect aura = TRADE_AURAS.remove(owner);
+        TradeKitEffect aura = TRADE_AURAS.remove(owner);
         if (aura != null) {
             aura.isEnd = true;
         }
@@ -215,11 +177,9 @@ public final class GreenEffectRegistry {
         if (owner == null || !isOn(RETAIN_CARD)) {
             return;
         }
-        CardFloatAuraEffect old = RETAIN_AURAS.remove(owner);
-        if (old != null) {
-            old.isEnd = true;
-        }
-        CardFloatAuraEffect aura = new CardFloatAuraEffect(owner, false);
+        PlanInkEffect old = RETAIN_AURAS.get(owner);
+        if (old != null && !old.isDone && !old.isEnd) return;
+        PlanInkEffect aura = new PlanInkEffect(owner);
         RETAIN_AURAS.put(owner, aura);
         queue(aura);
     }
@@ -228,7 +188,7 @@ public final class GreenEffectRegistry {
         if (owner == null) {
             return;
         }
-        CardFloatAuraEffect aura = RETAIN_AURAS.remove(owner);
+        PlanInkEffect aura = RETAIN_AURAS.remove(owner);
         if (aura != null) {
             aura.isEnd = true;
         }
@@ -236,129 +196,47 @@ public final class GreenEffectRegistry {
 
     // ---------------- 施放 ----------------
 
-    /**
-     * 打出「精准」：标靶从人物身上凝出、飞到左侧悬停。
-     * <p>
-     * 原版 {@code Accuracy.use()} 只有一个 {@code ApplyPowerAction}，<b>一个特效都没有</b>。
-     * 施放这一刻能力还没生效，所以只演「这件法器成形了」这个过程，
-     * <b>不演点数</b>（点数由卡牌上的附魔边框表达）。
-     * <b>不补音效</b>：{@code AccuracyPower} 没重写 {@code playApplyPowerSfx}。
-     */
+    /** 先在身侧校准；小刀进入瞄准状态后在目标上显形。 */
     public static void castAccuracy(AbstractCreature owner, AbstractCard card) {
-        if (owner == null || !isOn(ACCURACY_CARD)) {
-            return;
-        }
-        if (card != null) {
-            queue(new CardFlashVfx(card, silent(), false));
-        }
-        queue(new AccuracyCastEffect(owner));
-        if (CardCrawlGame.screenShake != null) {
-            CardCrawlGame.screenShake.shake(
-                    ScreenShake.ShakeIntensity.LOW, ScreenShake.ShakeDur.SHORT, false);
-        }
+        if (owner == null || !isOn(ACCURACY_CARD)) return;
+        if (card != null) queue(new CardFlashVfx(card, AccuracyFx.CRIMSON, false));
+        queue(new AccuracyPrimeEffect(owner));
     }
 
-    /**
-     * 打出「无限刀刃」：匕首坠落地面 → 浮起转向 → 悬停人物右侧。
-     * <p>
-     * 数量：原版施加量恒为 {@code 1}（升级只给 {@code isInnate}），
-     * 而 {@code InfiniteBladesPower.stackPower} 会累加。所以首次打出按 1 层、
-     * 叠加打出按「现有 + 1」层算，再取 {@link BladesFx#count} 的 {@code amount + 2}。
-     */
+    /** 出牌只画开轨笔锋；实体刃由能力常驻负责。 */
     public static void castInfiniteBlades(AbstractCreature owner, AbstractCard card) {
-        if (owner == null || !isOn(BLADES_CARD)) {
-            return;
-        }
-        if (card != null) {
-            queue(new CardFlashVfx(card, silent(), false));
-        }
-        int willBe = Math.max(1, BladesFx.stacks(owner) + 1);
-        int n = MathUtils.clamp(willBe + BladesFx.EXTRA_BLADES, 3, BladesFx.MAX_BLADES);
-        queue(new BladesSummonEffect(owner, n));
-        BladesAuraEffect aura = BLADES_AURAS.get(owner);
-        if (aura != null) {
-            aura.pulse();
-        }
-        if (CardCrawlGame.screenShake != null) {
-            CardCrawlGame.screenShake.shake(
-                    ScreenShake.ShakeIntensity.LOW, ScreenShake.ShakeDur.SHORT, false);
-        }
+        if (owner != null && isOn(BLADES_CARD)) queue(new BladesSummonEffect(owner));
     }
 
-    /** 打出「工具贸易」：绿色卡片轮廓闪光 + 一抽一弃两张卡影 + 胸口一圈。 */
+    /** 首次施加时由能力钩子开匣，叠加则重新展开同一匣。 */
     public static void castToolsOfTheTrade(AbstractCreature owner, AbstractCard card) {
         if (owner == null || !isOn(TRADE_CARD)) {
             return;
         }
-        float cx = BodyFx.centerX(owner);
-        float gy = BodyFx.groundY(owner);
-        float hw = BodyFx.halfWidth(owner);
-        float h = BodyFx.height(owner);
-        float chest = BodyFx.chestY(owner);
-
-        if (card != null) {
-            queue(new CardFlashVfx(card, silent(), false));
+        if (owner.hasPower(TRADE_ID)) {
+            startTrade(owner);
+            TRADE_AURAS.get(owner).reopen();
         }
-        queue(new RingPulseEffect(cx, chest, hw * 0.25f, hw * 0.95f,
-                0.92f, silentBright(), 0.32f, 7.0f * Settings.scale, 32, 0.00f, 0.46f));
-        queue(new CardGlyphEffect(cx - hw * 0.80f, gy + h * 0.15f, hw * 0.55f, h * 0.55f,
-                0.36f * Settings.scale, -8.0f, 14.0f, silentBright(), 0.85f, 0.80f));
-        queue(new CardGlyphEffect(cx + hw * 0.85f, chest, hw * 0.30f, -h * 0.50f,
-                0.34f * Settings.scale, 9.0f, -16.0f, silent(), 0.65f, 0.85f));
     }
 
-    /** 打出「蓄势待发」：绿色卡片轮廓闪光 + 一张被留下的卡影移到身侧。 */
+    /** 计划妥当：首次施加时落笔，叠加时复用同一支羽毛笔。 */
     public static void castRetainCards(AbstractCreature owner, AbstractCard card) {
         if (owner == null || !isOn(RETAIN_CARD)) {
             return;
         }
-        float cx = BodyFx.centerX(owner);
-        float gy = BodyFx.groundY(owner);
-        float hw = BodyFx.halfWidth(owner);
-        float h = BodyFx.height(owner);
-        float chest = BodyFx.chestY(owner);
-
-        if (card != null) {
-            queue(new CardFlashVfx(card, silent(), false));
-        }
-        queue(new RingPulseEffect(cx, chest, hw * 0.85f, hw * 0.35f,
-                0.92f, silentBright(), 0.34f, 7.5f * Settings.scale, 32, 0.00f, 0.48f));
-        queue(new CardGlyphEffect(cx, chest, hw * 0.78f, -h * 0.10f,
-                0.40f * Settings.scale, 0.0f, 6.0f, silentBright(), 0.80f, 0.70f));
-        for (int i = 0; i < 4; ++i) {
-            queue(new RisingMoteEffect(BodyFx.bodyX(owner, 0.70f),
-                    gy + MathUtils.random(0.10f, 0.30f) * h,
-                    h * MathUtils.random(0.45f, 0.75f),
-                    MathUtils.random(5.5f, 9.0f) * Settings.scale, silent()));
+        if (card != null) queue(new CardFlashVfx(card, PlanInkEffect.INK, false));
+        if (owner.hasPower(RETAIN_ID)) {
+            startRetain(owner);
+            RETAIN_AURAS.get(owner).rewrite();
         }
     }
 
     // ---------------- 触发 ----------------
 
-    /**
-     * 打出一把小刀（精准真正生效的时刻）。
-     * <h2>只做一次脉动，不射弧</h2>
-     * 「标靶 → 小刀」的供能关系由<b>常驻</b>表达：曲线连线（牌后）+ 卡牌上的附魔边框。
-     * 所以这里只让标靶脉动一下、并把整组连线提亮一档。
-     * <p>
-     * 频次：一回合可能打好几张 → <b>不震屏、不音效</b>。
-     */
-    public static void shivUsed(AbstractCreature owner, AbstractCard shiv) {
-        if (owner == null || !isOn(ACCURACY_CARD)) {
-            return;
-        }
-        if (owner.powers == null || !owner.hasPower(ACCURACY_ID)) {
-            // 没有精准就没有标靶，什么都不演（规范 §2.9）
-            return;
-        }
-        AccuracyEdgeAuraEffect aura = ACCURACY_AURAS.get(owner);
-        if (aura != null) {
-            aura.pulse();
-        }
-        AccuracyLinkEffect link = ACCURACY_LINKS.get(owner);
-        if (link != null) {
-            link.flash();
-        }
+    static void aim(AbstractCreature owner, AbstractCreature target) {
+        if (target != null) startAccuracy(owner);
+        AccuracyFocusEffect aura = ACCURACY_AURAS.get(owner);
+        if (aura != null && !aura.isDone && !aura.isEnd) aura.aim(target);
     }
 
     /** 回合开始获得小刀：整排刀亮一档（无限刀刃）。 */
@@ -372,23 +250,13 @@ public final class GreenEffectRegistry {
         }
     }
 
-    /** 回合开始抽一弃一：一升一降两张卡影。 */
+    /** 回合开始时换取下一件工具。 */
     public static void toolsUpkeep(AbstractCreature owner) {
         if (owner == null || !isOn(TRADE_CARD)) {
             return;
         }
-        float cx = BodyFx.centerX(owner);
-        float gy = BodyFx.groundY(owner);
-        float hw = BodyFx.halfWidth(owner);
-        float h = BodyFx.height(owner);
-        float chest = BodyFx.chestY(owner);
-
-        queue(new CardGlyphEffect(cx - hw * 0.75f, gy + h * 0.18f, hw * 0.45f, h * 0.50f,
-                0.34f * Settings.scale, -7.0f, 12.0f, silentBright(), 0.75f, 0.75f));
-        queue(new CardGlyphEffect(cx + hw * 0.80f, chest, hw * 0.25f, -h * 0.45f,
-                0.32f * Settings.scale, 8.0f, -14.0f, silent(), 0.55f, 0.80f));
-        queue(new RingPulseEffect(cx, chest, hw * 0.60f, hw * 0.95f,
-                0.92f, silent(), 0.22f, 6.0f * Settings.scale, 26, 0.00f, 0.36f));
+        startTrade(owner);
+        TRADE_AURAS.get(owner).pulse();
     }
 
     /** 回合末保留卡牌：一张卡影被轻轻推到身侧。 */
@@ -396,14 +264,8 @@ public final class GreenEffectRegistry {
         if (owner == null || !isOn(RETAIN_CARD)) {
             return;
         }
-        float cx = BodyFx.centerX(owner);
-        float hw = BodyFx.halfWidth(owner);
-        float chest = BodyFx.chestY(owner);
-
-        queue(new RingPulseEffect(cx, chest, hw * 0.75f, hw * 0.35f,
-                0.92f, silentBright(), 0.28f, 7.0f * Settings.scale, 28, 0.00f, 0.36f));
-        queue(new CardGlyphEffect(cx, chest, hw * 0.72f, -BodyFx.height(owner) * 0.08f,
-                0.36f * Settings.scale, 0.0f, 5.0f, silentBright(), 0.70f, 0.60f));
+        startRetain(owner);
+        RETAIN_AURAS.get(owner).pulse();
     }
 
     // ---------------- 驱动 ----------------

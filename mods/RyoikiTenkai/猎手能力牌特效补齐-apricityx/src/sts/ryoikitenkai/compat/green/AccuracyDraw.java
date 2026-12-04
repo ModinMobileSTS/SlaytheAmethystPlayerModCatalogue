@@ -3,145 +3,74 @@ package sts.ryoikitenkai.compat.green;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
+import com.megacrit.cardcrawl.helpers.ImageMaster;
+import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 
-/**
- * 「精准」的<b>标靶</b>画笔。
- * <h2>本轮修正「糊成一个红点」</h2>
- * 上一轮把标靶缩到 {@code 0.58 × 半宽 / 36px 下限}，同时把所有不透明度压到
- * 外环 0.44、内环 0.30、靶心 0.38 —— 三者叠在一起后，在手机上糊成一团暗红。
- * <p>
- * 现在：
- * <ul>
- *   <li>尺寸回调到 {@code 0.70 × 半宽 / 44px 下限}</li>
- *   <li>外环提到 0.72、内环 0.50、靶心实芯 0.55 —— 结构线重新看得清</li>
- *   <li>配色改成<b>饱和的暗红</b>（不是黑红），内环用<b>暖白</b>，
- *       这样三层之间才有明度差，不会糊在一起</li>
- * </ul>
- * 加色混合会把每层亮度相加，所以「层次」靠<b>明度差</b>而不是靠「都压得很低」。
- * <h2>结构（无任何横条）</h2>
- * <pre>
- *   靶心     3 层同心环 + 砖红实芯
- *   准星     上下左右四段极短刻（靶半径的 0.20）
- *   外环     主光带 + 一道淡扫光
- *   内环     细光环（暖白，给清晰的结构线）
- *   双环     外环内侧一道更暗的细环
- * </pre>
- * 已删除：外沿 36 道细齿、12 道径向刻痕、符文环 6 段断续弧。
- */
+/** Two swept brass jaws on an open sight. All facets share one texture and vertex buffer. */
 final class AccuracyDraw {
-    /** 外环分段。 */
-    private static final int RING_SEG = 80;
-    /** 双环（内侧细环）分段。 */
-    private static final int RING2_SEG = 76;
-    /** 内环分段。 */
-    private static final int INNER_SEG = 68;
-    /** 靶心同心环分段。 */
-    private static final int CORE_SEG = 56;
-
-    private static final float[] RING_X = new float[RING_SEG + 2];
-    private static final float[] RING_Y = new float[RING_SEG + 2];
-    private static final float[] RING2_X = new float[RING2_SEG + 2];
-    private static final float[] RING2_Y = new float[RING2_SEG + 2];
-    private static final float[] INNER_X = new float[INNER_SEG + 2];
-    private static final float[] INNER_Y = new float[INNER_SEG + 2];
-    private static final float[] CORE_X = new float[CORE_SEG + 2];
-    private static final float[] CORE_Y = new float[CORE_SEG + 2];
-
-    private AccuracyDraw() {
+    private final float[] verts=new float[20];
+    private static final int INK=0x381125, BRASS=0xB1264C, GOLD=0xFF3556, LIGHT=0xF0F7FF;
+    private static float color(int rgb,float a){return Color.toFloatBits(rgb>>16,(rgb>>8)&255,rgb&255,(int)(255*MathUtils.clamp(a,0f,1f)));}
+    private void pt(int i,float x,float y,float c){verts[i]=x;verts[i+1]=y;verts[i+2]=c;verts[i+3]=verts[i+4]=.5f;}
+    private void quad(SpriteBatch b,float ax,float ay,float bx,float by,float cx,float cy,float dx,float dy,float c,float d){
+        pt(0,ax,ay,c);pt(5,bx,by,c);pt(10,cx,cy,d);pt(15,dx,dy,d);b.draw(ImageMaster.WHITE_SQUARE_IMG,verts,0,20);
     }
-
-    /**
-     * 整个标靶。
-     *
-     * @param offX,offY 额外偏移（常驻的缓动滞后 + 轻浮 / 消失上浮）
-     * @param grow      出现进度 0~1
-     * @param over      过载程度 0~1（层数很高时轻微泛亮）
-     * @param time      累计时间（驱动扫光与呼吸）
-     * @param pulse     命中脉动 0~1
-     */
-    static void target(SpriteBatch sb, AbstractCreature owner,
-                       float offX, float offY, float alpha, float grow, float over,
-                       float time, float pulse,
-                       Color ring, Color ringHi, Color core, Color link) {
-        if (alpha <= 0.004f || grow <= 0.0f) {
-            return;
-        }
-        float g = MathUtils.clamp(grow, 0.0f, 1.0f);
-        float a = MathUtils.clamp(alpha, 0.0f, 1.0f);
-        float cx = AccuracyFx.targetX(owner) + offX;
-        float cy = AccuracyFx.targetY(owner) + offY;
-        float r = AccuracyFx.radius(owner) * g;
-        if (r <= 3.0f) {
-            return;
-        }
-
-        // 呼吸 0.84~1.0；层数很高时轻微泛亮
-        float breathe = 0.84f + 0.16f * (0.5f + 0.5f * MathUtils.sin(time * 1.6f));
-        float boost = breathe * (1.0f + 0.24f * over + 0.16f * pulse);
-
-        // ================= 靶心：3 层同心环 + 砖红实芯 =================
-        float cr = r * AccuracyFx.CORE_R;
-        GreenDraw.glow(sb, cx, cy, cr * 2.8f, cr * 2.8f, 0.0f, core, a * 0.16f * boost);
-        coreRing(sb, cx, cy, r * (AccuracyFx.CORE_R + AccuracyFx.CORE_R2) * 0.5f,
-                Math.max(GreenDraw.MIN_LINE * 0.9f, r * 0.038f), core, a * 0.44f * boost);
-        coreRing(sb, cx, cy, r * (AccuracyFx.CORE_R2 + AccuracyFx.CORE_R3) * 0.5f,
-                Math.max(GreenDraw.MIN_LINE * 0.9f, r * 0.032f), core, a * 0.52f * boost);
-        GreenDraw.glow(sb, cx, cy, r * AccuracyFx.CORE_R3 * 2.0f,
-                r * AccuracyFx.CORE_R3 * 2.0f, 0.0f, core, a * 0.55f * boost);
-        GreenDraw.glow(sb, cx, cy, r * AccuracyFx.CORE_R3 * 1.0f,
-                r * AccuracyFx.CORE_R3 * 1.0f, 0.0f, ringHi, a * 0.46f * boost);
-
-        // ================= 十字准星：靶心外四段极短刻 =================
-        float crossLen = r * AccuracyFx.CROSS_R;
-        float crossTh = Math.max(GreenDraw.MIN_LINE * 0.8f, r * 0.026f);
-        GreenDraw.quad(sb, cx, cy + crossLen * 0.45f, cx, cy + crossLen,
-                crossTh, ringHi, a * 0.50f * boost);
-        GreenDraw.quad(sb, cx, cy - crossLen * 0.45f, cx, cy - crossLen,
-                crossTh, ringHi, a * 0.50f * boost);
-        GreenDraw.quad(sb, cx - crossLen, cy, cx - crossLen * 0.45f, cy,
-                crossTh, ringHi, a * 0.50f * boost);
-        GreenDraw.quad(sb, cx + crossLen * 0.45f, cy, cx + crossLen, cy,
-                crossTh, ringHi, a * 0.50f * boost);
-
-        // ================= 双环：外环内侧一道更暗的细环 =================
-        ringPath(RING2_X, RING2_Y, cx, cy, r * AccuracyFx.RING2_R, RING2_SEG);
-        GreenDraw.stroke(sb, RING2_X, RING2_Y, RING2_SEG + 1,
-                Math.max(GreenDraw.MIN_LINE * 0.9f, r * 0.026f), ring, a * 0.30f * boost);
-
-        // ================= 外环：主光带 =================
-        ringPath(RING_X, RING_Y, cx, cy, r, RING_SEG);
-        GreenDraw.stroke(sb, RING_X, RING_Y, RING_SEG + 1,
-                AccuracyFx.ringThick(owner), ring, a * 0.72f * boost);
-
-        // ================= 内环：细光环（暖白，清晰的结构线）=================
-        ringPath(INNER_X, INNER_Y, cx, cy, r * AccuracyFx.INNER_R, INNER_SEG);
-        GreenDraw.stroke(sb, INNER_X, INNER_Y, INNER_SEG + 1,
-                AccuracyFx.innerThick(owner), ringHi, a * 0.50f * boost);
-
-        // ================= 扫光：沿外环匀速走一圈（光点，不是横条）=================
-        float sweep = (time * 0.55f) % MathUtils.PI2;
-        float sx = cx + MathUtils.cos(sweep) * r;
-        float sy = cy + MathUtils.sin(sweep) * r * 0.98f;
-        float ss = Math.max(GreenDraw.MIN_LINE * 1.4f, r * 0.16f);
-        GreenDraw.glow(sb, sx, sy, ss * 2.2f, ss * 2.2f, 0.0f, ring, a * 0.26f * boost);
-        GreenDraw.glow(sb, sx, sy, ss * 1.0f, ss * 1.0f, 0.0f, link, a * 0.34f * boost);
+    static float size(AbstractCreature m){float s=Settings.scale;return MathUtils.clamp(Math.min(m.hb.width,m.hb.height)*.35f,36*s,67*s);}
+    static float centerY(AbstractCreature m){return m.hb.cY+Math.min(24*Settings.scale,m.hb.height*.10f);}
+    static float shoulderX(AbstractCreature p){float r=size(p);return Math.max(1.94f*r,p.hb.cX-BodyFx.halfWidth(p)-.45f*r);}
+    static float shoulderY(AbstractCreature p){return p.hb.y+p.hb.height*.84f;}
+    static float bearing(float x,float y,AbstractCreature target){return (float)Math.toDegrees(Math.atan2(centerY(target)-y,target.hb.cX-x));}
+    void shoulderAim(SpriteBatch b,AbstractCreature owner,float deg,float q,float age){
+        float radius=size(owner),x=shoulderX(owner)+radius*.24f*(1-q),y=shoulderY(owner)-radius*.18f*(1-q);
+        float r=radius*(.16f+.84f*q),a=q;
+        float ux=MathUtils.cosDeg(deg),uy=MathUtils.sinDeg(deg);
+        sight(b,x,y,r,q,age,a,deg);
+        lance(b,x,y,ux,uy,r*.38f,r*(.58f+.26f*q),r*.11f,color(BRASS,a),color(LIGHT,a));
     }
-
-    /** 生成一条闭合圆环的路径（首尾重合，便于 {@link GreenDraw#stroke} 直接拼）。 */
-    private static void ringPath(float[] xs, float[] ys,
-                                 float cx, float cy, float r, int seg) {
-        for (int i = 0; i <= seg; ++i) {
-            float ang = MathUtils.PI2 * i / seg;
-            xs[i] = cx + MathUtils.cos(ang) * r;
-            ys[i] = cy + MathUtils.sin(ang) * r;
+    // Diamond with an asymmetric metal bevel. The axis vector is unit length.
+    void lance(SpriteBatch b,float x,float y,float ux,float uy,float back,float front,float w,float c,float d){
+        float tx=x-ux*back,ty=y-uy*back,hx=x+ux*front,hy=y+uy*front;
+        quad(b,tx,ty,x-uy*w,y+ux*w,hx,hy,hx,hy,c,d);
+        quad(b,tx,ty,x+uy*w,y-ux*w,hx,hy,hx,hy,d,c);
+    }
+    private void arc(SpriteBatch b,float x,float y,float radius,float deg,float sweep,float w,float a,int col){
+        float lx=0,ly=0,rx=0,ry=0,last=0;
+        for(int i=0;i<=14;i++){
+            float u=i/14f,t=deg+sweep*u,ux=MathUtils.cosDeg(t),uy=MathUtils.sinDeg(t),h=w*(.15f+.85f*u);
+            float ax=x+(radius-h)*ux,ay=y+(radius-h)*uy,bx=x+(radius+h)*ux,by=y+(radius+h)*uy;
+            float c=color(col,a*(.30f+.70f*u));
+            if(i!=0)quad(b,lx,ly,rx,ry,bx,by,ax,ay,last,c);
+            lx=ax;ly=ay;rx=bx;ry=by;last=c;
         }
     }
-
-    /** 靶心用的一圈半径（走独立数组，不与内环共用）。 */
-    private static void coreRing(SpriteBatch sb, float cx, float cy, float r,
-                                 float thick, Color color, float alpha) {
-        ringPath(CORE_X, CORE_Y, cx, cy, r, CORE_SEG);
-        GreenDraw.stroke(sb, CORE_X, CORE_Y, CORE_SEG + 1, thick, color, alpha);
+    void sight(SpriteBatch b,float x,float y,float r,float lock,float age,float a,float deg){
+        float spread=1-lock,rot=deg-76*spread+5*MathUtils.sin(age*2.1f),rad=r*(1+spread*.50f);
+        float dark=color(INK,a),gold=color(GOLD,a),light=color(LIGHT,a);
+        for(int side=0;side<2;side++){
+            float t=rot+side*180,ux=MathUtils.cosDeg(t),uy=MathUtils.sinDeg(t);
+            arc(b,x,y,rad,t-66,100,r*.085f,a,INK);
+            arc(b,x,y,rad,t-66,100,r*.047f,a,GOLD);
+            arc(b,x,y,rad*.82f,t+51,-37,r*.030f,a,BRASS);
+            float ax=x+ux*rad,ay=y+uy*rad;
+            lance(b,ax,ay,-ux,-uy,r*.34f,r*.46f,r*.19f,dark,dark);
+            lance(b,ax,ay,-ux,-uy,r*.28f,r*.39f,r*.13f,gold,light);
+        }
+        float f=r*(.11f+.045f*lock);
+        lance(b,x,y,0,1,f*1.35f,f*1.35f,f*.60f,dark,dark);
+        lance(b,x,y,0,1,f,f,f*.38f,gold,light);
+    }
+    void strike(SpriteBatch b,float x,float y,float endX,float endY,float r,float t){
+        float vx=endX-x,vy=endY-y,len=(float)Math.sqrt(vx*vx+vy*vy);
+        if(len<1)return;
+        float ux=vx/len,uy=vy/len,deg=(float)Math.toDegrees(Math.atan2(vy,vx));
+        float kick=GreenDraw.easeOut(t/.18f)*(1-GreenDraw.smoothstep((t-.18f)/.82f));
+        float born=GreenDraw.easeOut(t/.13f),fold=GreenDraw.smoothstep((t-.44f)/.56f);
+        float a=born*(1-fold);
+        sight(b,x-ux*r*.28f*kick,y-uy*r*.28f*kick,r*(.5f+.5f*born)*(1+.22f*kick)*(1-.73f*fold),1-fold,t,a,deg);
+        lance(b,x,y,ux,uy,r*.38f,r*(.65f+1.35f*kick),r*(.08f+.09f*kick),color(GOLD,a),color(LIGHT,a));
+        float f=GreenDraw.smoothstep((t-.11f)/.70f),head=len*f;
+        float trail=Math.min(head,r*2.6f),mid=head-trail*.28f;
+        if(trail>0)lance(b,x+ux*mid,y+uy*mid,ux,uy,trail*.72f,trail*.28f,r*.115f,color(GOLD,a*.88f),color(LIGHT,a));
     }
 }
