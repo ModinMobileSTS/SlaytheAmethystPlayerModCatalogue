@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "德州之夜加强",
+  "description": "加强ottoMod稀有技能牌德州之夜：获得金币由25（升级30）提高到75（升级120），并把卡面\"首次抽到时保留一回合\"的描述改为与实现一致的\"保留\"；升级后同步写入新数值与新描述。",
+  "version": "1.0.0",
+  "author": {
+    "name": "lution",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "ottoMod",
+    "workshopId": "3462356133",
+    "versions": [
+      "0.0.1-beta"
+    ]
+  },
+  "jar": "amethyst.ai.patch.ottomod.patch-1796368677670-a0942ba9.jar"
+}
