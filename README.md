@@ -839,6 +839,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`0.0.1-beta`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/ottoMod/otto%E5%BC%B1%E7%89%8C%E6%95%B0%E5%80%BC%E5%8A%A0%E5%BC%BA-lution/amethyst.ai.patch.ottomod.patch-1794507950016-5c7e920a.jar)
 
+### 德州之夜加强
+
+加强ottoMod稀有技能牌德州之夜：获得金币由25（升级30）提高到75（升级120），并把卡面&quot;首次抽到时保留一回合&quot;的描述改为与实现一致的&quot;保留&quot;；升级后同步写入新数值与新描述。
+
+- **补丁版本**：`1.0.0`
+- **作者**：lution
+- **适用版本**：`0.0.1-beta`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/ottoMod/%E5%BE%B7%E5%B7%9E%E4%B9%8B%E5%A4%9C%E5%8A%A0%E5%BC%BA-lution/amethyst.ai.patch.ottomod.patch-1796368677670-a0942ba9.jar)
+
 ---
 
 ## payToFire
