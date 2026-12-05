@@ -959,6 +959,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`6.4.20`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/spireTogether/Skindex%E5%85%A8%E7%9A%AE%E8%82%A4%E8%A7%A3%E9%94%81-apricityx/amethyst.ai.patch.spiretogether.patch-1794016797685-8cfa4e44.jar)
 
+### 阵亡观战与聊天栏自动隐藏
+
+解决两个联机体验问题。①阵亡后画面变黑白、看不清战斗：主机自定义设置里新增「阵亡后观战」（默认开）与「阵亡黑白滤镜」（默认关）选项，开启观战后恢复显示怪物意图图标、意图伤害数值与攻击特效、第一层战斗背景、自身手牌、顶部生命值与战斗面板（结束回合按钮仍隐藏、不可操作），关闭滤镜后画面不再灰度化。②左下角聊天栏常驻挡视野且无法关闭：聊天框新增关闭按钮，收到聊天消息时自动显示约 6 秒后自动隐藏，聊天输入 20 秒无输入自动关闭，并把原「Press TAB to open chat」常驻提示条换成小巧的「聊天」按钮（点击打开聊天，手机端自动弹出键盘）。
+
+- **补丁版本**：`1.1.0`
+- **作者**：咸鱼哥
+- **适用版本**：`6.4.20`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/spireTogether/%E9%98%B5%E4%BA%A1%E8%A7%82%E6%88%98%E4%B8%8E%E8%81%8A%E5%A4%A9%E6%A0%8F%E8%87%AA%E5%8A%A8%E9%9A%90%E8%97%8F-%E5%92%B8%E9%B1%BC%E5%93%A5/amethyst.ai.patch.spiretogether.patch-1796383477150-90d11437.jar)
+
 ---
 
 ## sts\-metrics
