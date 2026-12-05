@@ -15,6 +15,12 @@ public final class GemFeatureModPatch {
     @SpirePrefixPatch
     public static SpireReturn<AbstractDailyMod> Prefix(Object[] __args) {
         String id = (String) __args[0];
+        if (GemRules.HUNTER.equals(id)) {
+            return SpireReturn.Return(new AbstractDailyMod(id, "宝石猎人", GemRules.HUNTER_DESCRIPTION, "heirloom.png", true));
+        }
+        if (GemRules.GEM_POWER.equals(id)) {
+            return SpireReturn.Return(new AbstractDailyMod(id, "宝石之力", GemRules.GEM_POWER_DESCRIPTION, "heirloom.png", true));
+        }
         if (GemRules.WRATH.equals(id)) {
             return SpireReturn.Return(new AbstractDailyMod(id, "第七层女主人的怒火", "使用镶嵌宝石的牌时，随机获得1层虚弱、易伤或脆弱。", "cursed_run.png", false));
         }

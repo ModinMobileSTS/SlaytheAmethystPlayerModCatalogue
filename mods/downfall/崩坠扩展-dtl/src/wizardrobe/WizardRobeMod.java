@@ -39,6 +39,7 @@ public class WizardRobeMod implements EditStringsSubscriber, EditRelicsSubscribe
     public WizardRobeMod() {
         BaseMod.subscribe(this);
         BaseMod.addSaveField(makeID("StartingRelicQueue"), StartingRelicQueue.INSTANCE);
+        StartingQueueDiagnostics.initialized();
     }
 
     public static void initialize() {
@@ -63,6 +64,7 @@ public class WizardRobeMod implements EditStringsSubscriber, EditRelicsSubscribe
     public void receivePostUpdate() {
         DamageRegressionChecks.onUpdate();
         InteractionRegressionChecks.onUpdate();
+        QueueProgressionChecks.onUpdate();
     }
 
     @Override
@@ -74,10 +76,12 @@ public class WizardRobeMod implements EditStringsSubscriber, EditRelicsSubscribe
     public void receivePreStartGame() {
         StartingRelicQueue.reset();
         GunSelectionSafety.reset();
+        StartingQueueDiagnostics.preStart();
     }
 
     @Override
     public void receivePreDungeonUpdate() {
+        StartingQueueDiagnostics.tick();
         StartingRelicQueue.tick();
         GunSelectionSafety.tick();
     }

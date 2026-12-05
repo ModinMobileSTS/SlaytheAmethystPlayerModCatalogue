@@ -23,6 +23,12 @@ public final class GemFeatures {
     }
 
     public static void addOptions(List<CustomMod> mods) {
+        if (mods.stream().noneMatch(m -> GemRules.HUNTER.equals(m.ID))) {
+            mods.add(new CustomMod(GemRules.HUNTER, "g", true));
+        }
+        if (mods.stream().noneMatch(m -> GemRules.GEM_POWER.equals(m.ID))) {
+            mods.add(new CustomMod(GemRules.GEM_POWER, "g", true));
+        }
         if (mods.stream().noneMatch(m -> GemRules.WRATH.equals(m.ID))) {
             mods.add(new CustomMod(GemRules.WRATH, "r", true));
         }
@@ -31,8 +37,28 @@ public final class GemFeatures {
         }
     }
 
+    public static int gemBlock(AbstractCard card) {
+        if (card == null) return 0;
+        int count = Math.min(5, GemRules.gemCount(card));
+        if (card.type == AbstractCard.CardType.SKILL) return 3 * count;
+        if (card.type == AbstractCard.CardType.POWER) return 6 * count;
+        return 0;
+    }
+
+    private static void grantGemBlock(AbstractCard card) {
+        if (card == null || card.dontTriggerOnUseCard || !GemRules.enabled(GemRules.GEM_POWER)
+                || AbstractDungeon.player == null || AbstractDungeon.actionManager == null
+                || AbstractDungeon.getCurrMapNode() == null) return;
+        AbstractRoom room = AbstractDungeon.getCurrRoom();
+        if (room == null || room.phase != AbstractRoom.RoomPhase.COMBAT || room.isBattleOver) return;
+        int block = gemBlock(card);
+        if (block > 0) AbstractDungeon.actionManager.addToBottom(
+                new com.megacrit.cardcrawl.actions.common.GainBlockAction(AbstractDungeon.player, AbstractDungeon.player, block));
+    }
+
     /** Seventh Mistress' Wrath: playing a gemmed card inflicts 1 Weak / Vulnerable / Frail on the player. */
     public static void cardUsed(AbstractCard card) {
+        grantGemBlock(card);
         if (!GemRules.enabled(GemRules.WRATH) || !GemRules.hasGem(card) || card.dontTriggerOnUseCard
                 || AbstractDungeon.player == null || AbstractDungeon.actionManager == null || AbstractDungeon.getCurrMapNode() == null) {
             return;

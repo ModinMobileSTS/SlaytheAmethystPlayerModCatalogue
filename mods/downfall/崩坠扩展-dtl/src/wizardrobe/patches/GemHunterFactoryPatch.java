@@ -10,6 +10,7 @@ import javassist.ClassPool;
 import javassist.CtBehavior;
 import javassist.CtClass;
 import wizardrobe.blights.GemHunter;
+import wizardrobe.blights.Gemification;
 
 /** BlightHelper factory for the Gem Hunter blight, plus optional integrations wired in at patch time. */
 @SpirePatch2(cls = "com.megacrit.cardcrawl.helpers.BlightHelper", method = "getBlight", paramtypez = {String.class})
@@ -23,7 +24,7 @@ public final class GemHunterFactoryPatch {
         if (Loader.isModLoaded("spireTogether")) {
             CtClass starting = pool.get("spireTogether.patches.StartingItemsPatches");
             javassist.CtMethod give = starting.getDeclaredMethod("GiveRewards", new CtClass[0]);
-            give.insertBefore("{ wizardrobe.StartingRelicQueue.beginCapture(); }");
+            give.insertBefore("{ if (wizardrobe.StartingRelicQueue.skipRepeatedBatch()) return; wizardrobe.StartingRelicQueue.beginCapture(); }");
             give.instrument(new javassist.expr.ExprEditor() {
                 @Override public void edit(javassist.expr.MethodCall call) throws javassist.CannotCompileException {
                     if ("Obtain".equals(call.getMethodName())) {
@@ -48,6 +49,9 @@ public final class GemHunterFactoryPatch {
 
     @SpirePrefixPatch
     public static SpireReturn<AbstractBlight> Prefix(Object[] __args) {
+        if (Gemification.ID.equals(__args[0])) {
+            return SpireReturn.Return(new Gemification());
+        }
         if (GemHunter.ID.equals(__args[0])) {
             return SpireReturn.Return(new GemHunter());
         }

@@ -11,16 +11,19 @@ import java.lang.reflect.Field;
 import java.util.List;
 import wizardrobe.cards.PunchedSocketsModifier;
 
-/** Shared rules for the Gem Hunter blight and the custom-mode modifiers. */
+/** Shared gem counting and custom modifier rules. */
 public final class GemRules {
     public static final String HUNTER = "wizardrobe:GemHunter";
     public static final String WRATH = "wizardrobe:SeventhMistressWrath";
     public static final String AUCTION = "wizardrobe:ExclusiveAuction";
+    public static final String GEM_POWER = "wizardrobe:GemPower";
+    public static final String HUNTER_DESCRIPTION = "没有镶嵌宝石的牌对敌人造成的伤害降低30%；镶嵌宝石的牌对敌人造成的伤害提高30%，每镶嵌一颗宝石伤害额外提升10%，额外提升伤害的上限为50%。";
+    public static final String GEM_POWER_DESCRIPTION = "技能牌每镶嵌一颗宝石，打出时获得3格挡，上限为15；能力牌每镶嵌一颗宝石，打出时获得6格挡，上限为30。";
 
     /** Damage multiplier of cards without any gem socketed (damage -30%). */
     public static final float NO_GEM_MULTIPLIER = 0.7f;
-    /** Damage multiplier of cards with at least one gem socketed (damage +30%). */
-    public static final float GEM_MULTIPLIER = 1.3f;
+    /** Damage multiplier at one gem (+30% base, +10% for the first gem). */
+    public static final float GEM_MULTIPLIER = 1.4f;
     private static final String NETWORK_PLAYER_CLASS = "spireTogether.monsters.CharacterEntity";
 
     private static Field connectedField;
@@ -35,35 +38,39 @@ public final class GemRules {
 
     /** True when the card has at least one filled socket, either native (Guardian) or punched by this mod. Empty sockets do not count. */
     public static boolean hasGem(AbstractCard card) {
-        if (card == null) {
-            return false;
-        }
+        return gemCount(card) > 0;
+    }
+
+    public static int gemCount(AbstractCard card) {
+        if (card == null) return 0;
+        int count = 0;
         if (card instanceof AbstractGuardianCard) {
             List<GuardianMod.socketTypes> sockets = ((AbstractGuardianCard) card).sockets;
             if (sockets != null) {
                 for (GuardianMod.socketTypes gem : sockets) {
-                    if (gem == null) continue;
-                    return true;
+                    if (gem != null) count++;
                 }
             }
         }
         PunchedSocketsModifier extra = PunchedSocketsModifier.get(card);
-        if (extra == null) {
-            return false;
+        if (extra != null) {
+            extra.sanitize(card);
+            if (extra.gems != null) {
+                for (GuardianMod.socketTypes gem : extra.gems) {
+                    if (gem != null) count++;
+                }
+            }
         }
-        extra.sanitize(card);
-        if (extra.gems == null) {
-            return false;
-        }
-        for (GuardianMod.socketTypes gem : extra.gems) {
-            if (gem == null) continue;
-            return true;
-        }
-        return false;
+        return count;
+    }
+
+    private static int damageTenths(AbstractCard card) {
+        int count = gemCount(card);
+        return count == 0 ? 7 : 13 + Math.min(count, 5);
     }
 
     public static float multiplier(AbstractCard card) {
-        return hasGem(card) ? GEM_MULTIPLIER : NO_GEM_MULTIPLIER;
+        return damageTenths(card) / 10.0f;
     }
 
     /**
@@ -74,9 +81,8 @@ public final class GemRules {
         if (damage <= 0.0f) {
             return damage;
         }
-        // Use the exact rational factors 7/10 and 13/10 rather than approximate float multipliers.
-        // This preserves genuine small fractions (no fixed epsilon) and exact products such as 10*1.3=13.
-        float result = (float) Math.ceil(((double) damage * (hasGem(card) ? 13 : 7)) / 10.0d);
+        // Integer tenths avoid floating point overshoot at exact products.
+        float result = (float) Math.ceil(((double) damage * damageTenths(card)) / 10.0d);
         return result < 0.0f ? 0.0f : result;
     }
 
@@ -97,7 +103,7 @@ public final class GemRules {
     }
 
     public static boolean hunterActive() {
-        return AbstractDungeon.player != null && AbstractDungeon.player.hasBlight(HUNTER);
+        return AbstractDungeon.player != null && enabled(HUNTER);
     }
 
     /** PvP targets from the optional Spire Together mod are left untouched. */

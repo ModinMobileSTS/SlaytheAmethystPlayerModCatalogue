@@ -24,7 +24,7 @@ public final class AuctionExclusivePatch {
             Class<?> itemType = Class.forName("campfireauction.Loot$Item", false, loot.getClassLoader());
             Object item = itemType.getConstructor().newInstance();
             HolePuncher relic = new HolePuncher();
-            int price = ((Number) loot.getMethod("auctionRelicHidden", int.class).invoke(null, 300)).intValue();
+            int price = Math.max(1, ((Number) loot.getMethod("auctionRelicHidden", int.class).invoke(null, 300)).intValue() / 2);
             itemType.getField("isRelic").setBoolean(item, true);
             itemType.getField("name").set(item, relic.name);
             itemType.getField("tag").set(item, "稀有遗物 · 独家拍卖");
