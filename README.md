@@ -202,9 +202,9 @@
 
 ### PvP尖塔联机与非PVP战斗跳过
 
-修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机与联机崩溃：入口改为 IP 直连（软键盘输入、地址记忆、开房地址横幅、返回键退出房间、端口释放），连接超时 30ms 提升到 6s，玩家标识稳定化并对 assignTeam 空指针兜底。PVP 地牢内不再生成任何原版遭遇战：事件战（如 Looter 的骷髅事件）与普通战斗房直接判定胜利并按原版流程发放奖励。地图布局统一：第二层及之后各层改用第一层的房间布局（商店/火堆/宝箱/事件完全一致）。同步层保护：无法用玩家标签表示的生物（原版怪物、朋友怪物、旧版 ControlMoster）不再进入 creatureEncode 强转，效果只在本地生效，消除 ClassCastException 崩溃。
+修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机与联机崩溃：入口改为 IP 直连（软键盘输入、地址记忆、开房地址横幅、返回键退出房间、端口释放），连接超时 30ms 提升到 6s，玩家标识稳定化并对 assignTeam 空指针兜底。PVP 地牢内不再生成原版遭遇战（事件战与普通战斗房直接按原版流程发放奖励），第二层及之后各层改用第一层的房间布局。同步层会跳过无法用玩家标签表示的生物。新增玩家条目空值保护：没有战斗化身的玩家（掉线/崩溃残留的幽灵条目、尚未生成怪物的玩家）不再在 loadInfoToMonster/isDead/resetPlayerTexture 处触发 NullPointerException，而是跳过并记录日志。
 
-- **补丁版本**：`0.8.0`
+- **补丁版本**：`0.9.0`
 - **作者**：空格屑
 - **适用版本**：`0.6.3`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/PvPInTheSpire/PvP%E5%B0%96%E5%A1%94%E8%81%94%E6%9C%BA%E4%B8%8E%E9%9D%9EPVP%E6%88%98%E6%96%97%E8%B7%B3%E8%BF%87-%E7%A9%BA%E6%A0%BC%E5%B1%91/amethyst.ai.patch.pvpinthespire.patch-1796483997790-8aff3624.jar)
