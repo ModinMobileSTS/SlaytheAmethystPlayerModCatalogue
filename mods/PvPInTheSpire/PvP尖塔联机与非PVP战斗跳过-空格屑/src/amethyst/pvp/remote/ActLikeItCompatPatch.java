@@ -15,25 +15,26 @@ import pvp_in_the_spire.dungeon.FakeEnding;
 /**
  * Keeps the PvP run inside the PvP dungeon when "Act Like It" (or any other act mod) is installed.
  *
- * <p>Vanilla decides the next dungeon inside the boss room:
- * {@code CardCrawlGame.nextDungeon} is set to the vanilla act that follows, and
- * {@code CardCrawlGame.getDungeon} builds it a few frames later. PvP In The Spire patches that
- * method so the key {@code "Exordium"} always becomes a fresh {@link FakeEnding}, which is how every
- * PvP act keeps its own map and returns to the first floor.
+ * <p>Every PvP act is a fresh {@link FakeEnding}: the parent mod patches
+ * {@code CardCrawlGame.getDungeon} so the key {@code "Exordium"} builds a new PvP act. Leaving an act
+ * therefore just has to keep that key.
  *
- * <p>Act Like It counts acts in its own save field (breadcrumbs) and, once its act list is
- * exhausted, rewrites {@code nextDungeon} to {@code "TheEnding"} - the vanilla act 4 whose first
- * room is the Heart. In a PvP run that happens after the third act, so the match suddenly jumped
- * from a normal PvP act into the Heart room instead of starting the next PvP act at floor one.
+ * <p>Act Like It counts acts in its own save field and, once its act list is exhausted (after three
+ * acts), its act selection writes {@code "TheEnding"} - the vanilla act 4 whose first room is the
+ * Heart - into {@code CardCrawlGame.nextDungeon}. That happens from its "Get Forked" event, that is
+ * from an event room, not only from the proceed button, and the transition can be started in the
+ * same frame. A guard that only looks at {@code CardCrawlGame.dungeon} also fails, because that
+ * reference is already {@code null} while the next dungeon is being created.
  *
- * <p>Three layers make sure the PvP act always wins:
+ * <p>So the PvP state is remembered for a short window after the last PvP act was seen, and vanilla
+ * act keys are rewritten in three independent places:
  * <ol>
- *   <li>reacting on every {@code goToNextDungeon} call while a PvP act is running;</li>
- *   <li>a per frame guard that rewrites any vanilla act key that appears while a PvP act is still
- *       the current dungeon, so the fix does not depend on patch injection order at all;</li>
- *   <li>the {@code getDungeon} entry point itself, which also works while the dungeon reference is
- *       already torn down during the transition (the value {@code CardCrawlGame.dungeon} is
- *       {@code null} at that moment, which is why relying on it alone was not enough).</li>
+ *   <li>before and after every {@code AbstractDungeon.update}, so a key written by an event button
+ *       during the frame is caught immediately;</li>
+ *   <li>in the {@code ProceedButton.goToNextDungeon} postfix;</li>
+ *   <li>in {@code CardCrawlGame.getDungeon}, which is the last moment before the vanilla act would be
+ *       constructed. Only vanilla act keys are ever touched, so a normal run started later is never
+ *       hijacked.</li>
  * </ol>
  */
 public final class ActLikeItCompatPatch {
@@ -44,33 +45,26 @@ public final class ActLikeItCompatPatch {
     /** Vanilla act keys that must never be loaded in the middle of a PvP run. */
     private static final String[] VANILLA_ACT_KEYS = {"TheCity", "TheBeyond", "TheEnding"};
 
-    /** A transition is expected within this window after the last PvP act was left. */
-    private static final long TRANSITION_WINDOW_MS = 30000L;
+    /** How long a PvP run is still recognised after the last PvP act was seen. */
+    private static final long PVP_MEMORY_MS = 10000L;
 
-    private static volatile boolean pvpTransitionPending = false;
-    private static volatile long pvpTransitionDeadline = 0L;
+    private static volatile long lastPvpSeenMs = 0L;
 
     private ActLikeItCompatPatch() {
     }
 
     static void markPvpTransition() {
-        pvpTransitionPending = true;
-        pvpTransitionDeadline = System.currentTimeMillis() + TRANSITION_WINDOW_MS;
+        lastPvpSeenMs = System.currentTimeMillis();
     }
 
-    /** True while the PvP dungeon is current, or while it is being replaced by the next PvP act. */
-    private static boolean inPvpRun() {
+    /** True while a PvP act is current, or while its replacement is being created. */
+    private static boolean pvpActive() {
         if (CardCrawlGame.dungeon instanceof FakeEnding) {
+            lastPvpSeenMs = System.currentTimeMillis();
             return true;
         }
-        if (!pvpTransitionPending) {
-            return false;
-        }
-        if (System.currentTimeMillis() > pvpTransitionDeadline) {
-            pvpTransitionPending = false;
-            return false;
-        }
-        return true;
+        long seen = lastPvpSeenMs;
+        return seen > 0L && System.currentTimeMillis() - seen <= PVP_MEMORY_MS;
     }
 
     private static boolean isVanillaActKey(String key) {
@@ -85,29 +79,43 @@ public final class ActLikeItCompatPatch {
         return false;
     }
 
-    /**
-     * Per frame guard: while a PvP act is still current, any vanilla act key that another mod
-     * wrote into {@code CardCrawlGame.nextDungeon} is turned back into the PvP act.
-     */
+    private static void guardNextDungeonKey() {
+        try {
+            boolean current = CardCrawlGame.dungeon instanceof FakeEnding;
+            if (current) {
+                lastPvpSeenMs = System.currentTimeMillis();
+            }
+            if (!current && !pvpActive()) {
+                return;
+            }
+            String next = CardCrawlGame.nextDungeon;
+            if (!isVanillaActKey(next)) {
+                return;
+            }
+            CardCrawlGame.nextDungeon = PVP_DUNGEON_KEY;
+            markPvpTransition();
+            RemoteSupport.log("the vanilla act '" + next
+                    + "' was replaced by the PvP act while the match is running");
+        } catch (Throwable t) {
+            RemoteSupport.log("guarding the PvP act failed: " + t);
+        }
+    }
+
+    /** Runs before the frame body, so keys written by an event button cannot slip through. */
     @SpirePatch2(clz = AbstractDungeon.class, method = "update", paramtypez = {})
-    public static class PvpActGuard {
+    public static class PvpActGuardPrefix {
+        @SpirePrefixPatch
+        public static void prefix() {
+            guardNextDungeonKey();
+        }
+    }
+
+    /** Runs after the frame body, so keys written during the frame are caught at once. */
+    @SpirePatch2(clz = AbstractDungeon.class, method = "update", paramtypez = {})
+    public static class PvpActGuardPostfix {
         @SpirePostfixPatch
         public static void postfix() {
-            try {
-                if (!(CardCrawlGame.dungeon instanceof FakeEnding)) {
-                    return;
-                }
-                String next = CardCrawlGame.nextDungeon;
-                if (!isVanillaActKey(next)) {
-                    return;
-                }
-                CardCrawlGame.nextDungeon = PVP_DUNGEON_KEY;
-                markPvpTransition();
-                RemoteSupport.log("the vanilla act '" + next
-                        + "' was replaced by the PvP act while the match is running");
-            } catch (Throwable t) {
-                RemoteSupport.log("guarding the PvP act failed: " + t);
-            }
+            guardNextDungeonKey();
         }
     }
 
@@ -118,12 +126,12 @@ public final class ActLikeItCompatPatch {
         @SpirePostfixPatch
         public static void postfix(AbstractRoom room) {
             try {
-                if (!inPvpRun()) {
+                if (!(CardCrawlGame.dungeon instanceof FakeEnding)) {
                     return;
                 }
                 markPvpTransition();
                 String previous = CardCrawlGame.nextDungeon;
-                if (PVP_DUNGEON_KEY.equals(previous)) {
+                if (!isVanillaActKey(previous)) {
                     return;
                 }
                 CardCrawlGame.nextDungeon = PVP_DUNGEON_KEY;
@@ -136,9 +144,8 @@ public final class ActLikeItCompatPatch {
     }
 
     /**
-     * Last resort: whatever dungeon key reaches {@code CardCrawlGame.getDungeon} during a PvP run,
-     * the run continues with a PvP act instead of a vanilla act. The pending flag is cleared right
-     * away so a later normal run on the same device is never hijacked.
+     * Last resort: a vanilla act key that reaches {@code CardCrawlGame.getDungeon} during a PvP run
+     * becomes a fresh PvP act, no matter which code path wrote it. Other keys are never touched.
      */
     @SpirePatch2(clz = CardCrawlGame.class, method = "getDungeon",
             paramtypez = {String.class, AbstractPlayer.class})
@@ -146,23 +153,14 @@ public final class ActLikeItCompatPatch {
         @SpirePrefixPatch
         public static SpireReturn<AbstractDungeon> prefix(String key, AbstractPlayer p) {
             try {
-                boolean pending = pvpTransitionPending;
-                if (p == null || !inPvpRun()) {
+                AbstractPlayer target = p != null ? p : AbstractDungeon.player;
+                if (target == null || !isVanillaActKey(key) || !pvpActive()) {
                     return SpireReturn.Continue();
                 }
-                if (PVP_DUNGEON_KEY.equals(key)) {
-                    // the parent mod turns this key into a fresh PvP act itself
-                    if (pending) {
-                        pvpTransitionPending = false;
-                    }
-                    return SpireReturn.Continue();
-                }
-                pvpTransitionPending = false;
                 RemoteSupport.log("blocked the vanilla act '" + key
                         + "', the PvP run continues with the PvP dungeon");
-                return SpireReturn.Return(new FakeEnding(p, new ArrayList<String>()));
+                return SpireReturn.Return(new FakeEnding(target, new ArrayList<String>()));
             } catch (Throwable t) {
-                pvpTransitionPending = false;
                 RemoteSupport.log("blocking a vanilla act failed: " + t);
                 return SpireReturn.Continue();
             }
