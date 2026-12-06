@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "PvP尖塔联机与非PVP战斗跳过",
-  "description": "修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机与联机崩溃：入口改为 IP 直连（软键盘输入、地址记忆、开房地址横幅、返回键退出房间、端口释放），连接超时 30ms 提升到 6s，玩家标识稳定化并对 assignTeam 空指针兜底。地图内没有对手的非 PVP 战斗（事件战等）直接判定胜利并按原版流程发放奖励。新增同步层保护：无法用玩家标签表示的战斗生物（原版怪物、朋友怪物、旧版 ControlMoster）不再进入 creatureEncode 强转，效果只在本地生效，彻底消除 ClassCastException（如 Looter/Chosen 无法转换为 PlayerMonster）导致的崩溃。",
-  "version": "0.7.0",
+  "description": "修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机与联机崩溃：入口改为 IP 直连（软键盘输入、地址记忆、开房地址横幅、返回键退出房间、端口释放），连接超时 30ms 提升到 6s，玩家标识稳定化并对 assignTeam 空指针兜底。PVP 地牢内不再生成任何原版遭遇战：事件战（如 Looter 的骷髅事件）与普通战斗房直接判定胜利并按原版流程发放奖励。地图布局统一：第二层及之后各层改用第一层的房间布局（商店/火堆/宝箱/事件完全一致）。同步层保护：无法用玩家标签表示的生物（原版怪物、朋友怪物、旧版 ControlMoster）不再进入 creatureEncode 强转，效果只在本地生效，消除 ClassCastException 崩溃。",
+  "version": "0.8.0",
   "author": {
     "name": "空格屑",
     "email": "2820276412@qq.com"
