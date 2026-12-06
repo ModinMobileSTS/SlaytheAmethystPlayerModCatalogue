@@ -1,10 +1,14 @@
 package amethyst.pvp.remote;
 
 import com.evacipated.cardcrawl.modthespire.lib.SpireInstrumentPatch;
+import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch2;
+import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
+import java.net.Socket;
 import javassist.CannotCompileException;
 import javassist.expr.ExprEditor;
 import javassist.expr.MethodCall;
+import pvp_in_the_spire.AutomaticSocketServer;
 import pvp_in_the_spire.GlobalManager;
 import pvp_in_the_spire.screens.Buttons.ConnectButton;
 
@@ -51,6 +55,33 @@ public class NetworkTuningPatches {
                     }
                 }
             };
+        }
+    }
+
+    /**
+     * Small packets have to leave immediately. Without {@code TCP_NODELAY} Nagle's algorithm holds
+     * every small segment back until the previous one was acknowledged, so each lockstep exchange
+     * pays an extra delayed ACK (tens to hundreds of milliseconds on mobile networks) and the
+     * latency shown by the mod keeps growing during the match.
+     */
+    @SpirePatch2(clz = AutomaticSocketServer.class, method = SpirePatch.CONSTRUCTOR,
+            paramtypez = {Socket.class})
+    public static class JoinedSocketTuning {
+
+        @SpirePostfixPatch
+        public static void postfix(AutomaticSocketServer __instance) {
+            RemoteSupport.tuneSocket(__instance == null ? null : __instance.socket);
+        }
+    }
+
+    /** Same tuning for the socket the host accepts from its own listening socket. */
+    @SpirePatch2(clz = AutomaticSocketServer.class, method = SpirePatch.CONSTRUCTOR,
+            paramtypez = {int.class})
+    public static class HostSocketTuning {
+
+        @SpirePostfixPatch
+        public static void postfix(AutomaticSocketServer __instance) {
+            RemoteSupport.tuneSocket(__instance == null ? null : __instance.socket);
         }
     }
 }

@@ -49,7 +49,7 @@ import pvp_in_the_spire.dungeon.FakeEnding;
  */
 public final class BattleHealthSyncFix {
 
-    private static final long SNAPSHOT_INTERVAL_MS = 700L;
+    private static final long SNAPSHOT_INTERVAL_MS = 2500L;
 
     private static boolean warnedAmbiguous = false;
     private static int lastHealth = Integer.MIN_VALUE;

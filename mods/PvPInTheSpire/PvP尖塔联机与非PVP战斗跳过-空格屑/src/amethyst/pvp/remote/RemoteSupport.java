@@ -93,6 +93,30 @@ public final class RemoteSupport {
     /** Connects with a timeout that also works across the internet (used from the instrumentation). */
     public static void connectWithLongerTimeout(Socket socket, SocketAddress address) throws IOException {
         socket.connect(address, CONNECT_TIMEOUT_MS);
+        tuneSocket(socket);
+    }
+
+    /**
+     * Disables Nagle's algorithm on a game socket.
+     *
+     * <p>The whole PvP protocol is made of tiny request/response packets. With Nagle enabled every
+     * segment waits for the delayed ACK of the previous one, which on a mobile network adds tens to
+     * hundreds of milliseconds per exchange and makes the latency grow turn after turn.
+     */
+    public static void tuneSocket(Socket socket) {
+        if (socket == null || socket.isClosed()) {
+            return;
+        }
+        try {
+            socket.setTcpNoDelay(true);
+        } catch (Throwable t) {
+            log("disabling Nagle failed: " + t);
+        }
+        try {
+            socket.setKeepAlive(true);
+        } catch (Throwable ignored) {
+            // optional
+        }
     }
 
     // ------------------------------------------------------------------ hosting address
