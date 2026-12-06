@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "PvP尖塔联机与非PVP战斗跳过",
-  "description": "修复 PvP In The Spire 在安卓（Steam 为模拟实现）环境下的联机问题：Steam 大厅/P2P 不可用时把“联机大厅”入口改为“远程联机”，改走模组自带 IP 直连流程；IP 输入框支持安卓软键盘并记忆上次地址；主机开房后配置页顶部常驻显示“房间地址 ip:端口”；配置页返回键可退出房间回主菜单并释放端口；修复开房/加入时 PlayerManager.assignTeam 空指针（稳定玩家标识 + 玩家表兜底）；地图中不含对方玩家的非 PVP 战斗改为直接判定胜利并按原版流程结算奖励（金币/卡牌/药水/精英遗物）；连接超时放宽到 6 秒；补齐从联机页开局流程。",
-  "version": "0.6.0",
+  "description": "修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机与联机崩溃：入口改为 IP 直连（软键盘输入、地址记忆、开房地址横幅、返回键退出房间、端口释放），连接超时 30ms 提升到 6s，玩家标识稳定化并对 assignTeam 空指针兜底。地图内没有对手的非 PVP 战斗（事件战等）直接判定胜利并按原版流程发放奖励。新增同步层保护：无法用玩家标签表示的战斗生物（原版怪物、朋友怪物、旧版 ControlMoster）不再进入 creatureEncode 强转，效果只在本地生效，彻底消除 ClassCastException（如 Looter/Chosen 无法转换为 PlayerMonster）导致的崩溃。",
+  "version": "0.7.0",
   "author": {
     "name": "空格屑",
     "email": "2820276412@qq.com"
