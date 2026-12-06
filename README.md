@@ -202,9 +202,9 @@
 
 ### PvP尖塔远程联机修复
 
-修复 PvP In The Spire 在安卓（Steam 为模拟实现）环境下的联机问题：Steam 大厅/P2P 不可用时把“联机大厅”入口改为“远程联机”，改走模组自带 IP 直连流程；IP 输入框支持安卓软键盘并记忆上次地址；主机点“set as server”开房后，配置页（选人页）顶部常驻显示“房间地址 ip:端口”与使用提示（优先选择 Wi\-Fi 网段地址），解决开房后直接进入选人/配置页而看不到 IP 的问题；配置页的返回键可直接退出房间回到主菜单并释放端口，避免重开房间时端口被占用；连接超时由 30 毫秒放宽到 6 秒；模拟 Steam 下改用随机玩家标识并补齐开局流程。
+修复 PvP In The Spire 在安卓（Steam 为模拟实现）环境下的联机问题：Steam 大厅/P2P 不可用时把“联机大厅”入口改为“远程联机”，改走模组自带 IP 直连流程；IP 输入框支持安卓软键盘并记忆上次地址；主机开房后配置页顶部常驻显示“房间地址 ip:端口”与使用提示（优先 Wi\-Fi 网段地址）；配置页返回键可退出房间回主菜单并释放端口，重开房间不再端口占用；修复开房/加入房间时 PlayerManager\.assignTeam 的空指针崩溃（稳定玩家标识 \+ 玩家表兜底）；连接超时由 30 毫秒放宽到 6 秒；补齐从联机页开局流程。
 
-- **补丁版本**：`0.4.0`
+- **补丁版本**：`0.5.0`
 - **作者**：空格屑
 - **适用版本**：`0.6.3`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/PvPInTheSpire/PvP%E5%B0%96%E5%A1%94%E8%BF%9C%E7%A8%8B%E8%81%94%E6%9C%BA%E4%BF%AE%E5%A4%8D-%E7%A9%BA%E6%A0%BC%E5%B1%91/amethyst.ai.patch.pvpinthespire.patch-1796483997790-8aff3624.jar)
