@@ -202,9 +202,9 @@
 
 ### PvP尖塔联机与非PVP战斗跳过
 
-修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机与联机崩溃，并兼容 Act Like It：IP 直连联机（软键盘、地址记忆、开房地址横幅、返回键退出、端口释放），连接超时 6s，玩家标识稳定与 assignTeam/玩家条目空值保护。PVP 地牢内不再生成原版遭遇战，事件战与普通战斗房直接按原版流程发奖励；第二层及之后各层改用第一层布局。同步层跳过无法用玩家标签表示的生物。兼容 Act Like It：离幕时恢复被改写的下一幕地牢键，并在 getDungeon 处拦截其余原版幕，使 PvP 对局始终保持在 PvP 地牢内，不会变成原版城市/深处地图。
+修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机、联机崩溃与血量不同步：IP 直连联机（软键盘、地址记忆、地址横幅、返回退出、端口释放），连接超时 6s，玩家标识稳定与空值保护；PVP 地牢内不生成原版遭遇战、事件战直接发奖励，第二层起沿用第一层布局；兼容 Act Like It，PvP 对局不会被换成原版城市/深处地图；同步层跳过无法用玩家标签表示的生物。血量同步修复：把原本只写给旧版 ControlMoster 的治疗包、复活包与 HP/格挡快照改为在队伍模式下写入对方玩家的镜像怪物，并在战斗中持续发送自己权威的 HP/格挡快照以纠正漂移。
 
-- **补丁版本**：`0.10.0`
+- **补丁版本**：`0.11.0`
 - **作者**：空格屑
 - **适用版本**：`0.6.3`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/PvPInTheSpire/PvP%E5%B0%96%E5%A1%94%E8%81%94%E6%9C%BA%E4%B8%8E%E9%9D%9EPVP%E6%88%98%E6%96%97%E8%B7%B3%E8%BF%87-%E7%A9%BA%E6%A0%BC%E5%B1%91/amethyst.ai.patch.pvpinthespire.patch-1796483997790-8aff3624.jar)
