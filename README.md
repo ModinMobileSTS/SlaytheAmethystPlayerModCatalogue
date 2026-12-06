@@ -711,6 +711,19 @@ Fear And Hunger 模组原本无条件替换全部游戏音乐（主菜单、三�
 
 ---
 
+## hextechrunes
+
+### 海克斯崩坠模式兼容
+
+修复 Downfall（崩坠）Evil Mode 下海克斯强化完全不出现的问题：崩坠模式用 HeartEvent 替代 Neow 事件，原模组只在 NeowEvent 按钮结算时给出第1幕选择、第2\\/3幕依赖地图起始判定，因此三幕都拿不到海克斯。补丁改为在每幕地图起始（未选第一个房间时）统一补触发一次海克斯选择界面，并按幕次\\/档位权重抽取，同时加入“每幕只弹一次”的互斥，避免与原模组自带的触发重复弹出。另外抽卡池改为优先通用\\/本职业海克斯，候选不足 3 个时用其他职业海克斯补足，保证崩坠角色也有完整 3 选 1。
+
+- **补丁版本**：`0.1.0`
+- **作者**：八云蓝
+- **适用版本**：`0.1.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/hextechrunes/%E6%B5%B7%E5%85%8B%E6%96%AF%E5%B4%A9%E5%9D%A0%E6%A8%A1%E5%BC%8F%E5%85%BC%E5%AE%B9-%E5%85%AB%E4%BA%91%E8%93%9D/amethyst.ai.patch.hextechrunes.patch-1796493078556-a48703fa.jar)
+
+---
+
 ## hubris
 
 ### 香料成瘾重做
