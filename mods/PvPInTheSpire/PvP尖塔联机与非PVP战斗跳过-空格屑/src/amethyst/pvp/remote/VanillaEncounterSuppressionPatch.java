@@ -44,12 +44,20 @@ public final class VanillaEncounterSuppressionPatch {
         return CardCrawlGame.dungeon instanceof FakeEnding;
     }
 
+    /**
+     * Encounter keys that belong to the PvP battle itself. The parent mod answers these with the
+     * opponent group, so they must not be suppressed here: only vanilla encounters are dropped.
+     */
+    private static boolean isPvpEncounter(String key) {
+        return "ControlMoster".equals(key) || "The Heart".equals(key);
+    }
+
     /** Event driven fights, e.g. {@code MonsterHelper.getEncounter("Dead Adventurer")}. */
     @SpirePatch2(clz = MonsterHelper.class, method = "getEncounter", paramtypez = {String.class})
     public static class EventEncounterPatch {
         @SpirePrefixPatch
         public static SpireReturn<MonsterGroup> prefix(String key) {
-            if (!pvpDungeonActive()) {
+            if (!pvpDungeonActive() || isPvpEncounter(key)) {
                 return SpireReturn.Continue();
             }
             RemoteSupport.log("suppressed the vanilla encounter '" + key

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "PvP尖塔联机与非PVP战斗跳过",
-  "description": "修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机与联机崩溃：入口改为 IP 直连（软键盘输入、地址记忆、开房地址横幅、返回键退出房间、端口释放），连接超时 30ms 提升到 6s，玩家标识稳定化并对 assignTeam 空指针兜底。PVP 地牢内不再生成原版遭遇战（事件战与普通战斗房直接按原版流程发放奖励），第二层及之后各层改用第一层的房间布局。同步层会跳过无法用玩家标签表示的生物。新增玩家条目空值保护：没有战斗化身的玩家（掉线/崩溃残留的幽灵条目、尚未生成怪物的玩家）不再在 loadInfoToMonster/isDead/resetPlayerTexture 处触发 NullPointerException，而是跳过并记录日志。",
-  "version": "0.9.0",
+  "description": "修复 PvP In The Spire 在安卓/模拟 Steam 环境下的联机与联机崩溃，并兼容 Act Like It：IP 直连联机（软键盘、地址记忆、开房地址横幅、返回键退出、端口释放），连接超时 6s，玩家标识稳定与 assignTeam/玩家条目空值保护。PVP 地牢内不再生成原版遭遇战，事件战与普通战斗房直接按原版流程发奖励；第二层及之后各层改用第一层布局。同步层跳过无法用玩家标签表示的生物。兼容 Act Like It：离幕时恢复被改写的下一幕地牢键，并在 getDungeon 处拦截其余原版幕，使 PvP 对局始终保持在 PvP 地牢内，不会变成原版城市/深处地图。",
+  "version": "0.10.0",
   "author": {
     "name": "空格屑",
     "email": "2820276412@qq.com"
