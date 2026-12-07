@@ -57,6 +57,11 @@ public final class ActLikeItCompatPatch {
         lastPvpSeenMs = System.currentTimeMillis();
     }
 
+    /** True while a PvP match is running, including the moment the next PvP act is created. */
+    static boolean isPvpActive() {
+        return pvpActive();
+    }
+
     /** True while a PvP act is current, or while its replacement is being created. */
     private static boolean pvpActive() {
         if (CardCrawlGame.dungeon instanceof FakeEnding) {

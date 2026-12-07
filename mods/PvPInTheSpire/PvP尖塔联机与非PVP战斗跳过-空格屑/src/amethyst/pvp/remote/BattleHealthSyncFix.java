@@ -194,7 +194,12 @@ public final class BattleHealthSyncFix {
         @SpirePostfixPatch
         public static void postfix() {
             try {
-                if (!pvpBattleRunning() || AutomaticSocketServer.globalServer == null) {
+                if (!pvpBattleRunning()) {
+                    lastHealth = Integer.MIN_VALUE;
+                    lastBlock = Integer.MIN_VALUE;
+                    return;
+                }
+                if (AutomaticSocketServer.globalServer == null) {
                     return;
                 }
                 int health = AbstractDungeon.player.currentHealth;

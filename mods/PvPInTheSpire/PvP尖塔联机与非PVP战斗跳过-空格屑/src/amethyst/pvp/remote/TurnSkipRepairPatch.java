@@ -36,6 +36,8 @@ import pvp_in_the_spire.player_management.PlayerManager;
 public final class TurnSkipRepairPatch {
 
     private static PlayerMonster lastDecodedPlayer = null;
+    private static long lastDecodedAtMs = 0L;
+    private static final long DECODED_TTL_MS = 2000L;
 
     private TurnSkipRepairPatch() {
     }
@@ -47,6 +49,7 @@ public final class TurnSkipRepairPatch {
         @SpirePostfixPatch
         public static PlayerMonster postfix(PlayerMonster __result) {
             lastDecodedPlayer = __result;
+            lastDecodedAtMs = System.currentTimeMillis();
             return __result;
         }
     }
@@ -57,7 +60,11 @@ public final class TurnSkipRepairPatch {
         @SpirePostfixPatch
         public static void postfix() {
             PlayerMonster sender = lastDecodedPlayer;
+            long decodedAt = lastDecodedAtMs;
             lastDecodedPlayer = null;
+            if (sender != null && System.currentTimeMillis() - decodedAt > DECODED_TTL_MS) {
+                sender = null;
+            }
             try {
                 if (sender == null || !(CardCrawlGame.dungeon instanceof FakeEnding)) {
                     return;
