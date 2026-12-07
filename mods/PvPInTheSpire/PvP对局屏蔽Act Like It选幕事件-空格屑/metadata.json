@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "PvP对局屏蔽Act Like It选幕事件",
+  "description": "可选补丁（依赖 Act Like It，未安装时无法加载）：PvP 对局内屏蔽 Act Like It 的「岔路」选幕事件（Get Forked）。把 actlikeit.dungeons.CustomDungeon#isForkNecessary() 在 PvP 对局内强制为 false，一处判定同时覆盖 ProceedButton 换幕、心脏房、门后解锁三个入口；PvP 幕固定为同一个 FakeEnding，选幕没有意义，而事件房会顶掉当前房间、隐藏继续按钮并要求选择，联机中只有一侧看得到，容易一边卡事件房一边已进入下一幕。非 PvP 时完全放行，不影响单人 Act Like It 选幕。PvP 状态由 CardCrawlGame.dungeon instanceof FakeEnding + 10 秒短时记忆判定（AbstractDungeon.update 每帧刷新，兜住换幕瞬间 dungeon 置空的窗口），自带判定、不依赖主补丁。",
+  "version": "0.1.0",
+  "author": {
+    "name": "空格屑",
+    "email": "2820276412@qq.com"
+  },
+  "target": {
+    "modId": "PvPInTheSpire",
+    "workshopId": "3079461091",
+    "versions": [
+      "0.6.3"
+    ]
+  },
+  "jar": "amethyst.ai.patch.pvpinthespire.patch-1796651710222-0aa58f29.jar"
+}
