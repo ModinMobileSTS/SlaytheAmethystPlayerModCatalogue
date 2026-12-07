@@ -199,30 +199,43 @@ public final class BattleHealthSyncFix {
                     lastBlock = Integer.MIN_VALUE;
                     return;
                 }
-                if (AutomaticSocketServer.globalServer == null) {
-                    return;
-                }
-                int health = AbstractDungeon.player.currentHealth;
-                int block = AbstractDungeon.player.currentBlock;
-                if (health == lastHealth && block == lastBlock) {
-                    return;
-                }
-                long now = System.currentTimeMillis();
-                if (now - lastSnapshotTime < SNAPSHOT_INTERVAL_MS) {
-                    return;
-                }
-                AutomaticSocketServer server = AutomaticSocketServer.getServer();
-                if (server == null || server.streamHandle == null) {
-                    return;
-                }
-                HealthSyncAction.battleHealthEncode(server.streamHandle);
-                server.send();
-                lastHealth = health;
-                lastBlock = block;
-                lastSnapshotTime = now;
+                pushSnapshotNow(SNAPSHOT_INTERVAL_MS);
             } catch (Throwable t) {
                 RemoteSupport.log("sending the health snapshot failed: " + t);
             }
         }
+    }
+
+    /**
+     * 立刻补发一次绝对血量 / 格挡快照（带最小间隔限制）。
+     *
+     * <p>伤害落地后调用它，对方屏幕上我的血条马上就会被纠正成权威值，而不是等下一次
+     * 2.5 秒的定时快照——这样一旦某次伤害在两边的计算不一致，读数也不会一直分叉下去。
+     */
+    static void pushSnapshotNow(long minIntervalMs) {
+        if (!pvpBattleRunning() || AbstractDungeon.player == null) {
+            return;
+        }
+        if (AutomaticSocketServer.globalServer == null) {
+            return;
+        }
+        int health = AbstractDungeon.player.currentHealth;
+        int block = AbstractDungeon.player.currentBlock;
+        if (health == lastHealth && block == lastBlock) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - lastSnapshotTime < minIntervalMs) {
+            return;
+        }
+        AutomaticSocketServer server = AutomaticSocketServer.getServer();
+        if (server == null || server.streamHandle == null) {
+            return;
+        }
+        HealthSyncAction.battleHealthEncode(server.streamHandle);
+        server.send();
+        lastHealth = health;
+        lastBlock = block;
+        lastSnapshotTime = now;
     }
 }
