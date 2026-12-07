@@ -1022,6 +1022,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## thebwomphmod
+
+### The Bwomph 汉化
+
+为 The Bwomph Mod 提供简体中文本地化：翻译全部卡牌名称/描述/风味文本、能力文本、遗物文本、角色选择与心脏/吸血鬼文本、波姆与胸罩图标提示、“无法打出”提示，并注册中文关键词（波姆、胸罩）。
+
+- **补丁版本**：`1.0.1`
+- **作者**：guideng
+- **适用版本**：`0.2.3`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/thebwomphmod/The%20Bwomph%20%E6%B1%89%E5%8C%96-guideng/amethyst.ai.patch.thebwomphmod.patch-1796616556917-93a69401.jar)
+
+---
+
 ## umapyoi
 
 ### The Uma 中文本地化
