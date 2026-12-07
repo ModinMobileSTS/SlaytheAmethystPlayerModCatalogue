@@ -7,9 +7,9 @@
 
 ### 猎宝与三职业卡图共存
 
-同时启用「战士哥,鸡煲,观者卡图娘化」与「二刺螈猎宝卡图」时，两者覆盖同一批卡图集页面\(cards/cards\.png\~cards5\.png 及 oldCards/ 旧版卡图页\)，后加载者整页生效，另一套角色的卡面会回退成原版。本补丁在卡图集加载后按区域合成两包同名页面：绿色\(猎宝\)区域取猎宝包，红/蓝/紫/无色等区域取主包，并用 glTexSubImage2D 直接覆盖原有图集纹理像素\(不新建、不销毁纹理\)，使两套娘化卡面同时生效且不额外占用纹理内存。
+同时启用「战士哥,鸡煲,观者卡图娘化」与「二刺螈猎宝卡图」时，两者覆盖同一批卡图集页面\(cards/cards\.png\~cards5\.png 及 oldCards/ 旧版卡图页\)，后加载者整页生效，另一套角色的卡面会回退成原版。本补丁在卡图集加载后按区域合成两包同名页面：绿色\(猎宝\)区域取猎宝包，红/蓝/紫/无色等区域取主包，并用 glTexSubImage2D 直接覆盖原有图集纹理像素\(不新建、不销毁纹理\)，使两套娘化卡面同时生效且不额外占用纹理内存。加载时按 modid 精确匹配两个卡图包，找不到则按模组名/jar 文件名关键字回退匹配，便于在电脑版安装不同来源的同名卡图包时使用。
 
-- **补丁版本**：`0.2.0`
+- **补丁版本**：`0.2.1`
 - **作者**：lc2005
 - **适用版本**：`1.0.0`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/AnimeTheIronCladAndTheDefect/%E7%8C%8E%E5%AE%9D%E4%B8%8E%E4%B8%89%E8%81%8C%E4%B8%9A%E5%8D%A1%E5%9B%BE%E5%85%B1%E5%AD%98-lc2005/amethyst.ai.patch.animetheironcladandthedefect.patch-1795895532982-bce4635a.jar)
