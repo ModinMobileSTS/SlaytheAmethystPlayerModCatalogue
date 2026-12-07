@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "The Bwomph 汉化",
+  "description": "为 The Bwomph Mod 提供简体中文本地化：翻译全部卡牌名称/描述/风味文本、能力文本、遗物文本、角色选择与心脏/吸血鬼文本、波姆与胸罩图标提示、“无法打出”提示，并注册中文关键词（波姆、胸罩）。",
+  "version": "1.0.1",
+  "author": {
+    "name": "guideng",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "thebwomphmod",
+    "workshopId": "3821674581",
+    "versions": [
+      "0.2.3"
+    ]
+  },
+  "jar": "amethyst.ai.patch.thebwomphmod.patch-1796616556917-93a69401.jar"
+}
