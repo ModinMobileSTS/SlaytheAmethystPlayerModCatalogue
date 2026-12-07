@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "PvP尖塔联机与非PVP战斗跳过",
-  "description": "修复 PvP 联机兼容、战斗同步与相关崩溃（仅对 Amethyst/安卓+直连环境生效，真 Steam 桌面端保持原行为）：1) 联机入口改为「远程联机」IP 直连、连接超时延长、开房地址横幅、返回键退出与端口释放；2) 修复开局崩溃、玩家标识稳定化、assignTeam 空指针兜底；3) 非 PVP 战斗不再生成原版遭遇，房间直接判定胜利并发放奖励；4) 同步层丢弃无法用玩家标签表达的生物，避免强转崩溃；5) 修复三层后房主被 Act Like It 送进原版心脏房；6) 修复 PVP 血量/格挡不同步；7) 恢复模组原生随机地图布局；8) 修复清除负面 buff 卡崩溃；9) 修复「跳过敌方回合」卡死锁；10) 修复延迟叠加；11) 遗物伤害钩子保护；12) 断线后的发包风暴处理；13) 离开 PvP 战斗时重置血量快照基线；14) 减伤/免伤 buff 补算（atDamageReceive / atDamageFinalReceive，标记 + 落地后立即补发血量快照）；15) 修复父模组「靴子」遗物 hack 顺带关掉「无实体」免伤的问题；16) 伤害诊断日志；17) 镜像自定义 buff：父模组 PowerMapping 只认已登记 ID，带命名空间的自定义 buff（如 valencina:OdinEye「受到伤害减少 X」）在对面替身身上不存在，现按「模组ID:名字」猜类名反射重建并缓存；18) 父模组把镜像 buff 包成只显示图标的 PowerShell（不重写伤害钩子），现在 PlayerMonster.changeDamageInfo 之后会把壳里的真身取出来补跑 onAttackedToChangeDamage；19) 0.20.1 修复上述镜像引入的崩溃：只在「替身 owner + 战斗房间（currRoom.monsters 非空）」时才镜像，避免父模组 ApplyPowerAction 构造里 AbstractDungeon.getMonsters() 空指针，并补全 ID/name/owner/type/description 字段。说明：Act Like It 选幕屏蔽已拆成独立可选补丁。",
-  "version": "0.20.1",
+  "description": "修复 PvP 联机兼容、战斗同步与相关崩溃（仅对 Amethyst/安卓+直连环境生效，真 Steam 桌面端保持原行为）：1) 联机入口改为「远程联机」IP 直连、连接超时延长、开房地址横幅、返回键退出与端口释放；2) 修复开局崩溃、玩家标识稳定化、assignTeam 空指针兜底；3) 非 PVP 战斗不再生成原版遭遇，房间直接判定胜利并发放奖励；4) 同步层丢弃无法用玩家标签表达的生物，避免强转崩溃；5) 修复三层后房主被 Act Like It 送进原版心脏房；6) 修复 PVP 血量/格挡不同步；7) 恢复模组原生随机地图布局；8) 修复清除负面 buff 卡崩溃；9) 修复「跳过敌方回合」卡死锁；10) 修复延迟叠加；11) 遗物伤害钩子保护；12) 断线后的发包风暴处理；13) 离开 PvP 战斗时重置血量快照基线；14) 减伤/免伤 buff 补算（atDamageReceive / atDamageFinalReceive）；15) 修复父模组「靴子」遗物 hack 顺带关掉「无实体」免伤的问题；16) 镜像带命名空间的自定义 buff（如 valencina:OdinEye），并在 PlayerMonster.changeDamageInfo 后补跑壳内真身的 onAttackedToChangeDamage；17) 只在「替身 owner + 战斗房间」时才镜像，避免父模组 ApplyPowerAction 构造里 AbstractDungeon.getMonsters() 空指针（火堆/商店/地图/奖励等非战斗房间 monsters 为 null 时必然触发，表现为第二层火堆闪退且无错误报告）；18) 新增 pvp-diag.log 精简诊断文件（只记补丁关键日志与未捕获异常堆栈，超 512KB 自动轮转，与 hs_err 同目录），方便手机上发送日志。说明：Act Like It 选幕屏蔽已拆成独立可选补丁。",
+  "version": "0.20.3",
   "author": {
     "name": "空格屑",
     "email": "2820276412@qq.com"

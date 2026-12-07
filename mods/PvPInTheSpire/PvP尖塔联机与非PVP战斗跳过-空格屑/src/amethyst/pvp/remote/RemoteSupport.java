@@ -412,7 +412,19 @@ public final class RemoteSupport {
         }
     }
 
+    /**
+     * 同时写控制台（进 SlayTheSpire.log）和我自己的小日志文件（pvp-diag.log）。
+     *
+     * <p>游戏主日志在装了上百个 mod 时会涨到几十 MB，手机上根本发不出来，
+     * 所以这里额外落一份只含关键行的文件，见 {@link DiagnosticFileLog}。
+     */
     public static void log(String message) {
         System.out.println(TAG + message);
+        try {
+            DiagnosticFileLog.installOnce();
+            DiagnosticFileLog.write(TAG + message);
+        } catch (Throwable ignored) {
+            // 记录失败绝不影响游戏流程
+        }
     }
 }

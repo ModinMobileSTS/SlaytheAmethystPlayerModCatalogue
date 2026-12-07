@@ -68,9 +68,12 @@ public final class MirrorPowerResolutionFix {
                 if (!isProxy(owner)) {
                     return SpireReturn.Continue();
                 }
-                // 非战斗房间 monsters 为 null，父模组的 ApplyPowerAction 构造里
-                // AbstractDungeon.getMonsters().areMonstersBasicallyDead() 会空指针
-                AbstractRoom room = AbstractDungeon.getCurrRoom();
+                // 非战斗房间（火堆 / 商店 / 地图 / 奖励）monsters 为 null，父模组的
+                // ApplyPowerAction 构造里 AbstractDungeon.getMonsters().areMonstersBasicallyDead()
+                // 会空指针，直接闪退。切房瞬间 currMapNode 也可能是 null，所以先判它。
+                AbstractRoom room = AbstractDungeon.currMapNode == null
+                        ? null
+                        : AbstractDungeon.getCurrRoom();
                 if (room == null || room.monsters == null) {
                     return SpireReturn.Continue();
                 }
