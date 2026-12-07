@@ -62,14 +62,17 @@ public class WizardRobeMod implements EditStringsSubscriber, EditRelicsSubscribe
 
     @Override
     public void receivePostUpdate() {
-        DamageRegressionChecks.onUpdate();
-        InteractionRegressionChecks.onUpdate();
-        QueueProgressionChecks.onUpdate();
+        // Test fixtures execute real damage/onEquip code and must never run in player sessions.
+        if (Boolean.getBoolean("wizardrobe.regressionChecks")) {
+            DamageRegressionChecks.onUpdate();
+            InteractionRegressionChecks.onUpdate();
+            QueueProgressionChecks.onUpdate();
+        }
     }
 
     @Override
     public void receivePostInitialize() {
-        SocketSafetyChecks.run();
+        if (Boolean.getBoolean("wizardrobe.regressionChecks")) SocketSafetyChecks.run();
     }
 
     @Override

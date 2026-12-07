@@ -153,7 +153,9 @@ public final class StartingRelicQueue implements CustomSavable<StartingRelicQueu
 
     public static boolean deferMap(boolean dismissable) {
         StartingQueueDiagnostics.mapAttempt(dismissable);
-        if (!busy()) return false;
+        // A very early leave can arrive before Neow.update's GiveRewards postfix.
+        // An empty pending list is not proof that the starting batch has been captured.
+        if (!busy() && !awaitingBatch()) return false;
         // ProceedButton can close the optional opening potion reward screen directly,
         // without dispatching another Neow button. It sets COMPLETE before opening map.
         if (AbstractDungeon.currMapNode != null
@@ -163,6 +165,32 @@ public final class StartingRelicQueue implements CustomSavable<StartingRelicQueu
         deferredDismissable = dismissable;
         StartingQueueDiagnostics.event("starting queue deferred map request");
         return true;
+    }
+
+    private static boolean awaitingBatch() {
+        if (capturedBatch || !connected() || AbstractDungeon.player == null
+                || AbstractDungeon.currMapNode == null || AbstractDungeon.actNum > 1
+                || AbstractDungeon.floorNum > 1
+                || !(AbstractDungeon.getCurrRoom() instanceof com.megacrit.cardcrawl.neow.NeowRoom)) return false;
+        try {
+            return Class.forName("spireTogether.patches.StartingItemsPatches")
+                    .getField("giveRewards").getBoolean(null);
+        } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
+    }
+
+    private static void releaseMap() {
+        if (!deferredMap || capturing || awaitingBatch()) return;
+        boolean dismissable = deferredDismissable;
+        deferredMap = false;
+        if (AbstractDungeon.previousScreen == AbstractDungeon.CurrentScreen.COMBAT_REWARD)
+            AbstractDungeon.previousScreen = null;
+        // The leave prefix intentionally did not execute AbstractEvent.openMap.
+        // Apply its phase transition only now, after every interaction has finished.
+        if (AbstractDungeon.currMapNode != null
+                && AbstractDungeon.getCurrRoom() instanceof com.megacrit.cardcrawl.neow.NeowRoom)
+            AbstractDungeon.getCurrRoom().phase = AbstractRoom.RoomPhase.COMPLETE;
+        StartingQueueDiagnostics.event("starting queue releasing deferred map");
+        AbstractDungeon.dungeonMapScreen.open(dismissable);
     }
 
     private StartingRelicQueue() { }
@@ -255,7 +283,10 @@ public final class StartingRelicQueue implements CustomSavable<StartingRelicQueu
         AbstractRoom room = AbstractDungeon.getCurrRoom();
         if (room == null || room.phase == AbstractRoom.RoomPhase.COMBAT || !dialogueReady) return;
         if (pending.isEmpty()) {
-            if (idle()) checkpoint(room);
+            if (idle() && !capturing && !awaitingBatch()) {
+                checkpoint(room);
+                releaseMap();
+            }
             return;
         }
         if (issued && active == null) {
@@ -326,14 +357,7 @@ public final class StartingRelicQueue implements CustomSavable<StartingRelicQueu
             checkpointNeeded = true;
             checkpoint(room);
             if (pending.isEmpty()) {
-                if (deferredMap) {
-                    deferredMap = false;
-                    // A blocked ProceedButton may have left COMBAT_REWARD as previousScreen.
-                    if (AbstractDungeon.previousScreen == AbstractDungeon.CurrentScreen.COMBAT_REWARD)
-                        AbstractDungeon.previousScreen = null;
-                    StartingQueueDiagnostics.event("starting queue releasing deferred map");
-                    AbstractDungeon.dungeonMapScreen.open(deferredDismissable);
-                }
+                releaseMap();
                 return;
             }
         }
@@ -404,7 +428,9 @@ public final class StartingRelicQueue implements CustomSavable<StartingRelicQueu
         return type == com.megacrit.cardcrawl.vfx.scene.LightFlareLEffect.class
                 || type == com.megacrit.cardcrawl.vfx.scene.LightFlareMEffect.class
                 || type == com.megacrit.cardcrawl.vfx.scene.TorchParticleLEffect.class
-                || type == com.megacrit.cardcrawl.vfx.scene.TorchParticleMEffect.class;
+                || type == com.megacrit.cardcrawl.vfx.scene.TorchParticleMEffect.class
+                || type == com.megacrit.cardcrawl.vfx.scene.LightFlareSEffect.class
+                || type == com.megacrit.cardcrawl.vfx.scene.TorchParticleSEffect.class;
     }
 
     public static void reset() {

@@ -25,7 +25,7 @@ public final class StartingQueueDiagnostics {
     private StartingQueueDiagnostics() { }
 
     public static void initialized() {
-        info("diagnostics ready version=1.9.21; destination=game logger (SlayTheSpire.log); "
+        info("diagnostics ready version=2.0.3; destination=game logger (SlayTheSpire.log); "
                 + "queue wait excludes verified ambient torch/glare effects; queueChecks="
                 + Boolean.getBoolean("wizardrobe.queueChecks"));
     }

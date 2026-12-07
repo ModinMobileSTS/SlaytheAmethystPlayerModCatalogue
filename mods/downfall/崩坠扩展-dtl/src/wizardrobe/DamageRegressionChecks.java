@@ -98,17 +98,17 @@ final class DamageRegressionChecks {
             check(plain.isDamageModified, "damage-modified flag missing");
             Strike_Red filled = new Strike_Red();
             gem(filled);
-            expect(filled, first, 9, 9, "base 6 / gem");
+            expect(filled, first, 8, 8, "base 6 / gem");
             Strike_Red empty = new Strike_Red();
             PunchedSocketsModifier.punch(empty);
             expect(empty, first, 5, 5, "empty socket");
             player.powers.add(new StrengthPower(player, 6));
             expect(plain, first, 9, 9, "6 + 6 Strength / no gem");
-            expect(filled, first, 17, 17, "6 + 6 Strength / gem");
+            expect(filled, first, 16, 16, "6 + 6 Strength / gem");
             player.powers.add(new WeakPower(player, 1, false));
             first.powers.add(new VulnerablePower(first, 1, false));
             expect(plain, first, 7, 10, "Strength + Weak + Vulnerable / no gem");
-            expect(filled, first, 13, 19, "Strength + Weak + Vulnerable / gem");
+            expect(filled, first, 12, 18, "Strength + Weak + Vulnerable / gem");
             Cleave multi = new Cleave();
             multi.baseDamage = 6;
             expect(multi, first, 7, 10, "multi / no gem");
@@ -116,9 +116,9 @@ final class DamageRegressionChecks {
             check(multi.multiDamage.length == 2 && multi.multiDamage[0] == 10 && multi.multiDamage[1] == 7,
                     "multi lost per-enemy Vulnerable");
             gem(multi);
-            expect(multi, first, 13, 19, "multi / gem");
+            expect(multi, first, 12, 18, "multi / gem");
             multi.calculateCardDamage(first);
-            check(multi.multiDamage[0] == 19 && multi.multiDamage[1] == 13, "multi gem per-enemy damage");
+            check(multi.multiDamage[0] == 18 && multi.multiDamage[1] == 12, "multi gem per-enemy damage");
             player.powers.clear();
             first.powers.clear();
             CardModifierManager.addModifier(plain, new FinalBonus());
@@ -127,13 +127,14 @@ final class DamageRegressionChecks {
             exact.baseDamage = 10;
             expect(exact, first, 7, 7, "exact 10 * 0.7");
             gem(exact);
-            expect(exact, first, 14, 14, "exact 10 * 1.4");
+            expect(exact, first, 13, 13, "exact 10 * 1.3");
             exact.baseDamage = 0;
             expect(exact, first, 0, 0, "zero");
             Defend_Red block = new Defend_Red();
             block.applyPowers();
             check(block.block == 5, "blight changed Block");
             check(GemRules.scaled(0.00001f, empty) == 1f, "small positive damage erased");
+            testModifierBindings(first);
             testGemification(first, second, filled);
             System.out.println("[wizardrobe] DamageRegressionChecks PASSED (" + assertions
                     + "): Strength, Weak, Vulnerable, final modifiers, single/multi, preview, repeat, zero, Block");
@@ -179,17 +180,20 @@ final class DamageRegressionChecks {
         DamageInfo gemInfo = new DamageInfo(AbstractDungeon.player, 10);
         com.evacipated.cardcrawl.mod.stslib.damagemods.DamageModifierManager.bindInstigator(gemInfo, gemmed);
         first.damage(gemInfo);
-        check(first.currentHealth == 85 && first.lastDamageTaken == 8, "one gem reduces final damage by 40 percent");
+        check(first.currentHealth == 86 && first.lastDamageTaken == 7, "gemmed attack still receives 50 percent reduction");
         check(power.amount == 3, "damage consumed turns");
         first.powers.removeIf(p -> p instanceof LateBonus);
         first.damage(new DamageInfo(null, 5, DamageInfo.DamageType.THORNS));
-        check(first.currentHealth == 83, "non-card damage and floor rounding");
+        check(first.currentHealth == 84, "non-card damage and floor rounding");
         first.damage(new DamageInfo(null, 1, DamageInfo.DamageType.HP_LOSS));
-        check(first.currentHealth == 83, "one damage halves to zero");
+        check(first.currentHealth == 84, "one damage halves to zero");
         power.atEndOfRound();
         check(AbstractDungeon.actionManager.actions.size() == 1
-                && AbstractDungeon.actionManager.actions.get(0) instanceof com.megacrit.cardcrawl.actions.common.ReducePowerAction,
+                && AbstractDungeon.actionManager.actions.get(0) instanceof wizardrobe.actions.LocalGemificationAction,
                 "end of enemy round must reduce one layer");
+        AbstractDungeon.actionManager.actions.remove(0).update();
+        check(power.amount == 2, "local end of round must reduce exactly one layer");
+        testLocalTurnEffects();
         AbstractDungeon.actionManager.actions.clear();
         testGemCounts(first);
         first.powers.clear();
@@ -204,7 +208,7 @@ final class DamageRegressionChecks {
             DamageInfo bypass = new DamageInfo(AbstractDungeon.player, 10);
             com.evacipated.cardcrawl.mod.stslib.damagemods.DamageModifierManager.bindInstigator(bypass, gemmed);
             boss.damage(bypass);
-            check(boss.currentHealth == 985 && boss.lastDamageTaken == 8, "Downfall boss one gem reduction");
+            check(boss.currentHealth == 986 && boss.lastDamageTaken == 7, "Downfall boss gem attack still halved");
             testGemCounts(boss);
         } finally {
             charbosses.bosses.AbstractCharBoss.finishedSetup = oldSetup;
@@ -226,6 +230,88 @@ final class DamageRegressionChecks {
         check(AbstractDungeon.actionManager.actions.isEmpty(), "non-play trigger granted block");
     }
 
+    private static void testModifierBindings(AbstractMonster target) {
+        java.util.ArrayList<com.megacrit.cardcrawl.daily.mods.AbstractDailyMod> old =
+                com.megacrit.cardcrawl.helpers.ModHelper.enabledMods;
+        try {
+            Strike_Red attack = new Strike_Red();
+            attack.baseDamage = 10;
+            for (int i = 0; i < 5; i++) gem(attack);
+            Defend_Red skill = new Defend_Red();
+            skill.baseDamage = 10;
+            for (int i = 0; i < 5; i++) gem(skill);
+            for (int mode = 0; mode < 4; mode++) {
+                com.megacrit.cardcrawl.helpers.ModHelper.enabledMods = new java.util.ArrayList<com.megacrit.cardcrawl.daily.mods.AbstractDailyMod>();
+                boolean hunter = (mode & 1) != 0;
+                boolean gemPower = (mode & 2) != 0;
+                if (hunter) com.megacrit.cardcrawl.helpers.ModHelper.enabledMods.add(com.megacrit.cardcrawl.helpers.ModHelper.getMod(GemRules.HUNTER));
+                if (gemPower) com.megacrit.cardcrawl.helpers.ModHelper.enabledMods.add(com.megacrit.cardcrawl.helpers.ModHelper.getMod(GemRules.GEM_POWER));
+                int damage = 10 + (hunter ? 3 : 0) + (gemPower ? 5 : 0);
+                expect(attack, target, damage, damage, "modifier binding mode=" + mode);
+                expect(skill, target, hunter ? 13 : 10, hunter ? 13 : 10, "skill excludes attack bonus mode=" + mode);
+                skill.type = AbstractCard.CardType.POWER;
+                expect(skill, target, hunter ? 13 : 10, hunter ? 13 : 10, "power excludes attack bonus mode=" + mode);
+                skill.type = AbstractCard.CardType.SKILL;
+            }
+        } finally {
+            com.megacrit.cardcrawl.helpers.ModHelper.enabledMods = old;
+        }
+    }
+
+    private static void testLocalTurnEffects() {
+        java.lang.reflect.Field[] flags = new java.lang.reflect.Field[0];
+        boolean[] original = new boolean[0];
+        try {
+            if (com.evacipated.cardcrawl.modthespire.Loader.isModLoaded("spireTogether")) {
+                Class<?> type = Class.forName("spireTogether.patches.network.CreatureSyncPatches");
+                flags = new java.lang.reflect.Field[]{type.getField("syncMonsterPowerAdd"),
+                        type.getField("syncMonsterReducePower"), type.getField("syncMonsterLosePower")};
+                original = new boolean[flags.length];
+                for (int i = 0; i < flags.length; i++) original[i] = flags[i].getBoolean(null);
+            }
+            for (int clients = 1; clients <= 4; clients++) {
+                for (int client = 0; client < clients; client++) {
+                    DummyMonster target = new DummyMonster();
+                    target.powers.add(new SyncProbe(target, flags));
+                    for (int i = 0; i < flags.length; i++) flags[i].setBoolean(null, i != 1);
+                    wizardrobe.actions.LocalGemificationAction add = new wizardrobe.actions.LocalGemificationAction(target, false);
+                    add.update();
+                    add.update();
+                    AbstractPower power = target.getPower(wizardrobe.powers.GemificationPower.POWER_ID);
+                    check(power != null && power.amount == 1, "local grant counted other clients or repeat updates");
+                    for (int i = 0; i < flags.length; i++) check(flags[i].getBoolean(null) == (i != 1), "sync flags not restored");
+                    new wizardrobe.actions.LocalGemificationAction(target, false).update();
+                    check(power.amount == 2, "legitimate next grant did not stack");
+                    new wizardrobe.actions.LocalGemificationAction(target, true).update();
+                    check(power.amount == 1, "local reduction incorrect");
+                    new wizardrobe.actions.LocalGemificationAction(target, true).update();
+                    check(!target.hasPower(wizardrobe.powers.GemificationPower.POWER_ID), "local expiry failed");
+                    for (int i = 0; i < flags.length; i++) check(flags[i].getBoolean(null) == (i != 1), "expiry sync flags not restored");
+                }
+            }
+        } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
+        finally {
+            for (int i = 0; i < flags.length; i++) {
+                try { flags[i].setBoolean(null, original[i]); }
+                catch (IllegalAccessException e) { throw new IllegalStateException(e); }
+            }
+        }
+    }
+
+    private static final class SyncProbe extends AbstractPower {
+        private final java.lang.reflect.Field[] flags;
+        SyncProbe(AbstractMonster target, java.lang.reflect.Field[] flags) {
+            ID = "wizardrobe:SyncProbe"; owner = target; amount = -1; this.flags = flags;
+        }
+        @Override public void onApplyPower(AbstractPower power, com.megacrit.cardcrawl.core.AbstractCreature target,
+                com.megacrit.cardcrawl.core.AbstractCreature source) {
+            if (!wizardrobe.powers.GemificationPower.POWER_ID.equals(power.ID)) return;
+            try {
+                for (java.lang.reflect.Field flag : flags) check(!flag.getBoolean(null), "local grant broadcast not suppressed");
+            } catch (IllegalAccessException e) { throw new IllegalStateException(e); }
+        }
+    }
+
     private static void testGemCounts(AbstractMonster target) {
         target.powers.removeIf(p -> p instanceof LateBonus || p instanceof BossLateBonus);
         Strike_Red card = new Strike_Red();
@@ -235,10 +321,10 @@ final class DamageRegressionChecks {
             DamageInfo info = new DamageInfo(AbstractDungeon.player, 100);
             com.evacipated.cardcrawl.mod.stslib.damagemods.DamageModifierManager.bindInstigator(info, card);
             target.damage(info);
-            int expected = 50 + count * 10;
+            int expected = 50;
             check(target.currentHealth == 1000 - expected && target.lastDamageTaken == expected,
                     "gemification actual settlement count=" + count + " target=" + target.id);
-            check(wizardrobe.powers.GemificationPower.settle(target, info, 19) == 19 * (5 + count) / 10,
+            check(wizardrobe.powers.GemificationPower.settle(target, info, 19) == 9,
                     "gemification floor count=" + count);
         }
         guardian.cards.Strike_Guardian nativeCard = new guardian.cards.Strike_Guardian();
@@ -247,8 +333,8 @@ final class DamageRegressionChecks {
         com.evacipated.cardcrawl.mod.stslib.damagemods.DamageModifierManager.bindInstigator(capped, nativeCard);
         target.currentHealth = 1000;
         target.damage(capped);
-        check(target.currentHealth == 900, "native seven gems must not amplify damage");
-        check(wizardrobe.powers.GemificationPower.settle(target, capped, Integer.MAX_VALUE) == Integer.MAX_VALUE,
+        check(target.currentHealth == 950, "native seven gems still receive half damage");
+        check(wizardrobe.powers.GemificationPower.settle(target, capped, Integer.MAX_VALUE) == Integer.MAX_VALUE / 2,
                 "gemification integer overflow");
         check(wizardrobe.powers.GemificationPower.settle(target, capped, 0) == 0, "gemification zero damage");
     }
@@ -271,6 +357,8 @@ final class DamageRegressionChecks {
     private static final class DummyMonster extends AbstractMonster {
         DummyMonster() { super("Gem Hunter Check", "wizardrobe:CheckTarget", 100, 0, 0, 20, 20, null); }
         @Override public void takeTurn() { }
+        // Test targets have no intent/move; power refresh must not evaluate a missing move.
+        @Override public void applyPowers() { }
         @Override protected void getMove(int roll) { }
     }
 

@@ -1,7 +1,6 @@
 package wizardrobe.blights;
 
 import com.megacrit.cardcrawl.blights.AbstractBlight;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wizardrobe.GemRules;
@@ -32,8 +31,7 @@ public final class Gemification extends AbstractBlight {
         counter = Math.max(0, counter) + 1;
         for (AbstractMonster monster : AbstractDungeon.getCurrRoom().monsters.monsters) {
             if (!monster.isDeadOrEscaped() && !monster.halfDead && !GemRules.isNetworkPlayer(monster) && due(monster, counter)) {
-                AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(monster, monster,
-                        new GemificationPower(monster, 1), 1));
+                AbstractDungeon.actionManager.addToBottom(new wizardrobe.actions.LocalGemificationAction(monster, false));
             }
         }
     }

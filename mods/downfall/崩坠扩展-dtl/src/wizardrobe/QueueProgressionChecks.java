@@ -119,7 +119,9 @@ final class QueueProgressionChecks {
                         new com.megacrit.cardcrawl.vfx.scene.LightFlareLEffect(0f, 0f),
                         new com.megacrit.cardcrawl.vfx.scene.LightFlareMEffect(0f, 0f),
                         new com.megacrit.cardcrawl.vfx.scene.TorchParticleLEffect(0f, 0f),
-                        new com.megacrit.cardcrawl.vfx.scene.TorchParticleMEffect(0f, 0f)
+                        new com.megacrit.cardcrawl.vfx.scene.TorchParticleMEffect(0f, 0f),
+                        new com.megacrit.cardcrawl.vfx.scene.LightFlareSEffect(0f, 0f),
+                        new com.megacrit.cardcrawl.vfx.scene.TorchParticleSEffect(0f, 0f)
                 };
                 for (AbstractGameEffect background : ambient) {
                     float duration = background.duration;
@@ -154,7 +156,9 @@ final class QueueProgressionChecks {
                     new com.megacrit.cardcrawl.vfx.scene.LightFlareLEffect(0f, 0f),
                     new com.megacrit.cardcrawl.vfx.scene.LightFlareMEffect(0f, 0f),
                     new com.megacrit.cardcrawl.vfx.scene.TorchParticleLEffect(0f, 0f),
-                    new com.megacrit.cardcrawl.vfx.scene.TorchParticleMEffect(0f, 0f)
+                    new com.megacrit.cardcrawl.vfx.scene.TorchParticleMEffect(0f, 0f),
+                    new com.megacrit.cardcrawl.vfx.scene.LightFlareSEffect(0f, 0f),
+                    new com.megacrit.cardcrawl.vfx.scene.TorchParticleSEffect(0f, 0f)
             };
             for (AbstractGameEffect background : persistentAmbient) AbstractDungeon.effectList.add(background);
             check(StartingRelicQueue.idle(), "combined persistent scene particles blocked initial idle");
@@ -432,6 +436,23 @@ final class QueueProgressionChecks {
                     && AbstractDungeon.actionManager.currentAction == null,
                     "EVENT action queue deadlocked waiting for itself");
             check(neow.grants == grants + 1, "queue did not progress after EVENT action completion");
+
+            // Repeated final leave clicks must not mutate the room phase or skip a batch.
+            StartingRelicQueue.reset(); player.relics.clear();
+            neow.phase = com.megacrit.cardcrawl.rooms.AbstractRoom.RoomPhase.EVENT;
+            connection.setBoolean(null, true);
+            try {
+                give.invoke(null);
+                for (int i = 0; i < 8; i++) {
+                    check(wizardrobe.patches.StartingQueueNeowClickPatch.Prefix(99, new Object[]{0}).isPresent(),
+                            "rapid final click escaped queue barrier");
+                    check(neow.phase == com.megacrit.cardcrawl.rooms.AbstractRoom.RoomPhase.EVENT,
+                            "deferred leave changed room phase before relic completion");
+                }
+            } finally { connection.setBoolean(null, oldConnection); }
+            check(StartingRelicQueue.INSTANCE.onSave().deferredMap, "rapid leave request not retained");
+            ticks(connection, oldConnection, 3);
+            check(StartingRelicQueue.busy(), "rapid leave skipped pending relics");
 
             // Execute the installed starting-card action too (not just a fake action).
             StartingRelicQueue.reset(); player.relics.clear();

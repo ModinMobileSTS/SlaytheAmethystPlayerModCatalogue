@@ -17,13 +17,13 @@ public final class GemRules {
     public static final String WRATH = "wizardrobe:SeventhMistressWrath";
     public static final String AUCTION = "wizardrobe:ExclusiveAuction";
     public static final String GEM_POWER = "wizardrobe:GemPower";
-    public static final String HUNTER_DESCRIPTION = "没有镶嵌宝石的牌对敌人造成的伤害降低30%；镶嵌宝石的牌对敌人造成的伤害提高30%，每镶嵌一颗宝石伤害额外提升10%，额外提升伤害的上限为50%。";
-    public static final String GEM_POWER_DESCRIPTION = "技能牌每镶嵌一颗宝石，打出时获得3格挡，上限为15；能力牌每镶嵌一颗宝石，打出时获得6格挡，上限为30。";
+    public static final String HUNTER_DESCRIPTION = "没有镶嵌宝石的牌对敌人造成的伤害降低30%；镶嵌宝石的牌对敌人造成的伤害提高30%。";
+    public static final String GEM_POWER_DESCRIPTION = "攻击牌每镶嵌一颗宝石，对敌人造成的伤害额外提高10%，上限为50%。 NL 技能牌每镶嵌一颗宝石，打出时获得3格挡，上限为15；能力牌每镶嵌一颗宝石，打出时获得6格挡，上限为30。";
 
     /** Damage multiplier of cards without any gem socketed (damage -30%). */
     public static final float NO_GEM_MULTIPLIER = 0.7f;
-    /** Damage multiplier at one gem (+30% base, +10% for the first gem). */
-    public static final float GEM_MULTIPLIER = 1.4f;
+    /** Gem Hunter alone grants a flat +30% on gemmed cards. */
+    public static final float GEM_MULTIPLIER = 1.3f;
     private static final String NETWORK_PLAYER_CLASS = "spireTogether.monsters.CharacterEntity";
 
     private static Field connectedField;
@@ -64,13 +64,17 @@ public final class GemRules {
         return count;
     }
 
-    private static int damageTenths(AbstractCard card) {
+    private static int damageTenths(AbstractCard card, boolean hunter, boolean gemPower) {
         int count = gemCount(card);
-        return count == 0 ? 7 : 13 + Math.min(count, 5);
+        int tenths = hunter ? (count == 0 ? 7 : 13) : 10;
+        if (gemPower && card != null && card.type == AbstractCard.CardType.ATTACK) {
+            tenths += Math.min(count, 5);
+        }
+        return tenths;
     }
 
     public static float multiplier(AbstractCard card) {
-        return damageTenths(card) / 10.0f;
+        return damageTenths(card, true, false) / 10.0f;
     }
 
     /**
@@ -78,12 +82,15 @@ public final class GemRules {
      * modified damage value (strength, vulnerable, weak, ... already included) and rounds UP.
      */
     public static float scaled(float damage, AbstractCard card) {
-        if (damage <= 0.0f) {
-            return damage;
-        }
-        // Integer tenths avoid floating point overshoot at exact products.
-        float result = (float) Math.ceil(((double) damage * damageTenths(card)) / 10.0d);
-        return result < 0.0f ? 0.0f : result;
+        return scaled(damage, card, true, false);
+    }
+
+    public static float scaled(float damage, AbstractCard card, boolean hunter, boolean gemPower) {
+        if (damage <= 0.0f) return damage;
+        int tenths = damageTenths(card, hunter, gemPower);
+        if (tenths == 10) return damage;
+        // Add percentages first, then scale and round once; do not multiply two bonuses.
+        return (float) Math.ceil(((double) damage * tenths) / 10.0d);
     }
 
     /**
@@ -92,10 +99,11 @@ public final class GemRules {
      * because the value is already an integer (ceiling).
      */
     public static float scale(AbstractCard card, Object target, float damage) {
-        if (damage <= 0.0f || !hunterActive() || isNetworkPlayer(target)) {
-            return damage;
-        }
-        float result = scaled(damage, card);
+        if (damage <= 0.0f || AbstractDungeon.player == null || isNetworkPlayer(target)) return damage;
+        boolean hunter = enabled(HUNTER);
+        boolean gemPower = enabled(GEM_POWER);
+        if (!hunter && !gemPower) return damage;
+        float result = scaled(damage, card, hunter, gemPower);
         if (MathUtils.floor(result) != card.baseDamage) {
             card.isDamageModified = true;
         }
