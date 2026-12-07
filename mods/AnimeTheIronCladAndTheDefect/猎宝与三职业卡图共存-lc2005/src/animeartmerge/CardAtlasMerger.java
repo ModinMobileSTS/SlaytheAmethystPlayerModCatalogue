@@ -80,8 +80,8 @@ public final class CardAtlasMerger {
             log("GL 上下文不可用，跳过卡图合并");
             return;
         }
-        URL parentJar = findJar(PARENT_MOD_ID);
-        URL silentJar = findJar(SILENT_MOD_ID);
+        URL parentJar = findJar(PARENT_MOD_ID, "animetheironclad", "moethespire", "ironclad");
+        URL silentJar = findJar(SILENT_MOD_ID, "animewaifusilent", "waifusilent");
         if (parentJar == null) {
             log("未找到主包 AnimeTheIronCladAndTheDefect 的 jar，跳过合并");
             return;
@@ -270,14 +270,39 @@ public final class CardAtlasMerger {
         }
     }
 
-    private static URL findJar(String modId) {
+    /**
+     * 先按 modid 精确匹配；找不到时再按 mod 名称 / jar 文件名里的关键字匹配，
+     * 以便在 PC 上使用不同来源（工坊/本地安装）的同名卡图包时依然能找到。
+     */
+    private static URL findJar(String modId, String... keywords) {
         ModInfo[] infos = Loader.MODINFOS;
         if (infos == null) {
             return null;
         }
+        String wanted = modId == null ? "" : modId.toLowerCase(java.util.Locale.ROOT);
         for (ModInfo info : infos) {
-            if (info != null && modId.equals(info.ID) && info.jarURL != null) {
+            if (info != null && info.jarURL != null && info.ID != null
+                    && wanted.equals(info.ID.toLowerCase(java.util.Locale.ROOT))) {
                 return info.jarURL;
+            }
+        }
+        if (keywords == null || keywords.length == 0) {
+            return null;
+        }
+        for (int pass = 0; pass < 2; pass++) {
+            for (ModInfo info : infos) {
+                if (info == null || info.jarURL == null) {
+                    continue;
+                }
+                String haystack = pass == 0
+                        ? ((info.ID == null ? "" : info.ID) + " " + (info.Name == null ? "" : info.Name))
+                        : info.jarURL.toString();
+                haystack = haystack.toLowerCase(java.util.Locale.ROOT);
+                for (String keyword : keywords) {
+                    if (keyword != null && haystack.contains(keyword)) {
+                        return info.jarURL;
+                    }
+                }
             }
         }
         return null;
