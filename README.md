@@ -200,6 +200,15 @@
 
 ## PvPInTheSpire
 
+### PvP对局屏蔽Act Like It选幕事件
+
+可选补丁（依赖 Act Like It，未安装时无法加载）：PvP 对局内屏蔽 Act Like It 的「岔路」选幕事件（Get Forked）。把 actlikeit\.dungeons\.CustomDungeon\#isForkNecessary\(\) 在 PvP 对局内强制为 false，一处判定同时覆盖 ProceedButton 换幕、心脏房、门后解锁三个入口；PvP 幕固定为同一个 FakeEnding，选幕没有意义，而事件房会顶掉当前房间、隐藏继续按钮并要求选择，联机中只有一侧看得到，容易一边卡事件房一边已进入下一幕。非 PvP 时完全放行，不影响单人 Act Like It 选幕。PvP 状态由 CardCrawlGame\.dungeon instanceof FakeEnding \+ 10 秒短时记忆判定（AbstractDungeon\.update 每帧刷新，兜住换幕瞬间 dungeon 置空的窗口），自带判定、不依赖主补丁。
+
+- **补丁版本**：`0.1.0`
+- **作者**：空格屑
+- **适用版本**：`0.6.3`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/PvPInTheSpire/PvP%E5%AF%B9%E5%B1%80%E5%B1%8F%E8%94%BDAct%20Like%20It%E9%80%89%E5%B9%95%E4%BA%8B%E4%BB%B6-%E7%A9%BA%E6%A0%BC%E5%B1%91/amethyst.ai.patch.pvpinthespire.patch-1796651710222-0aa58f29.jar)
+
 ### PvP尖塔联机与非PVP战斗跳过
 
 修复 PvP 联机兼容、战斗同步与相关崩溃（仅对 Amethyst/安卓\+直连环境生效，真 Steam 桌面端保持原行为）：1\) 联机入口改为「远程联机」IP 直连、连接超时延长、开房地址横幅、返回键退出与端口释放；2\) 修复开局崩溃、玩家标识稳定化、assignTeam 空指针兜底；3\) 非 PVP 战斗不再生成原版遭遇，房间直接判定胜利并发放奖励；4\) 同步层丢弃无法用玩家标签表达的生物，避免强转崩溃；5\) 修复三层后房主被 Act Like It 送进原版心脏房（PvP 状态短时记忆 \+ update 前后看门狗 \+ getDungeon 硬拦截）；6\) 修复 PVP 血量/格挡不同步；7\) 恢复模组原生随机地图布局；8\) 修复清除负面 buff 卡崩溃（团队模式改发 10031 并给 10007/10010/10018/10021 判空）；9\) 修复「跳过敌方回合」卡死锁；10\) 修复延迟叠加（移除自我递归读包包装、关闭 Nagle、限制延迟表重发间隔）；11\) 新增遗物伤害钩子保护：在 AbstractCard\.applyPowers / calculateCardDamage 处让每个遗物的 atDamageModify 单独 try/catch，某个遗物（如星尘降临的 XOF 在无怪物房间取 monsters 为空）抛异常时跳过该遗物而不崩游戏，正常遗物数值计算完全不变。
