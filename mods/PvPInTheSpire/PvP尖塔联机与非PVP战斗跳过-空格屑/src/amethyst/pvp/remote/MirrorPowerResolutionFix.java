@@ -4,9 +4,13 @@ import com.evacipated.cardcrawl.modthespire.lib.SpirePatch2;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePrefixPatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpireReturn;
 import com.megacrit.cardcrawl.core.AbstractCreature;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.powers.AbstractPower;
+import com.megacrit.cardcrawl.rooms.AbstractRoom;
 import java.lang.reflect.Constructor;
 import java.util.HashMap;
+import pvp_in_the_spire.character.ControlMoster;
+import pvp_in_the_spire.character.PlayerMonster;
 import pvp_in_the_spire.powers.PowerMapping;
 
 /**
@@ -60,6 +64,16 @@ public final class MirrorPowerResolutionFix {
                 if (powerId == null || powerId.indexOf(':') < 0) {
                     return SpireReturn.Continue();
                 }
+                // 只镜像「替身」身上的 buff：真实玩家由父模组原本的逻辑处理，不要插手
+                if (!isProxy(owner)) {
+                    return SpireReturn.Continue();
+                }
+                // 非战斗房间 monsters 为 null，父模组的 ApplyPowerAction 构造里
+                // AbstractDungeon.getMonsters().areMonstersBasicallyDead() 会空指针
+                AbstractRoom room = AbstractDungeon.getCurrRoom();
+                if (room == null || room.monsters == null) {
+                    return SpireReturn.Continue();
+                }
                 AbstractPower built = build(powerId, owner, amount);
                 if (built == null) {
                     return SpireReturn.Continue();
@@ -110,10 +124,34 @@ public final class MirrorPowerResolutionFix {
             } else {
                 return null;
             }
-            return instance instanceof AbstractPower ? (AbstractPower) instance : null;
+            return instance instanceof AbstractPower ? normalize((AbstractPower) instance, powerId, owner) : null;
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    private static boolean isProxy(AbstractCreature creature) {
+        return creature instanceof PlayerMonster || creature instanceof ControlMoster;
+    }
+
+    /** 有的 mod 把字段放在别处初始化，这里补全必需字段，避免父模组后续 NPE。 */
+    private static AbstractPower normalize(AbstractPower power, String powerId, AbstractCreature owner) {
+        if (power.ID == null) {
+            power.ID = powerId;
+        }
+        if (power.name == null) {
+            power.name = powerId;
+        }
+        if (power.owner == null) {
+            power.owner = owner;
+        }
+        if (power.type == null) {
+            power.type = AbstractPower.PowerType.BUFF;
+        }
+        if (power.description == null) {
+            power.description = power.name;
+        }
+        return power;
     }
 
     /** {@code 模组ID:名字} → 猜类名（{@code 模组ID.powers.名字Power} 等）。 */
