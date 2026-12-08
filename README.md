@@ -935,6 +935,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## shadowpriest
+
+### 暗影牧师中文化
+
+为「Xal&\#x27;atath, the Shadow Priest」提供简体中文文本：卡牌、遗物、角色、关键词、能力提示与疯狂条，在游戏语言为简体中文时生效。
+
+- **补丁版本**：`1.0.1`
+- **作者**：Judas
+- **适用版本**：`1.0.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/shadowpriest/%E6%9A%97%E5%BD%B1%E7%89%A7%E5%B8%88%E4%B8%AD%E6%96%87%E5%8C%96-Judas/amethyst.ai.patch.shadowpriest.patch-1794586649482-a73f46c9.jar)
+
+---
+
 ## shadowverse\_maps
 
 ### 影之诗锁30帧
