@@ -1,32 +1,38 @@
 package hextechdownfall;
 
 import basemod.BaseMod;
+import basemod.ReflectionHacks;
 import basemod.interfaces.PostUpdateSubscriber;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
-import hextechrunes.config.HextechConfig;
 import hextechrunes.core.HextechTier;
+import hextechrunes.patches.TriggerHextechPatch;
 import hextechrunes.ui.HextechSelectScreen;
+import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * 在每一幕地图刚打开、还没选择第一个房间时补触发一次海克斯选择界面。
+ * 在每一幕地图刚打开、还没选择第一个房间时补触发一次海克斯选择。
  *
- * 崩坠模式（Downfall Evil Mode）里：
- * - 起始事件是 HeartEvent 而不是 NeowEvent，原模组第 1 幕的触发条件永远不成立；
- * - 地图被上下翻转，第 2/3 幕起始时的地图状态与原版的起始房间判定不一致。
+ * 崩坠模式（Downfall Evil Mode）里起始事件是 HeartEvent 而不是 NeowEvent，原模组第 1 幕的
+ * 触发条件永远不成立；第 2/3 幕的起始房间判定在翻转地图后也不可靠。这里统一用
+ * “地图界面已打开 + firstRoomChosen == false” 作为每一幕的起始信号。
  *
- * 这里统一用“地图界面已打开 + firstRoomChosen == false”作为每一幕的起始信号，
- * 两种模式都成立，并配合 SelectionTracker 保证每幕只弹出一次。
+ * 触发时直接调用本体自己的发放入口 openHextechForAct(act)，因此会自动沿用新版本体的
+ * 每幕我方/敌方海克斯数量、连续多选与敌方海克斯预抽逻辑；只有在该方法不可用时
+ * 才退回“单次抽取 + 打开界面”的老做法。
  */
 public class ActStartRuneTrigger implements PostUpdateSubscriber {
 
     private static final Logger logger = LogManager.getLogger(ActStartRuneTrigger.class.getName());
 
     private static final Set<Integer> HANDLED_ACTS = new HashSet<Integer>();
+
+    private static Method parentOpenMethod = null;
+    private static boolean parentOpenLookupDone = false;
 
     public static void reset() {
         HANDLED_ACTS.clear();
@@ -85,42 +91,50 @@ public class ActStartRuneTrigger implements PostUpdateSubscriber {
             logger.info("[HextechDownfall] Act {} already offered a hextech choice, skipping extra trigger.", Integer.valueOf(act));
             return;
         }
-        HextechTier tier = rollTier(act);
-        logger.info("[HextechDownfall] Triggering hextech selection at start of act {} (tier={}).", Integer.valueOf(act), tier);
+        logger.info("[HextechDownfall] Triggering hextech choice at start of act {} (downfall/evil-mode fallback).", Integer.valueOf(act));
+        markParentActHandled(act);
+        if (openViaParent(act)) {
+            return;
+        }
+        HextechTier tier = TriggerHextechPatch.rollTierForAct(act);
         BaseMod.openCustomScreen(HextechSelectScreen.Enum.HEXTECH_SELECT, new Object[] { tier });
     }
 
-    private static HextechTier rollTier(int act) {
-        if (HextechConfig.useCustomWeights) {
-            return rollByWeights(HextechConfig.silverWeight, HextechConfig.goldWeight, HextechConfig.prismaticWeight);
+    /**
+     * 让本体自己的按幕判定不要再补一次，避免把本体的多选队列冲掉。
+     */
+    private static void markParentActHandled(int act) {
+        try {
+            Set<Integer> triggeredActs = ReflectionHacks.getPrivateStatic(TriggerHextechPatch.class, "triggeredActs");
+            if (triggeredActs != null) {
+                triggeredActs.add(Integer.valueOf(act));
+            }
+        } catch (Throwable t) {
+            logger.warn("[HextechDownfall] Could not mark parent trigger state: {}", t.toString());
         }
-        if (act == 1) {
-            return rollByWeights(55, 35, 10);
-        }
-        if (act == 2) {
-            return rollByWeights(20, 55, 25);
-        }
-        return rollByWeights(5, 35, 60);
     }
 
-    private static HextechTier rollByWeights(int silver, int gold, int prismatic) {
-        int total = silver + gold + prismatic;
-        if (total <= 0) {
-            silver = 1;
-            gold = 1;
-            prismatic = 1;
-            total = 3;
+    private static boolean openViaParent(int act) {
+        if (!parentOpenLookupDone) {
+            parentOpenLookupDone = true;
+            try {
+                Method m = TriggerHextechPatch.class.getDeclaredMethod("openHextechForAct", int.class);
+                m.setAccessible(true);
+                parentOpenMethod = m;
+            } catch (Throwable t) {
+                parentOpenMethod = null;
+                logger.warn("[HextechDownfall] Parent openHextechForAct(int) not found, using single-pick fallback: {}", t.toString());
+            }
         }
-        float roll = AbstractDungeon.miscRng.random(0.0f, (float) total);
-        if (silver > 0 && roll < (float) silver) {
-            return HextechTier.SILVER;
+        if (parentOpenMethod == null) {
+            return false;
         }
-        if (gold > 0 && roll < (float) (silver + gold)) {
-            return HextechTier.GOLD;
+        try {
+            parentOpenMethod.invoke(null, Integer.valueOf(act));
+            return true;
+        } catch (Throwable t) {
+            logger.warn("[HextechDownfall] Parent openHextechForAct failed, using single-pick fallback: {}", t.toString());
+            return false;
         }
-        if (prismatic > 0) {
-            return HextechTier.PRISMATIC;
-        }
-        return gold > 0 ? HextechTier.GOLD : HextechTier.SILVER;
     }
 }
