@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "暗影牧师中文化",
+  "description": "为「Xal'atath, the Shadow Priest」提供简体中文文本：卡牌、遗物、角色、关键词、能力提示与疯狂条，在游戏语言为简体中文时生效。",
+  "version": "1.0.1",
+  "author": {
+    "name": "Judas",
+    "email": "3585135363@qq.com"
+  },
+  "target": {
+    "modId": "shadowpriest",
+    "workshopId": "3828572814",
+    "versions": [
+      "1.0.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.shadowpriest.patch-1794586649482-a73f46c9.jar"
+}
