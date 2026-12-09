@@ -20,9 +20,9 @@
 
 ### 爱音双皮肤接入Feminization
 
-将 AnonIron 的两套爱音皮肤（校服/私服）注册进 Feminization 的 ironcladSelections，并仅在选中爱音皮肤时启用本模组的 spine 渲染、隐藏自带换装按钮、唐笑音效去重与离开/回主菜单停止、恢复原版战士选人图标。
+将 AnonIron 的两套爱音皮肤（校服/私服）注册进 Feminization 的战士皮肤列表；atlas/json 改用 Feminization 自带的 ironclad\-2 骨架，避免其 Spine 3\.8 解析 AnonIron 的 4\.x 骨架时崩溃。仅在选中爱音皮肤时启用 AnonIron 的 spine 渲染并同步其皮肤索引，隐藏自带换装按钮，唐笑音效 6 秒去重且离开爱音/退回主菜单立即停止，恢复原版战士选人图标。
 
-- **补丁版本**：`0.1.0`
+- **补丁版本**：`0.2.0`
 - **作者**：awa
 - **适用版本**：`0.0.1`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/AnonIron/%E7%88%B1%E9%9F%B3%E5%8F%8C%E7%9A%AE%E8%82%A4%E6%8E%A5%E5%85%A5Feminization-awa/amethyst.ai.patch.anoniron.patch-1796799571482-fde3be9e.jar)
