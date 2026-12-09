@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "兼容更大的UI",
+  "description": "图标着色修复",
+  "version": "0.3.0",
+  "author": {
+    "name": "mmxd",
+    "email": "1169299395@qq.com"
+  },
+  "target": {
+    "modId": "coloredmap",
+    "workshopId": "1611666859",
+    "versions": [
+      "2.4.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.coloredmap.patch-1796808900070-54713c22.jar"
+}
