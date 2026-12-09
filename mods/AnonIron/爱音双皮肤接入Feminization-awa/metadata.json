@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "爱音双皮肤接入Feminization",
+  "description": "将 AnonIron 的两套爱音皮肤（校服/私服）注册进 Feminization 的 ironcladSelections，并仅在选中爱音皮肤时启用本模组的 spine 渲染、隐藏自带换装按钮、唐笑音效去重与离开/回主菜单停止、恢复原版战士选人图标。",
+  "version": "0.1.0",
+  "author": {
+    "name": "awa",
+    "email": "chara.awa@outlook.com"
+  },
+  "target": {
+    "modId": "AnonIron",
+    "workshopId": "3571340159",
+    "versions": [
+      "0.0.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.anoniron.patch-1796799571482-fde3be9e.jar"
+}
