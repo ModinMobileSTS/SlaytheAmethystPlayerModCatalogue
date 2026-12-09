@@ -21,9 +21,13 @@ public class AnonSkinPatchMod implements PostInitializeSubscriber {
     public static final String SKIN_NAME_SCHOOL = "\u7231\u97f3\u6821\u670d"; // 爱音校服
     public static final String SKIN_NAME_CASUAL = "\u7231\u97f3\u79c1\u670d"; // 爱音私服
 
-    public static final String ATLAS_SCHOOL = "AnonResources/img/mygo/data-00137-u000_templete_mygo.atlas";
-    public static final String ATLAS_CASUAL = "AnonResources/img/mygo/another/data-00137-u000_templete_mygo.atlas";
-    public static final String SKELETON_JSON = "AnonResources/img/mygo/chara-builddata-00137-u000_templete_mygo.json";
+    /**
+     * Feminization 会用游戏自带的 Spine 3.8 解析这两个皮肤的 atlas/json，
+     * 而 AnonIron 自带的 mygo 骨架是 4.x 格式（会报 Named value not found: time 并崩溃），
+     * 因此这里统一指向 Feminization 自带的合法骨架；实际画面仍由 AnonIron 的渲染补丁绘制。
+     */
+    public static final String SKIN_ATLAS = "feminizationResources/images/characters/ironclad-2/idle/skeleton.atlas";
+    public static final String SKIN_JSON = "feminizationResources/images/characters/ironclad-2/idle/skeleton.json";
 
     public static void initialize() {
         BaseMod.subscribe(new AnonSkinPatchMod());
@@ -38,8 +42,8 @@ public class AnonSkinPatchMod implements PostInitializeSubscriber {
     public static void ensureRegistered() {
         synchronized (AnonSkinPatchMod.class) {
             try {
-                addIfAbsent(SKIN_ID_SCHOOL, SKIN_NAME_SCHOOL, ATLAS_SCHOOL);
-                addIfAbsent(SKIN_ID_CASUAL, SKIN_NAME_CASUAL, ATLAS_CASUAL);
+                addIfAbsent(SKIN_ID_SCHOOL, SKIN_NAME_SCHOOL);
+                addIfAbsent(SKIN_ID_CASUAL, SKIN_NAME_CASUAL);
             } catch (Throwable t) {
                 System.out.println("[AnonIronFeminization] register skins failed: " + t);
                 t.printStackTrace();
@@ -47,7 +51,7 @@ public class AnonSkinPatchMod implements PostInitializeSubscriber {
         }
     }
 
-    private static void addIfAbsent(String id, String name, String atlas) {
+    private static void addIfAbsent(String id, String name) {
         if (FeminizationUtil.ironcladSelections == null) {
             return;
         }
@@ -60,8 +64,8 @@ public class AnonSkinPatchMod implements PostInitializeSubscriber {
         CharacterSelectionInfo info = new CharacterSelectionInfo.Builder()
                 .id(id)
                 .name(name)
-                .atlas(atlas)
-                .json(SKELETON_JSON)
+                .atlas(SKIN_ATLAS)
+                .json(SKIN_JSON)
                 .create();
         FeminizationUtil.ironcladSelections.add(info);
         System.out.println("[AnonIronFeminization] registered skin " + id + ", total="
