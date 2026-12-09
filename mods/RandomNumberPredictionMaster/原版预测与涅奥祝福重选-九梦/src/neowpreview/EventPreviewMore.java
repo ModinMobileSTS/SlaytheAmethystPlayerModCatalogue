@@ -17,6 +17,7 @@ import com.megacrit.cardcrawl.events.exordium.BigFish;
 import com.megacrit.cardcrawl.events.shrines.Bonfire;
 import com.megacrit.cardcrawl.events.shrines.Designer;
 import com.megacrit.cardcrawl.events.shrines.WeMeetAgain;
+import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.helpers.PowerTip;
 import com.megacrit.cardcrawl.helpers.TipHelper;
 import com.megacrit.cardcrawl.helpers.input.InputHelper;
@@ -369,7 +370,7 @@ public final class EventPreviewMore {
             return;
         }
         List<List<AbstractCard>> rows = PreviewCache.CARDS.get(event, "library|" + stateKey(),
-                () -> rowsFit(libraryCards()));
+                () -> rowsFit(libraryCards(), 1));
         drawCardRows(sb, rows);
     }
 
@@ -696,14 +697,25 @@ public final class EventPreviewMore {
      * 不再为了塞进一行而整体缩小（大图书馆一次 20 张）。
      */
     private static List<List<AbstractCard>> rowsFit(List<AbstractCard> cards) {
+        return rowsFit(cards, 0);
+    }
+
+    /**
+     * 同上，但每行多塞 {@code extraPerRow} 张。
+     *
+     * <p>大图书馆要「每行再多一张」：多出来的那张靠 {@code drawCardRows} 压缩行内间距
+     * （必要时轻微重叠）来放下，卡面尺寸不变。</p>
+     */
+    private static List<List<AbstractCard>> rowsFit(List<AbstractCard> cards, int extraPerRow) {
         if (cards == null || cards.isEmpty()) {
             return new ArrayList<>();
         }
         float imageScale = Config.imageScale();
         float gap = 8.0f * Settings.scale;
-        float maxW = Settings.WIDTH * 0.92f;
+        float maxW = Layout.bodyWidth();
         float cardW = AbstractCard.IMG_WIDTH * imageScale;
-        int perRow = Math.max(1, (int) Math.floor((maxW + gap) / (cardW + gap)));
+        int perRow = Math.max(1, (int) Math.floor((maxW + gap) / (cardW + gap)))
+                + Math.max(0, extraPerRow);
         return rowsSplit(cards, perRow);
     }
 
@@ -728,31 +740,14 @@ public final class EventPreviewMore {
         return rows;
     }
 
-    /** 把结果卡面悬浮在悬停牌旁边：右边放不下就翻到左边（和变牌预览同一套摆法）。 */
+    /**
+     * 把结果卡面悬浮在悬停牌的正上方（放不下翻到正下方）。
+     *
+     * <p>摆法统一交给 {@link TransformPredictor#drawBesideCard}，避免两处各写一套算法后叉开；
+     * 左右两侧不能画，那里是原版关键词提示的地盘。</p>
+     */
     private static void drawBeside(SpriteBatch sb, AbstractCard origin, AbstractCard predicted) {
-        if (sb == null || origin == null || predicted == null) {
-            return;
-        }
-        float imageScale = Config.imageScale();
-        float w = AbstractCard.IMG_WIDTH * imageScale;
-        float h = AbstractCard.IMG_HEIGHT * imageScale;
-        float gap = 14.0f * Settings.scale;
-        float margin = 24.0f * Settings.scale;
-        float originHalf = AbstractCard.IMG_WIDTH * origin.drawScale * 0.5f;
-        float cx = origin.current_x + originHalf + w * 0.5f + gap;
-        if (cx + w * 0.5f > Settings.WIDTH - margin) {
-            cx = origin.current_x - originHalf - w * 0.5f - gap;
-        }
-        cx = Math.max(w * 0.5f + margin, Math.min(Settings.WIDTH - w * 0.5f - margin, cx));
-        float cy = origin.current_y - 24.0f * Settings.scale;
-        cy = Math.max(h * 0.5f + margin, Math.min(Settings.HEIGHT - h * 0.5f - margin, cy));
-        sb.setColor(Color.WHITE);
-        predicted.angle = 0.0f;
-        predicted.current_x = cx;
-        predicted.current_y = cy;
-        predicted.drawScale = imageScale;
-        predicted.targetDrawScale = imageScale;
-        predicted.render(sb);
+        TransformPredictor.drawBesideCard(sb, origin, predicted);
     }
 
     /**
@@ -781,11 +776,13 @@ public final class EventPreviewMore {
         if (rows.isEmpty()) {
             return;
         }
-        float gap = 8.0f * Settings.scale;
+        // 组内：卡牌边缘互相重叠（像摊开的一叠牌，省宽度）；组与组之间依旧留缝
+        float gap = -GROUP_OVERLAP * AbstractCard.IMG_WIDTH * Config.imageScale();
         float groupGap = 34.0f * Settings.scale;
         float rowGap = 12.0f * Settings.scale;
-        float maxW = Settings.WIDTH * 0.92f;
-        float maxH = Settings.HEIGHT * 0.86f;
+        // 安全区：卡牌本体落在 X 0.08–0.92、Y 0.08–0.92 内（见 Layout）
+        float maxW = Layout.bodyWidth();
+        float maxH = Layout.bodyHeight();
         float scale = Config.imageScale();
         for (List<List<AbstractCard>> row : rows) {
             int count = 0;
@@ -807,9 +804,14 @@ public final class EventPreviewMore {
         float w = AbstractCard.IMG_WIDTH * scale;
         float h = AbstractCard.IMG_HEIGHT * scale;
         float totalH = rows.size() * h + (rows.size() - 1) * rowGap;
-        float top = Settings.HEIGHT * 0.5f + totalH * 0.5f;
+        float top = (Layout.cardBottom() + Layout.cardTopLimit()) * 0.5f + totalH * 0.5f;
         sb.setColor(Color.WHITE);
-        for (int r = 0; r < rows.size(); ++r) {
+        // 逻辑顺序：左上为第 1 组，本行从左到右，然后下一行。
+        // 绘制顺序：组内按「右盖左」（默认从左往右画），行与行按「下盖上」（默认从上往下画）。
+        boolean belowCovers = Config.stackBelow();
+        boolean rightCovers = Config.stackRight();
+        for (int ri = 0; ri < rows.size(); ++ri) {
+            int r = belowCovers ? ri : rows.size() - 1 - ri;
             List<List<AbstractCard>> row = rows.get(r);
             float rowW = 0.0f;
             for (int i = 0; i < row.size(); ++i) {
@@ -819,85 +821,204 @@ public final class EventPreviewMore {
                     rowW += groupGap;
                 }
             }
-            float x = Settings.WIDTH * 0.5f - rowW * 0.5f;
+            float groupLeft = (Layout.cardLeft() + Layout.cardRight()) * 0.5f - rowW * 0.5f;
             float cy = top - r * (h + rowGap) - h * 0.5f;
             for (int i = 0; i < row.size(); ++i) {
                 List<AbstractCard> group = row.get(i);
                 if (i > 0) {
-                    x += groupGap;
+                    groupLeft += groupGap;
                 }
-                for (int j = 0; j < group.size(); ++j) {
+                for (int k = 0; k < group.size(); ++k) {
+                    int j = rightCovers ? k : group.size() - 1 - k;
                     AbstractCard card = group.get(j);
                     if (card != null) {
-                        card.current_x = x + w * 0.5f;
+                        card.current_x = groupLeft + w * 0.5f + j * (w + gap);
                         card.current_y = cy;
                         card.drawScale = scale;
                         card.targetDrawScale = scale;
                         card.angle = 0.0f;
                         card.render(sb);
                     }
-                    x += w;
-                    if (j < group.size() - 1) {
-                        x += gap;
-                    }
                 }
+                groupLeft += group.size() * w + Math.max(0, group.size() - 1) * gap;
             }
         }
     }
+
+    /** 行内卡面之间最少要留的缝隙：卡面不重叠，且至少有这么宽的空隙。 */
+    private static final float MIN_ROW_GAP = 6.0f;
+
+    /** 同一组内相邻卡面互相压掉自身宽度的比例（像摊开的一登牌），组与组之间不重叠。 */
+    private static final float GROUP_OVERLAP = 0.10f;
+
+    /** 溢出「还有更多」的半卡面：横向重叠量的下限 / 上限（占卡宽）。 */
+    private static final float MIN_PEEK_OVERLAP = 0.10f;
+    private static final float MAX_PEEK_OVERLAP = 0.40f;
+
+    /** 半卡面相对最后一张整卡往上抬的高度（占卡高），抬起来才看得出「后面还有牌」。 */
+    private static final float PEEK_RISE = 0.08f;
+
+    /** 上下排允许的最大重叠（占卡高）：正常缝隙放不下时才允许压，最多 40%。 */
+    private static final float MAX_ROW_OVERLAP = 0.40f;
+
+    /** 半卡面的虚化色：压一层半透明暗色，弱化这张「预告牌」不抢主体。 */
+    private static final Color PEEK_DIM = new Color(0.05f, 0.05f, 0.07f, 0.42f);
 
     private static void drawCardRows(SpriteBatch sb, List<List<AbstractCard>> rows) {
         drawCardRows(sb, rows, 1.0f);
     }
 
-    /** 把若干行卡面按屏幕宽高自动缩放、居中显示（最多一行 10 张），maxScale 用来压小一点。 */
+    /**
+     * 把一串卡面排进安全区（见 {@link Layout}）：安全区只决定「摆在哪」，
+     * 卡面尺寸仍然只由「图片大小」决定，不为了一行塞完而整体缩小。
+     *
+     * <ol>
+     *   <li>先算一行最多能放几张：卡面之间<b>不重叠</b>，且至少留 {@link #MIN_ROW_GAP} 的缝；
+     *       行内多余宽度均分成间距（最多 8px，不会为了撑满而拉得很散）。</li>
+     *   <li>一行放不下就往上/下<b>加行</b>，整块在安全区里居中。</li>
+     *   <li>行间距优先留 12px 的缝；放不下时允许上下排重叠，最多压掉 40% 卡高。</li>
+     *   <li>连重叠也塞不下时，在最后一排右侧叠一张<b>半卡面</b>表示「还有更多」：往左上抬 16% 卡高、
+     *       横向只重叠 10%～40%（按剩余空间自动取），并压一层半透明暗色虚化；
+     *       连 40% 重叠都放不下就少画一张整卡（往前进一张），绝不让卡面出安全区。</li>
+     * </ol>
+     *
+     * @param maxScale 额外压小的上限（个别事件想画小一点时用，仍不会超过「图片大小」）
+     */
     private static void drawCardRows(SpriteBatch sb, List<List<AbstractCard>> rows, float maxScale) {
         if (sb == null || rows == null || rows.isEmpty()) {
             return;
         }
-        List<List<AbstractCard>> visible = new ArrayList<>();
-        int maxPerRow = 1;
+        List<AbstractCard> cards = new ArrayList<>();
         for (List<AbstractCard> row : rows) {
-            if (row != null && !row.isEmpty()) {
-                visible.add(row);
-                maxPerRow = Math.max(maxPerRow, row.size());
+            if (row == null) {
+                continue;
+            }
+            for (AbstractCard card : row) {
+                if (card != null) {
+                    cards.add(card);
+                }
             }
         }
-        if (visible.isEmpty()) {
+        if (cards.isEmpty()) {
             return;
         }
-        int rowCount = visible.size();
-        float maxW = Settings.WIDTH * 0.92f;
-        float maxH = Settings.HEIGHT * 0.86f;
-        float gap = 8.0f * Settings.scale;
-        float rowGap = 12.0f * Settings.scale;
-        float scaleW = maxW / (maxPerRow * AbstractCard.IMG_WIDTH);
-        float scaleH = (maxH - (rowCount - 1) * rowGap) / (rowCount * AbstractCard.IMG_HEIGHT);
-        float scale = Math.min(Config.imageScale(), Math.min(Math.min(scaleW, scaleH), maxScale));
-        if (scale <= 0.0f) {
-            return;
-        }
+        float scale = Math.min(Config.imageScale(), maxScale);
         float w = AbstractCard.IMG_WIDTH * scale;
         float h = AbstractCard.IMG_HEIGHT * scale;
-        float totalH = rowCount * h + (rowCount - 1) * rowGap;
-        float top = Settings.HEIGHT * 0.5f + totalH * 0.5f;
-        sb.setColor(Color.WHITE);
+        float minGap = MIN_ROW_GAP * Settings.scale;
+        float rowGap = 12.0f * Settings.scale;
+        float left = Layout.cardLeft();
+        float right = Layout.cardRight();
+        float availW = right - left;
+        float availH = Layout.bodyHeight();
+
+        // 一行最多几张：卡面不重叠，且至少留 minGap
+        int perRow = Math.max(1, (int) Math.floor((availW + minGap) / (w + minGap)));
+        // 能排几行：先按正常缝隙算，不够再允许上下排重叠（最多压 40% 卡高）
+        int maxRowsGap = Math.max(1, (int) Math.floor((availH + rowGap) / (h + rowGap)));
+        int maxRowsOverlap = Math.max(1, (int) Math.floor(
+                (availH / h - MAX_ROW_OVERLAP) / (1.0f - MAX_ROW_OVERLAP)));
+        int maxRows = Math.max(maxRowsGap, maxRowsOverlap);
+        int visible = Math.min(cards.size(), perRow * maxRows);
+        boolean overflow = visible < cards.size();
+        float gap = perRow > 1
+                ? Math.max(minGap, Math.min(8.0f * Settings.scale, (availW - perRow * w) / (perRow - 1)))
+                : 0.0f;
+
+        // 溢出时最后一排右侧还要再站一张「半卡面」；连 40% 重叠都放不下就少画一张整卡（往前进一张）
+        int rowCount = (visible + perRow - 1) / perRow;
+        while (overflow && visible > 1) {
+            int lastRowCount = visible - (rowCount - 1) * perRow;
+            float lastRowW = lastRowCount * w + Math.max(0, lastRowCount - 1) * gap;
+            float slack = (availW - lastRowW) * 0.5f;
+            if (lastRowCount <= 1 || slack >= (1.0f - MAX_PEEK_OVERLAP) * w) {
+                break;
+            }
+            --visible;
+            rowCount = (visible + perRow - 1) / perRow;
+        }
+
+        // 行间距：正常缝隙放不下时允许向上重叠（负间距），最多压 40% 卡高
+        float spacing = rowCount > 1
+                ? Math.max(-MAX_ROW_OVERLAP * h,
+                        Math.min(rowGap, (availH - rowCount * h) / (rowCount - 1)))
+                : 0.0f;
+        float totalH = rowCount * h + (rowCount - 1) * spacing;
+        float top = Layout.clampCenterY((Layout.cardBottom() + Layout.cardTopLimit()) * 0.5f, totalH)
+                + totalH * 0.5f;
+
+        // 位置先算好：逻辑顺序永远是「左上第 1 张 → 本行从左到右 → 下一行」，
+        // 半卡面代表紧接着的下一张。至于「谁盖谁」，先把每一行当作一个整体比上下，
+        // 再在行内比左右（两个方向各由设置里的一项单独控制）。
+        float[] rowLeft = new float[rowCount];
+        float[] rowWidth = new float[rowCount];
+        float[] rowCenterY = new float[rowCount];
+        int[] rowCards = new int[rowCount];
         for (int r = 0; r < rowCount; ++r) {
-            List<AbstractCard> row = visible.get(r);
-            float rowW = row.size() * w + (row.size() - 1) * gap;
-            float left = Settings.WIDTH * 0.5f - rowW * 0.5f;
-            float centerY = top - r * (h + rowGap) - h * 0.5f;
-            for (int i = 0; i < row.size(); ++i) {
-                AbstractCard card = row.get(i);
-                if (card == null) {
+            int from = r * perRow;
+            int count = Math.max(0, Math.min(visible, from + perRow) - from);
+            rowCards[r] = count;
+            rowWidth[r] = count * w + Math.max(0, count - 1) * gap;
+            rowLeft[r] = (left + right) * 0.5f - rowWidth[r] * 0.5f;
+            rowCenterY[r] = top - r * (h + spacing) - h * 0.5f;
+        }
+        // 外层「行」、内层「列」：一行的所有卡画完再画下一行。
+        // 「下盖上」= 从上往下画（后画的下排压上排）；「右盖左」= 行内从左往右画（后画的右卡压左卡）。
+        boolean belowCovers = Config.stackBelow();
+        boolean rightCovers = Config.stackRight();
+        sb.setColor(Color.WHITE);
+        for (int ri = 0; ri < rowCount; ++ri) {
+            int r = belowCovers ? ri : rowCount - 1 - ri;
+            for (int ci = 0; ci < perRow; ++ci) {
+                int col = rightCovers ? ci : perRow - 1 - ci;
+                if (col >= rowCards[r]) {
                     continue;
                 }
-                card.current_x = left + w * 0.5f + i * (w + gap);
-                card.current_y = centerY;
-                card.drawScale = scale;
-                card.targetDrawScale = scale;
-                card.angle = 0.0f;
-                card.render(sb);
+                int index = r * perRow + col;
+                if (index >= visible) {
+                    continue;
+                }
+                // 半卡面就在它前面那张整卡之前画，随后被整卡盖住重叠部分
+                if (overflow && index == visible - 1) {
+                    drawPeek(sb, cards.get(visible), rowLeft[r] + rowWidth[r], rowCenterY[r], w, h,
+                            (availW - rowWidth[r]) * 0.5f, scale);
+                }
+                paintCard(sb, cards.get(index), rowLeft[r] + w * 0.5f + col * (w + gap),
+                        rowCenterY[r], scale);
             }
         }
+    }
+
+    /**
+     * 画「还有更多」的半卡面：贴最后一排右侧、往上抬 {@link #PEEK_RISE} 卡高，
+     * 与最后一张卡横向重叠 {@link #MIN_PEEK_OVERLAP}～{@link #MAX_PEEK_OVERLAP}（按剩余空间自动取），
+     * 再压一层半透明暗色做虚化。必须先画它，随后整卡盖住重叠部分，于是只露出右上角那一块。
+     *
+     * @param lastCardRight 最后一张整卡的右边缘
+     * @param slack         最后一排右侧剩下的宽度
+     */
+    private static void drawPeek(SpriteBatch sb, AbstractCard card, float lastCardRight, float centerY,
+            float w, float h, float slack, float scale) {
+        // 剩余空间越少，压得越多；夹在 10%～40% 之间
+        float overlap = Math.max(MIN_PEEK_OVERLAP, Math.min(MAX_PEEK_OVERLAP, 1.0f - slack / w));
+        float cx = lastCardRight + (0.5f - overlap) * w;
+        float cy = Math.min(centerY + PEEK_RISE * h, Layout.cardTopLimit() - h * 0.5f);
+        paintCard(sb, card, cx, cy, scale);
+        sb.setColor(PEEK_DIM);
+        sb.draw(ImageMaster.WHITE_SQUARE_IMG, cx - w * 0.5f, cy - h * 0.5f, w, h);
+        sb.setColor(Color.WHITE);
+    }
+
+    /** 以 (cx, cy) 为中心画一张卡面；只借用渲染，不改卡牌本身的逻辑状态。 */
+    private static void paintCard(SpriteBatch sb, AbstractCard card, float cx, float cy, float scale) {
+        if (card == null) {
+            return;
+        }
+        card.current_x = cx;
+        card.current_y = cy;
+        card.drawScale = scale;
+        card.targetDrawScale = scale;
+        card.angle = 0.0f;
+        card.render(sb);
     }
 }

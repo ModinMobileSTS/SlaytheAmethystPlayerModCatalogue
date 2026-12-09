@@ -268,7 +268,7 @@ public final class TransformPredictor {
         grid.upgradePreviewCard = predicted;
     }
 
-    /** 没有确认界面的变形选牌：把选中牌会变成的那张悬浮显示在它旁边。 */
+    /** 没有确认界面的变形选牌：把选中牌会变成的那张悬浮显示在它的上方／下方。 */
     public static void renderBeside(SpriteBatch sb) {
         GridCardSelectScreen grid = AbstractDungeon.gridSelectScreen;
         if (sb == null || grid == null || grid.confirmScreenUp || !isPending()) {
@@ -278,28 +278,32 @@ public final class TransformPredictor {
         if (origin == null || origin.hb == null || !origin.hb.hovered) {
             return;
         }
-        AbstractCard predicted = result(origin);
-        if (predicted == null) {
+        drawBesideCard(sb, origin, result(origin));
+    }
+
+    /**
+     * 把一个结果卡面摆在悬停牌旁边。
+     *
+     * <p>摆位规则见 {@link OverlayLayout}：优先左右（原版关键词提示也只占左右），在左右两侧里挑
+     * 「放得下且离屏幕中心更近」的那侧；提示若落在同一侧，会被挪到预测卡下方（只改 Y，见
+     * {@code TipsLayoutPatch}）。四个方向都被安全区挤得放不下时用兜底位置，保证可见。</p>
+     */
+    public static void drawBesideCard(SpriteBatch sb, AbstractCard origin, AbstractCard predicted) {
+        if (sb == null || origin == null || predicted == null || origin.hb == null) {
             return;
         }
         float imageScale = Config.imageScale();
         float w = AbstractCard.IMG_WIDTH * imageScale;
         float h = AbstractCard.IMG_HEIGHT * imageScale;
-        float gap = 14.0f * Settings.scale;
-        float margin = 24.0f * Settings.scale;
-        float originHalf = AbstractCard.IMG_WIDTH * origin.drawScale * 0.5f;
-        // 悬浮在悬停牌的右侧；右边放不下就翻到左侧
-        float cx = origin.current_x + originHalf + w * 0.5f + gap;
-        if (cx + w * 0.5f > Settings.WIDTH - margin) {
-            cx = origin.current_x - originHalf - w * 0.5f - gap;
+        // 唯一提示时与原版提示框顶边齐平；其余情况在左右挑靠视觉重心更近的一侧
+        float[] center = OverlayLayout.predictionCenter(origin, w, h);
+        if (center == null) {
+            center = OverlayLayout.forcedCenter(origin, w, h);
         }
-        cx = Math.max(w * 0.5f + margin, Math.min(Settings.WIDTH - w * 0.5f - margin, cx));
-        float cy = origin.current_y - 24.0f * Settings.scale;
-        cy = Math.max(h * 0.5f + margin, Math.min(Settings.HEIGHT - h * 0.5f - margin, cy));
         sb.setColor(Color.WHITE);
         predicted.angle = 0.0f;
-        predicted.current_x = cx;
-        predicted.current_y = cy;
+        predicted.current_x = center[0];
+        predicted.current_y = center[1];
         predicted.drawScale = imageScale;
         predicted.targetDrawScale = imageScale;
         predicted.render(sb);

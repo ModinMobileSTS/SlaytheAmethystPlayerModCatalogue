@@ -9,6 +9,7 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.events.AbstractEvent;
 import com.megacrit.cardcrawl.events.city.Addict;
 import com.megacrit.cardcrawl.events.city.CursedTome;
+import com.megacrit.cardcrawl.events.city.MaskedBandits;
 import com.megacrit.cardcrawl.events.city.TheJoust;
 import com.megacrit.cardcrawl.events.exordium.DeadAdventurer;
 import com.megacrit.cardcrawl.events.exordium.ScrapOoze;
@@ -83,11 +84,54 @@ public final class EventPreview {
                 womanInBlue(event, options);
             } else if (event instanceof Addict) {
                 addict(event, options);
+            } else if (event instanceof MaskedBandits) {
+                bandits(event, options);
             } else {
                 EventPreviewMore.render(sb, event, options);
             }
         } catch (Throwable ignored) {
         }
+    }
+
+    // ------------------------------------------------------------ 蒙面强盗
+
+    /**
+     * 悬停蒙面强盗的「开打」选项时，只给出**已经确定**的奖励：遗物固定是红色面具，
+     * 已拥有时换成 Circlet 头环。
+     *
+     * <p>金币（原版 {@code miscRng.random(25, 35)}）和战后常规奖励的数额都是战斗结束才生成的，
+     * 在选择前不能确定，所以不预测，宁可少说也不说错。</p>
+     */
+    private static void bandits(AbstractEvent event, List<LargeDialogOptionButton> options) {
+        if (!"INTRO".equals(String.valueOf(Reflect.get(event, "screen"))) || options.size() < 2) {
+            return;
+        }
+        if (!isHovered(options.get(1))) {
+            return;
+        }
+        AbstractPlayer player = AbstractDungeon.player;
+        boolean hasRedMask = player != null && player.hasRelic("Red Mask");
+        String key = "bandits|" + AbstractDungeon.floorNum + "|" + hasRedMask;
+        ArrayList<PowerTip> tips = PreviewCache.TIPS.get(event, key, () -> {
+            ArrayList<PowerTip> t = new ArrayList<>();
+            String relic = banditsRelic(hasRedMask);
+            if (relic != null) {
+                t.add(new PowerTip(MaskedBandits.NAME, relic));
+            }
+            return t;
+        });
+        showTips(tips);
+    }
+
+    /** 战斗胜利后额外加进奖励的遗物：红色面具；已经有时改发 Circlet 头环。 */
+    private static String banditsRelic(boolean hasRedMask) {
+        AbstractRelic reward = RelicLibrary.getRelic(hasRedMask ? "Circlet" : "Red Mask");
+        String name = reward != null ? reward.name : (hasRedMask ? "Circlet" : "Red Mask");
+        if (!hasRedMask) {
+            return Lang.relicGain(name);
+        }
+        AbstractRelic owned = RelicLibrary.getRelic("Red Mask");
+        return Lang.relicInstead(owned != null ? owned.name : "Red Mask", name);
     }
 
     // ---------------------------------------------------------------- 微光

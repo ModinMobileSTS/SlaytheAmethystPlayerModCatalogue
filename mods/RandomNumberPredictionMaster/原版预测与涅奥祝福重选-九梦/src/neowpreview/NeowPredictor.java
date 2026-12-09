@@ -338,12 +338,9 @@ public final class NeowPredictor {
         }
     }
 
+    /** 随机数副本统一走 {@link Rng}，这里只保留一个名字方便阅读。 */
     private static Random copyOf(Random rng) {
-        try {
-            return rng == null ? null : rng.copy();
-        } catch (Throwable t) {
-            return null;
-        }
+        return Rng.copy(rng);
     }
 
     private static ArrayList<String> copyPool(ArrayList<String> pool) {

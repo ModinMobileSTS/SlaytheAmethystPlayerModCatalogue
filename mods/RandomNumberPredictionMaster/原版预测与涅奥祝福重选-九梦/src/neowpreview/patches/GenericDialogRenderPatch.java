@@ -7,7 +7,12 @@ import com.megacrit.cardcrawl.events.GenericEventDialog;
 import neowpreview.EventPreview;
 import neowpreview.Reflect;
 
-/** 图像事件的对话框画完后，叠加事件随机结果的预测。 */
+/**
+ * 图形（image）事件的对话框画完后，叠加该事件选项的随机结果预测。
+ *
+ * <p>{@code GenericEventDialog} 的选项列表是私有字段，这里用 {@link Reflect} 取出来；
+ * 排提示框与画卡面的具体规则全在 {@code EventPreview} 里，本类只转发。</p>
+ */
 @SpirePatch2(clz = GenericEventDialog.class, method = "render", paramtypez = {SpriteBatch.class})
 public class GenericDialogRenderPatch {
 

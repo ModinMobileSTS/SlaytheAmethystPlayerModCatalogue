@@ -336,6 +336,10 @@ public final class NeowState {
 
     /** 在事件对话框渲染完成后画出每个选项的具体结果。 */
     public static void renderPreviews(SpriteBatch sb) {
+        // 「开启涅奥选项预测」关掉时只不显示预测，撤回重选照旧可用
+        if (!Config.neowPreview()) {
+            return;
+        }
         if (phase != Phase.CHOOSING || previews.isEmpty() || eventRef == null) {
             return;
         }

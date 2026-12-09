@@ -22,6 +22,11 @@ public final class Lang {
         return zh() ? "涅奥始终有四个选项" : "Neow always offers 4 options";
     }
 
+    /** 涅奥选项预测开关（关掉只是不显示预测，撤回重选照旧）。 */
+    public static String predictNeow() {
+        return zh() ? "开启涅奥选项预测" : "Neow option preview";
+    }
+
     public static String on() {
         return zh() ? "开" : "ON";
     }
@@ -36,6 +41,36 @@ public final class Lang {
 
     public static String sliderImage() {
         return zh() ? "图片大小" : "Image size";
+    }
+
+    /** 原版卡牌关键词提示（开／关）：关掉后不再显示「格换」「易伤」这类卡牌效果提示。 */
+    public static String keywordTips() {
+        return zh() ? "原版关键词提示" : "Vanilla keyword tips";
+    }
+
+    /** 叠放方向：下盖上（上下排重叠时）。 */
+    public static String stackBelow() {
+        return zh() ? "卡牌下盖上" : "Below covers above";
+    }
+
+    /** 叠放方向：右盖左（同行内重叠时）。 */
+    public static String stackRight() {
+        return zh() ? "卡牌右盖左" : "Right covers left";
+    }
+
+    /** 获得金币：{@code 金币 +N}。 */
+    public static String goldGain(int gold) {
+        return zh() ? "金币 +" + gold : "Gold +" + gold;
+    }
+
+    /** 获得遗物：{@code 获得遗物：X}。 */
+    public static String relicGain(String name) {
+        return zh() ? "获得遗物：" + name : "Relic: " + name;
+    }
+
+    /** 已拥有时改成另一件：{@code 已有 A，改为 B}。 */
+    public static String relicInstead(String owned, String instead) {
+        return zh() ? "已有" + owned + "，改为" + instead : "Already have " + owned + ", instead " + instead;
     }
 
     public static String curseYes() {
@@ -97,7 +132,7 @@ public final class Lang {
     }
 
     public static String modName() {
-        return zh() ? "结果预测和祝福重选" : "Outcome Preview & Blessing Reroll";
+        return zh() ? "原版预测与涅奥祝福重选" : "Outcome Preview & Blessing Reroll";
     }
 
     public static String modDesc() {
