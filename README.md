@@ -659,6 +659,19 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ---
 
+## coloredmap
+
+### 兼容更大的UI
+
+图标着色修复
+
+- **补丁版本**：`0.3.0`
+- **作者**：mmxd
+- **适用版本**：`2.4.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/coloredmap/%E5%85%BC%E5%AE%B9%E6%9B%B4%E5%A4%A7%E7%9A%84UI-mmxd/amethyst.ai.patch.coloredmap.patch-1796808900070-54713c22.jar)
+
+---
+
 ## com\.dsaita\.NavSys
 
 ### NavSys 优选路线
