@@ -4,6 +4,8 @@ import com.evacipated.cardcrawl.modthespire.lib.SpirePatch2;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePrefixPatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpireReturn;
+import com.megacrit.cardcrawl.cards.DamageInfo;
+import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
@@ -106,7 +108,7 @@ public final class BattleHealthSyncFix {
         monster.healthBarUpdatedEvent();
     }
 
-    private static boolean pvpBattleRunning() {
+    static boolean pvpBattleRunning() {
         if (!(CardCrawlGame.dungeon instanceof FakeEnding) || AbstractDungeon.player == null) {
             return false;
         }
@@ -125,11 +127,13 @@ public final class BattleHealthSyncFix {
                 int healAmount = streamHandle.readInt();
                 if (ControlMoster.instance != null) {
                     ControlMoster.instance.heal(healAmount);
+                    OpponentDeathGraceGuard.onHealthCorrection(ControlMoster.instance.currentHealth);
                 } else {
                     PlayerMonster monster = opponentMonster();
                     if (monster != null && !monster.isDying && !monster.isDead) {
                         applyHealth(monster, monster.currentHealth + healAmount,
                                 monster.currentBlock);
+                        OpponentDeathGraceGuard.onHealthCorrection(monster.currentHealth);
                     }
                 }
                 return SpireReturn.Return();
@@ -150,10 +154,13 @@ public final class BattleHealthSyncFix {
                 int newHealth = streamHandle.readInt();
                 if (ControlMoster.instance != null) {
                     ControlMoster.instance.currentHealth = newHealth;
+                    ControlMoster.instance.healthBarUpdatedEvent();
+                    OpponentDeathGraceGuard.onHealthCorrection(newHealth);
                 } else {
                     PlayerMonster monster = opponentMonster();
                     if (monster != null) {
                         applyHealth(monster, newHealth, monster.currentBlock);
+                        OpponentDeathGraceGuard.onHealthCorrection(newHealth);
                     }
                 }
                 return SpireReturn.Return();
@@ -180,6 +187,8 @@ public final class BattleHealthSyncFix {
                 } else {
                     applyHealth(opponentMonster(), health, block);
                 }
+                // 权威血量 > 0 说明对面还活着（复活类遗物/道具生效了），可以撤销挂起的判负
+                OpponentDeathGraceGuard.onHealthCorrection(health);
                 return SpireReturn.Return();
             } catch (IOException e) {
                 RemoteSupport.log("reading the health snapshot failed: " + e);
@@ -202,6 +211,30 @@ public final class BattleHealthSyncFix {
                 pushSnapshotNow(SNAPSHOT_INTERVAL_MS);
             } catch (Throwable t) {
                 RemoteSupport.log("sending the health snapshot failed: " + t);
+            }
+        }
+    }
+
+    /**
+     * 自己受伤后立刻把权威血量发给对面。
+     *
+     * <p>复活类遗物 / 道具会在 {@code AbstractPlayer.damage} 内部把血量救回来
+     * （蜥蜴尾巴那样的 {@code onAttacked}、或者各种模组的一次性复活），但这一下伤害的包
+     * 早就按原始数值发出去了，对方屏幕上「我」的血量会归零并直接判负。
+     * 这里在受伤结算完的同一帧补一份绝对血量，让对面立刻纠正；
+     * 配合 {@link OpponentDeathGraceGuard} 的挂起窗口，任何未知的复活手段都能生效。
+     */
+    @SpirePatch2(clz = AbstractPlayer.class, method = "damage", paramtypez = {DamageInfo.class})
+    public static class PlayerDamageSnapshot {
+        @SpirePostfixPatch
+        public static void postfix(AbstractPlayer __instance, DamageInfo info) {
+            try {
+                if (__instance == null || __instance.currentHealth <= 0) {
+                    return;
+                }
+                pushSnapshotNow(50L);
+            } catch (Throwable t) {
+                RemoteSupport.log("sending the health snapshot after damage failed: " + t);
             }
         }
     }
