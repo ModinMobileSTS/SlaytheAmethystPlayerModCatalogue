@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "开启R18差分开关",
+  "description": "原 mod 的 loadConfig() 把 nsfw 强制写成 false，配置文件里的值从不读取，设置面板也没有 R18 开关，导致 R18 差分（选项界面动画、战斗/商店/营火立绘、营火场景）永远无法启用。补丁在 loadConfig 之后按独立配置恢复 nsfw（默认开启），并在 mod 设置面板新增「R18 差分」开关，切换后立即持久化并刷新选人动画与营火场景。",
+  "version": "0.1.0",
+  "author": {
+    "name": "missu",
+    "email": "kasna7323@gmail.com"
+  },
+  "target": {
+    "modId": "kaguya_silent",
+    "workshopId": "3850553788",
+    "versions": [
+      "0.61.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.kaguya_silent.patch-1796915557684-9580fb40.jar"
+}
