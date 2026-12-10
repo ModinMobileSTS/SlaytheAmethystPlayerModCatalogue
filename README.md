@@ -687,6 +687,15 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ## downfall
 
+### 崩坠史莱姆凝滞能量球等栏位bug修复
+
+修复 Downfall 内置 Slimebound 的废料史莱姆球（ScrapOozeSlime）在球还没渲染出特效就被唤起时，cleanUpVFX 对空特效对象调用 finish\(\) 造成的空指针闪退；同一处缺陷也存在于冠军史莱姆球（ChampSlime），一并修复。补丁给这两个方法加了空值保护：特效对象不存在时跳过清理（已存在的特效照常结束），从而不再抛异常；Downfall 中同类写法（CultistSlime / SlowingSlime）已有判空，未做改动。
+
+- **补丁版本**：`1.0.0`
+- **作者**：123
+- **适用版本**：`6.0.20`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E5%B4%A9%E5%9D%A0%E5%8F%B2%E8%8E%B1%E5%A7%86%E5%87%9D%E6%BB%9E%E8%83%BD%E9%87%8F%E7%90%83%E7%AD%89%E6%A0%8F%E4%BD%8Dbug%E4%BF%AE%E5%A4%8D-123/catalogue-c52a37e8798b05b2a8c701d7.jar)
+
 ### 崩坠扩展
 
 保留2\.0\.0宝石与遗物数值。正常启动不自动执行伤害、交互和插槽回归测试，避免测试音效、震屏及伤害粒子遗留。开局遗物队列排除小火把火焰与光晕粒子；记录最终离开请求，待奖励批次捕获、逐件发放和选牌完成后打开地图；支持空批次释放延后地图及读取涅奥最终对话恢复队列；保护打孔器与宝石枪选牌结果不被涅奥奖励逻辑误用。已移除临时沙箱开房和点击控制命令。
@@ -704,6 +713,15 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 - **作者**：xieks3
 - **适用版本**：`6.0.20`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E5%B4%A9%E5%9D%A0%E8%81%94%E6%9C%BA%E5%85%BC%E5%AE%B9%E4%BF%AE%E5%A4%8D-xieks3/catalogue-97b6b87babe1f35071d67747.jar)
+
+### 崩坠遗物补丁
+
+为 Downfall 新增附属遗物「巫师长袍」：稀有品阶，每回合开始时获得 3 点崩坠原生「法力」（地精法师的 Gremlin:Wiz 状态，与法师杖、巫师帽、法力词条联动），在遗物自身回合开始阶段给予，第一回合也会触发。以共享方式注册，所有角色可携带，方便联机开局遗物配置；带中英文本地化，贴图沿用崩坠已有的斗篷遗物。
+
+- **补丁版本**：`1.2.0`
+- **作者**：123
+- **适用版本**：`6.0.20`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E5%B4%A9%E5%9D%A0%E9%81%97%E7%89%A9%E8%A1%A5%E4%B8%81-123/catalogue-d2e61ac85aac60cd2819c215.jar)
 
 ---
 
