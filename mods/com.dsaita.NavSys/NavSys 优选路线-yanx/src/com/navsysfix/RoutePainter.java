@@ -34,6 +34,13 @@ import java.util.List;
  * masks, question marks) stay readable instead of being flooded out.
  *
  * Colours are used exactly as configured - no grey blending.
+ *
+ * The route is recomputed whenever the player's floor changes, not only when the
+ * node object changes: AbstractDungeon.currMapNode can stay the same object for
+ * a whole act (it is only re-assigned on a room transition), so relying on it
+ * alone could leave a stale route on screen. Nodes that have already been walked
+ * are dropped from the drawn route, so a suggestion can never trail behind the
+ * player.
  */
 public final class RoutePainter {
 
@@ -55,6 +62,7 @@ public final class RoutePainter {
     private static List<MapRoomNode> aggroPath;
     private static MapRoomNode lastNode;
     private static int lastAct = -1;
+    private static int lastSignature = Integer.MIN_VALUE;
     private static boolean dirty = true;
     private static boolean failureLogged;
 
@@ -80,10 +88,12 @@ public final class RoutePainter {
     private static void paintUnsafe(NavSysMod mod, SpriteBatch sb) {
         MapRoomNode current = AbstractDungeon.getCurrMapNode();
         int act = AbstractDungeon.actNum;
-        if (dirty || current != lastNode || act != lastAct) {
+        int signature = signature();
+        if (dirty || current != lastNode || act != lastAct || signature != lastSignature) {
             recompute(current, act);
             lastNode = current;
             lastAct = act;
+            lastSignature = signature;
             dirty = false;
         }
         if (!geometry()) {
@@ -123,11 +133,53 @@ public final class RoutePainter {
             log("route search failed: " + t);
         }
         // One line per refresh: makes it obvious in the log whether a missing
-        // line on the map came from "no route found" or from a drawing problem.
-        log("act=" + act + " firstRoomChosen=" + AbstractDungeon.firstRoomChosen
+        // line on the map came from "no route left to suggest" or from a drawing
+        // problem.
+        log("act=" + act + " floor=" + AbstractDungeon.floorNum
+                + " firstRoomChosen=" + AbstractDungeon.firstRoomChosen
                 + " current=" + (current == null ? "null" : (current.x + "," + current.y))
-                + " safe=" + (safePath == null ? "none" : String.valueOf(safePath.size()))
-                + " aggro=" + (aggroPath == null ? "none" : String.valueOf(aggroPath.size())));
+                + " start=" + startDescription()
+                + " safe=" + describe(safePath)
+                + " aggro=" + describe(aggroPath));
+    }
+
+    private static String describe(List<MapRoomNode> path) {
+        return path == null ? "none" : String.valueOf(path.size());
+    }
+
+    /** Which node the suggestion starts from, for the log. */
+    private static String startDescription() {
+        MapRoomNode start = RouteEnumerator.startNode();
+        if (start == null) {
+            return "bottom-floor";
+        }
+        MapRoomNode current = AbstractDungeon.getCurrMapNode();
+        return (start == current ? "current" : "walked") + "(" + start.x + "," + start.y + ")";
+    }
+
+    /**
+     * A cheap fingerprint of the player's progress: floor, act, and which nodes
+     * have been walked. Any of those changing invalidates the cached route.
+     */
+    private static int signature() {
+        int signature = (AbstractDungeon.floorNum * 31 + AbstractDungeon.actNum) * 31;
+        ArrayList<ArrayList<MapRoomNode>> map = AbstractDungeon.map;
+        int walked = 0;
+        if (map != null) {
+            for (ArrayList<MapRoomNode> row : map) {
+                if (row == null) {
+                    continue;
+                }
+                for (MapRoomNode node : row) {
+                    if (node == null || !node.taken) {
+                        continue;
+                    }
+                    ++walked;
+                    signature = signature * 31 + (node.y * 16 + node.x);
+                }
+            }
+        }
+        return signature * 31 + walked;
     }
 
     private static void log(String message) {
@@ -142,11 +194,30 @@ public final class RoutePainter {
     }
 
     private static void apply(NavSysMod mod, SpriteBatch sb, List<MapRoomNode> path, Color color) {
-        if (path == null || path.size() < 2) {
+        List<MapRoomNode> ahead = withoutWalked(path);
+        if (ahead.size() < 2) {
             return;
         }
-        drawLine(mod, sb, path, color);
-        tintNodes(sb, path, color);
+        drawLine(mod, sb, ahead, color);
+        tintNodes(sb, ahead, color);
+    }
+
+    /**
+     * Drops the nodes the player has already left. The game marks a node as taken
+     * when the next one is clicked, so this keeps the drawn route on the part
+     * that is still ahead - the first drawn node is always the next floor.
+     */
+    private static List<MapRoomNode> withoutWalked(List<MapRoomNode> path) {
+        List<MapRoomNode> ahead = new ArrayList<>();
+        if (path == null) {
+            return ahead;
+        }
+        for (MapRoomNode node : path) {
+            if (node != null && !node.taken) {
+                ahead.add(node);
+            }
+        }
+        return ahead;
     }
 
     /** NavSys' own edge renderer, so the line matches the mod's highlighting. */
