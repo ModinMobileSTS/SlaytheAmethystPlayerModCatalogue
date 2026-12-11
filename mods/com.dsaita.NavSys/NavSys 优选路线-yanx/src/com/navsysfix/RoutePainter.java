@@ -139,12 +139,16 @@ public final class RoutePainter {
                 + " firstRoomChosen=" + AbstractDungeon.firstRoomChosen
                 + " current=" + (current == null ? "null" : (current.x + "," + current.y))
                 + " start=" + startDescription()
-                + " safe=" + describe(safePath)
-                + " aggro=" + describe(aggroPath));
+                + " safe=" + describe(safePath, RouteScoring.Kind.SAFE)
+                + " aggro=" + describe(aggroPath, RouteScoring.Kind.AGGRESSIVE)
+                + " risk=" + RouteScoring.riskPercent(RouteScoring.Kind.SAFE)
+                + "/" + RouteScoring.riskPercent(RouteScoring.Kind.AGGRESSIVE)
+                + " hp=" + Math.round(RouteWeights.hpRatio() * 100.0f)
+                + " gold=" + RouteWeights.gold());
     }
 
-    private static String describe(List<MapRoomNode> path) {
-        return path == null ? "none" : String.valueOf(path.size());
+    private static String describe(List<MapRoomNode> path, RouteScoring.Kind kind) {
+        return path == null ? "none" : (path.size() + "@" + Math.round(RouteScoring.lastScore(kind)));
     }
 
     /** Which node the suggestion starts from, for the log. */
@@ -179,7 +183,10 @@ public final class RoutePainter {
                 }
             }
         }
-        return signature * 31 + walked;
+        signature = signature * 31 + walked;
+        // A slider move must repaint at once, so the weight settings are part of
+        // the fingerprint as well.
+        return signature * 31 + RouteWeights.configVersion();
     }
 
     private static void log(String message) {

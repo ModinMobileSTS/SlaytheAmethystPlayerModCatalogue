@@ -12,9 +12,11 @@ import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.helpers.FontHelper;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.navsysfix.PanelUi;
+import com.navsysfix.RouteScoring;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -75,7 +77,14 @@ public class PatchPathInfoPanelDraw {
     /** Best routes first, duplicates removed, at most VISIBLE_ROUTES entries. */
     private static List<PathInfo> bestRoutes(List<PathInfo> all) {
         List<PathInfo> sorted = new ArrayList<>(all);
-        Collections.sort(sorted);
+        // Ordered by the same path model the two painted lines use, so the list
+        // and the map can never disagree about which route is best.
+        Collections.sort(sorted, new Comparator<PathInfo>() {
+            @Override
+            public int compare(PathInfo left, PathInfo right) {
+                return Float.compare(score(right), score(left));
+            }
+        });
 
         List<PathInfo> unique = new ArrayList<>();
         for (PathInfo info : sorted) {
@@ -94,6 +103,15 @@ public class PatchPathInfoPanelDraw {
             }
         }
         return unique;
+    }
+
+    /** Neutral score of a listed route, using the shared weight model. */
+    private static float score(PathInfo info) {
+        try {
+            return RouteScoring.neutralScore(info.getNodes());
+        } catch (Throwable t) {
+            return 0.0f;
+        }
     }
 
     private static void render(SpriteBatch sb, int found, List<PathInfo> shown) {
