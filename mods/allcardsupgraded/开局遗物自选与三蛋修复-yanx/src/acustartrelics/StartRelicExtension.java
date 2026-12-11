@@ -88,9 +88,14 @@ public class StartRelicExtension implements PostInitializeSubscriber, PostDungeo
             if (player.hasRelic(id)) {
                 continue;
             }
-            proto.makeCopy().instantObtain();
-            removeFromRelicPools(id);
-            logger.info("Granted starting relic: " + id);
+            try {
+                proto.makeCopy().instantObtain();
+                removeFromRelicPools(id);
+                logger.info("Granted starting relic: " + id);
+            } catch (Throwable t) {
+                // 部分 mod 遗物的 onEquip 会改动卡组/遗物列表，单个失败不影响其它遗物
+                logger.warn("Failed to grant chosen relic: " + id, t);
+            }
         }
     }
 

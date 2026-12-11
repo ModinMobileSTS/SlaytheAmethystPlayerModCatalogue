@@ -133,7 +133,15 @@ public final class StartRelicSettings {
         if (source == null) {
             return;
         }
-        for (AbstractRelic relic : source) {
+        // 快照遍历：其它 mod 可能在枚举过程中通过 addRelic 改动 RelicLibrary 的列表
+        List<AbstractRelic> snapshot;
+        try {
+            snapshot = new ArrayList<AbstractRelic>(source);
+        } catch (Throwable t) {
+            logger.warn("Failed to snapshot relic list", t);
+            return;
+        }
+        for (AbstractRelic relic : snapshot) {
             if (relic == null || relic.relicId == null || relic.relicId.isEmpty()) {
                 continue;
             }

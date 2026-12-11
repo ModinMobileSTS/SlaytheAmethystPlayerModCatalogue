@@ -66,8 +66,13 @@ public class EggGrantFix implements PostDungeonInitializeSubscriber {
                 // 已经持有（父 mod 之前发过 / 其它 mod 给过），不再发第二份
                 continue;
             }
-            egg.instantObtain();
-            logger.info("Granted starting relic: " + egg.relicId);
+            try {
+                egg.instantObtain();
+                logger.info("Granted starting relic: " + egg.relicId);
+            } catch (Throwable t) {
+                // 单个遗物的 onEquip 出错（部分 mod 遗物会改卡组/遗物列表）不应该毁掉整局
+                logger.warn("Failed to grant " + egg.relicId, t);
+            }
         }
     }
 
@@ -104,13 +109,31 @@ public class EggGrantFix implements PostDungeonInitializeSubscriber {
         if (player.masterDeck == null) {
             return;
         }
+        // 必须用快照遍历：部分 mod 卡牌的 upgrade() 会往 masterDeck 里增删卡牌
+        // （典型就是带额外标签/合成逻辑的卡），直接遍历活列表会抛
+        // java.util.ConcurrentModificationException。
+        ArrayList<AbstractCard> snapshot;
+        try {
+            snapshot = new ArrayList<AbstractCard>(player.masterDeck.group);
+        } catch (Throwable t) {
+            logger.warn("Failed to snapshot master deck", t);
+            return;
+        }
         int upgraded = 0;
-        for (AbstractCard card : player.masterDeck.group) {
-            if (card == null || !card.canUpgrade()) {
+        for (AbstractCard card : snapshot) {
+            if (card == null) {
                 continue;
             }
-            card.upgrade();
-            upgraded++;
+            try {
+                if (!card.canUpgrade()) {
+                    continue;
+                }
+                card.upgrade();
+                upgraded++;
+            } catch (Throwable t) {
+                // 单张卡炸掉不影响其它卡牌，也不中断开局流程
+                logger.warn("Failed to upgrade card: " + card.cardID, t);
+            }
         }
         logger.info("Upgraded " + upgraded + " cards in starting deck");
     }
