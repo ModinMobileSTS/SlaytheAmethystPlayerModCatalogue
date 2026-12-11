@@ -1,8 +1,11 @@
 package com.navsysfix;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.dsaita.NavSys.NavSysMod;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
@@ -11,36 +14,36 @@ import com.megacrit.cardcrawl.rooms.AbstractRoom;
 import com.megacrit.cardcrawl.screens.DungeonMapScreen;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Paints the two routes as a dyed-paper tint on the icons themselves.
+ * Paints the two routes: a thin line under the icons plus a dyed-paper tint on
+ * the icons themselves.
  *
- * Earlier attempts failed for the same reason: they drew something *around* the
- * icon (a bigger silhouette, then a bigger outline ring). Anything drawn at a
- * different size than the icon can only look like a sticker hovering over the
- * map, and because the game keeps re-scaling nodes (MapRoomNode.oscillateColor
- * changes this.scale every frame) that halo breathed with the animation, which
- * is what made it feel like jelly.
+ * Tint: nothing is drawn *around* the icon (a bigger silhouette or an outline
+ * ring can only look like a sticker hovering over the map, and because
+ * MapRoomNode.oscillateColor changes this.scale every frame such a halo breathed
+ * with the animation). The very same icon texture is drawn once more, on top of
+ * itself, with the route colour at a partial alpha - a sheet of tinted rice paper
+ * over the artwork. Because it is the same texture at the exact same transform as
+ * MapRoomNode.render() uses, the colour follows every pixel edge and every pulse,
+ * so it cannot drift, hover or lag.
  *
- * So nothing is drawn around the icon any more. The very same icon texture is
- * drawn once more, on top of itself, with the route colour at a partial alpha -
- * a sheet of tinted rice paper over the artwork. Because it is the same texture
- * at the exact same transform as MapRoomNode.render() uses, the colour follows
- * every pixel edge and every pulse, so it cannot drift, hover or lag. The icon's
- * own brightness differences survive in the red channel, so details (eyes,
- * masks, question marks) stay readable instead of being flooded out.
+ * Line: the endpoints are computed from x/y here instead of taken from the node
+ * hitboxes. NavSys' own drawEdges() uses hb.cX/hb.cY, but DungeonMapScreen only
+ * updates the hitboxes of nodes that have outgoing edges (updateImage() skips
+ * everything else), so the last node of a route - the one just below the boss -
+ * still sits at its constructor position near (0,0). Its segment therefore ran
+ * straight off to the corner of the map. The same formula the game uses for
+ * hb.move() is used here instead, which also makes the line independent of any
+ * other mod that repositions or hides map nodes.
  *
  * Colours are used exactly as configured - no grey blending.
  *
- * The route is recomputed whenever the player's floor changes, not only when the
- * node object changes: AbstractDungeon.currMapNode can stay the same object for
- * a whole act (it is only re-assigned on a room transition), so relying on it
- * alone could leave a stale route on screen. Nodes that have already been walked
- * are dropped from the drawn route, so a suggestion can never trail behind the
- * player.
+ * The route is recomputed when the player's floor changes, when a node is walked,
+ * or when a weight slider moves; nodes already walked are not tinted, so the
+ * colour never marks a floor the player has left.
  */
 public final class RoutePainter {
 
@@ -48,7 +51,10 @@ public final class RoutePainter {
     private static final float SRC = 128.0f;
     private static final float ICON_HALF = 64.0f;
 
-    private static Method drawEdges;
+    /** Route line: same width NavSys used, slightly stronger so it reads well. */
+    private static final float LINE_WIDTH = 6.0f;
+    private static final float LINE_ALPHA = 0.30f;
+
     private static Field nodeScale;
 
     /** MapRoomNode's private layout constants, read once. */
@@ -97,9 +103,9 @@ public final class RoutePainter {
             dirty = false;
         }
         if (!geometry()) {
-            // The layout constants could not be read, so the tint could not be
-            // placed on the icons exactly. Nothing is drawn rather than drawing
-            // a misaligned copy over the map.
+            // The layout constants could not be read, so neither the line nor the
+            // tint could be placed on the icons exactly. Nothing is drawn rather
+            // than drawing a misaligned copy over the map.
             return;
         }
         // Aggressive first so the safe tint sits on top where both routes meet.
@@ -162,8 +168,8 @@ public final class RoutePainter {
     }
 
     /**
-     * A cheap fingerprint of the player's progress: floor, act, and which nodes
-     * have been walked. Any of those changing invalidates the cached route.
+     * A cheap fingerprint of the player's progress: floor, act, which nodes have
+     * been walked, and every weight setting. Any change invalidates the cache.
      */
     private static int signature() {
         int signature = (AbstractDungeon.floorNum * 31 + AbstractDungeon.actNum) * 31;
@@ -201,42 +207,72 @@ public final class RoutePainter {
     }
 
     private static void apply(NavSysMod mod, SpriteBatch sb, List<MapRoomNode> path, Color color) {
-        List<MapRoomNode> ahead = withoutWalked(path);
-        if (ahead.size() < 2) {
+        if (path == null || path.size() < 2) {
             return;
         }
-        drawLine(mod, sb, ahead, color);
-        tintNodes(sb, ahead, color);
+        // The line keeps every node of the route (it follows the map's own edges),
+        // the tint only marks the floors that are still ahead.
+        drawLine(mod, sb, path, color);
+        tintNodes(sb, path, color);
     }
 
     /**
-     * Drops the nodes the player has already left. The game marks a node as taken
-     * when the next one is clicked, so this keeps the drawn route on the part
-     * that is still ahead - the first drawn node is always the next floor.
+     * The route line, drawn with this patch's own geometry.
+     *
+     * ShapeRenderer and SpriteBatch cannot be used at the same time, so the batch
+     * is stopped and restarted; the finally block guarantees the batch is running
+     * again even if the renderer throws half way through.
      */
-    private static List<MapRoomNode> withoutWalked(List<MapRoomNode> path) {
-        List<MapRoomNode> ahead = new ArrayList<>();
-        if (path == null) {
-            return ahead;
-        }
-        for (MapRoomNode node : path) {
-            if (node != null && !node.taken) {
-                ahead.add(node);
-            }
-        }
-        return ahead;
-    }
-
-    /** NavSys' own edge renderer, so the line matches the mod's highlighting. */
     private static void drawLine(NavSysMod mod, SpriteBatch sb, List<MapRoomNode> path, Color color) {
-        Method method = drawEdgesMethod();
-        if (method == null) {
+        ShapeRenderer renderer = Reflect.shapeRenderer(mod);
+        if (renderer == null) {
             return;
         }
+        boolean drawing = false;
+        sb.end();
         try {
-            method.invoke(mod, new ArrayList<MapRoomNode>(path), sb, color, Boolean.FALSE);
-        } catch (Throwable ignored) {
+            Gdx.gl.glEnable(GL20.GL_BLEND);
+            Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+            renderer.setProjectionMatrix(sb.getProjectionMatrix());
+            renderer.begin(ShapeRenderer.ShapeType.Filled);
+            drawing = true;
+            renderer.setColor(new Color(color.r, color.g, color.b, LINE_ALPHA));
+            for (int i = 0; i + 1 < path.size(); i++) {
+                MapRoomNode from = path.get(i);
+                MapRoomNode to = path.get(i + 1);
+                if (from == null || to == null) {
+                    continue;
+                }
+                thickLine(renderer, centerX(from), centerY(from), centerX(to), centerY(to),
+                        LINE_WIDTH * Settings.xScale);
+            }
+        } catch (Throwable t) {
+            if (!failureLogged) {
+                failureLogged = true;
+                log("route line failed: " + t);
+            }
+        } finally {
+            if (drawing && renderer.isDrawing()) {
+                renderer.end();
+            }
+            sb.begin();
+            sb.setColor(Color.WHITE);
         }
+    }
+
+    /** Two triangles per segment: a thick line without a line-width shader. */
+    private static void thickLine(ShapeRenderer renderer, float x1, float y1, float x2, float y2,
+                                  float thickness) {
+        float dx = x2 - x1;
+        float dy = y2 - y1;
+        float length = (float) Math.sqrt(dx * dx + dy * dy);
+        if (length <= 0.0f) {
+            return;
+        }
+        float nx = -dy / length * thickness / 2.0f;
+        float ny = dx / length * thickness / 2.0f;
+        renderer.triangle(x1 + nx, y1 + ny, x1 - nx, y1 - ny, x2 + nx, y2 + ny);
+        renderer.triangle(x1 - nx, y1 - ny, x2 - nx, y2 - ny, x2 + nx, y2 + ny);
     }
 
     private static void tintNodes(SpriteBatch sb, List<MapRoomNode> path, Color color) {
@@ -275,11 +311,20 @@ public final class RoutePainter {
         if (scale <= 0.01f) {
             return;
         }
-        float x = node.x * spacingX + offsetX - ICON_HALF + node.offsetX;
-        float y = node.y * Settings.MAP_DST_Y + offsetY + DungeonMapScreen.offsetY - ICON_HALF + node.offsetY;
+        float x = centerX(node) - ICON_HALF;
+        float y = centerY(node) - ICON_HALF;
         sb.setColor(color.r, color.g, color.b, alpha);
         sb.draw(icon, x, y, ICON_HALF, ICON_HALF, SRC, SRC, scale, scale,
                 0.0f, 0, 0, 128, 128, false, false);
+    }
+
+    /** Where MapRoomNode.hb.move() would put the centre of this node. */
+    private static float centerX(MapRoomNode node) {
+        return node.x * spacingX + offsetX + node.offsetX;
+    }
+
+    private static float centerY(MapRoomNode node) {
+        return node.y * Settings.MAP_DST_Y + offsetY + DungeonMapScreen.offsetY + node.offsetY;
     }
 
     /** Config value 0-100 -> 0.0-1.0; read every frame so the slider is live. */
@@ -289,21 +334,6 @@ public final class RoutePainter {
             return 0.0f;
         }
         return Math.min(percent, 100) / 100.0f;
-    }
-
-    private static Method drawEdgesMethod() {
-        if (drawEdges != null) {
-            return drawEdges;
-        }
-        try {
-            Method method = NavSysMod.class.getDeclaredMethod("drawEdges",
-                    List.class, SpriteBatch.class, Color.class, boolean.class);
-            method.setAccessible(true);
-            drawEdges = method;
-        } catch (Throwable t) {
-            drawEdges = null;
-        }
-        return drawEdges;
     }
 
     /** MapRoomNode.scale is private; it drives the drawn icon size. */
