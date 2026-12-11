@@ -40,6 +40,8 @@ public final class MirrorPowerResolutionFix {
     private static final HashMap<String, Boolean> FAILED = new HashMap<String, Boolean>();
     private static final HashMap<String, Boolean> LOGGED = new HashMap<String, Boolean>();
 
+    private static long lastDiscardLog = 0L;
+
     /** 常见自定义 power 类名规律，按命中概率排序。 */
     private static final String[] NAME_PATTERNS = {
             "%s.powers.%sPower",
@@ -60,21 +62,22 @@ public final class MirrorPowerResolutionFix {
         public static SpireReturn<AbstractPower> prefix(String powerId, AbstractCreature owner,
                                                         int amount, boolean isSourceMonster) {
             try {
+                // 非战斗房间（火堆 / 商店 / 事件 / 宝箱 / 奖励 / 切幕）：父模组的
+                // ApplyPowerAction 构造里 AbstractDungeon.getMonsters() 会空指针，
+                // 所以任何 buff 包（包括原版 ID）一律丢弃。
+                // 在 getPowerById 里返回 null 是安全的：powerDecode 已经把
+                // ID / owner / 层数全部读完，applyPowerDecode 会因 null 提前 return，
+                // 字节流不会错位。
+                if (!NonCombatMonsterGroupGuard.battleRoomReady()) {
+                    logDiscard(powerId);
+                    return SpireReturn.Return((AbstractPower) null);
+                }
                 // 原版 power 的 ID 不含冒号，全部交回父模组处理
                 if (powerId == null || powerId.indexOf(':') < 0) {
                     return SpireReturn.Continue();
                 }
                 // 只镜像「替身」身上的 buff：真实玩家由父模组原本的逻辑处理，不要插手
                 if (!isProxy(owner)) {
-                    return SpireReturn.Continue();
-                }
-                // 非战斗房间（火堆 / 商店 / 地图 / 奖励）monsters 为 null，父模组的
-                // ApplyPowerAction 构造里 AbstractDungeon.getMonsters().areMonstersBasicallyDead()
-                // 会空指针，直接闪退。切房瞬间 currMapNode 也可能是 null，所以先判它。
-                AbstractRoom room = AbstractDungeon.currMapNode == null
-                        ? null
-                        : AbstractDungeon.getCurrRoom();
-                if (room == null || room.monsters == null) {
                     return SpireReturn.Continue();
                 }
                 AbstractPower built = build(powerId, owner, amount);
@@ -91,6 +94,15 @@ public final class MirrorPowerResolutionFix {
                 return SpireReturn.Continue();
             }
         }
+    }
+
+    private static void logDiscard(String powerId) {
+        long now = System.currentTimeMillis();
+        if (now - lastDiscardLog < 4000L) {
+            return;
+        }
+        lastDiscardLog = now;
+        RemoteSupport.log("[PvP-Diag] dropped a power packet outside a battle room: " + powerId);
     }
 
     private static AbstractPower build(String powerId, AbstractCreature owner, int amount) {

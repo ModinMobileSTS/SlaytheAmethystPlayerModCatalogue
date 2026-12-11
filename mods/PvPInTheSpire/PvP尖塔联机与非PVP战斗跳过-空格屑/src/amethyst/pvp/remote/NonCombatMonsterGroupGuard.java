@@ -3,13 +3,10 @@ package amethyst.pvp.remote;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch2;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePrefixPatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpireReturn;
-import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.monsters.MonsterGroup;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
-import pvp_in_the_spire.AutomaticSocketServer;
-import pvp_in_the_spire.dungeon.FakeEnding;
 
 /**
  * 让 {@code AbstractDungeon.getMonsters()} 在「没有怪物列表的房间」里返回空组，而不是 null。
@@ -28,11 +25,10 @@ import pvp_in_the_spire.dungeon.FakeEnding;
  *
  * <p>只要返回一个**空组**，{@code areMonstersBasicallyDead()} 为 true，动作直接
  * {@code isDone = true} 变成无害空转——这正是原版期望的语义（没有怪 = 没有目标）。
- * 父模组在战斗外用 10003 / 10030 包补 buff、或者战斗结束瞬间还有 buff 包在路上时，
- * 就不会再把游戏打崩。
  *
- * <p>只在 PvP 会话里生效（{@link FakeEnding} 或已连接的对局），单人流程完全不受影响，
- * 别人的原版行为也不会改变。任何异常都退回原版实现。
+ * <p>这里**不做任何 PvP 条件判断**：只把「没有怪时返回 null」换成「返回空组」，
+ * 房间里有怪时原样放行，所以对单人流程和其它模组都是纯防御，不会改变正常行为。
+ * 任何异常都退回原版实现。
  */
 public final class NonCombatMonsterGroupGuard {
 
@@ -43,37 +39,35 @@ public final class NonCombatMonsterGroupGuard {
     private NonCombatMonsterGroupGuard() {
     }
 
+    /** 当前房间是否有可用的怪物列表；false 表示父模组那条 buff 应用路径必然空指针。 */
+    static boolean battleRoomReady() {
+        try {
+            if (AbstractDungeon.currMapNode == null) {
+                return false;
+            }
+            AbstractRoom room = AbstractDungeon.getCurrRoom();
+            return room != null && room.monsters != null;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     @SpirePatch2(clz = AbstractDungeon.class, method = "getMonsters", paramtypez = {})
     public static class SafeGetMonsters {
 
         @SpirePrefixPatch
         public static SpireReturn<MonsterGroup> prefix() {
             try {
-                if (!pvpSessionActive()) {
+                if (battleRoomReady()) {
                     return SpireReturn.Continue();
                 }
-                if (AbstractDungeon.currMapNode == null) {
-                    // 切幕瞬间连地图节点都没有，父模组的包还在路上
-                    return SpireReturn.Return(emptyGroup());
-                }
-                AbstractRoom room = AbstractDungeon.getCurrRoom();
-                if (room != null && room.monsters != null) {
-                    return SpireReturn.Continue();
-                }
-                logThrottled("[PvP-Diag] getMonsters() called outside a battle room, "
+                logThrottled("[PvP-Diag] getMonsters() called without a monster list, "
                         + "returning an empty monster group instead of null");
                 return SpireReturn.Return(emptyGroup());
             } catch (Throwable t) {
                 return SpireReturn.Continue();
             }
         }
-    }
-
-    private static boolean pvpSessionActive() {
-        if (CardCrawlGame.dungeon instanceof FakeEnding) {
-            return true;
-        }
-        return AutomaticSocketServer.globalServer != null;
     }
 
     private static MonsterGroup emptyGroup() {
