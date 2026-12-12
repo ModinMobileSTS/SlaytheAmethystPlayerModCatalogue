@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "汉化补丁修复",
+  "description": "修复影牧师卡牌图鉴中查看升级版/重新打开单卡查看时闪退。根因：单卡大图来自 MOD 共享缓存的纹理，原版 SingleCardViewPopup.close() 会释放它，之后再次渲染同一张卡抛出 Texture has been disposed。补丁在 close() 时对影牧师卡牌保留该大图（用类名前缀判断，避免依赖父 MOD 类），并拦截对影牧师卡牌纹理的其它释放；绘制前若发现纹理已被释放则跳过该次切换，避免再次整局闪退并写入诊断日志。其它卡牌行为不变。",
+  "version": "0.5.2",
+  "author": {
+    "name": "Judas",
+    "email": "3585135363@qq.com"
+  },
+  "target": {
+    "modId": "shadowpriest",
+    "workshopId": "3828572814",
+    "versions": [
+      "1.0.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.shadowpriest.patch-1794635702544-2349ddac.jar"
+}
