@@ -837,6 +837,15 @@ Fear And Hunger 模组原本无条件替换全部游戏音乐（主菜单、三�
 - **适用版本**：`1.1.15`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/intentgraph/%E6%84%8F%E5%9B%BE%E7%8A%B6%E6%80%81%E6%9C%BA%E9%80%89%E7%89%8C%E5%B1%8F%E8%94%BD-%E6%BA%AF%E5%A4%A2/amethyst.ai.patch.intentgraph.patch-1795861516797-ad3ecd81.jar)
 
+### 未收录怪物意图自动推导
+
+问题：Intent Graph 只对 intents JSON 收录的怪物显示意图图（含 mod 怪物），未收录的怪物悬停时没有任何信息。改动：①父模组因缺少该怪物数据而提前返回时，由补丁在同样位置按同样的面板样式绘制“自动推导”图；②每回合采样怪物的 nextMove/意图/伤害，学习状态与“当前行动→下一步”的转移次数，同种怪物跨战斗共享样本；③面板显示最近行动链（带箭头）、当前意图（含伤害与多段次数）与下一步可能分支（实测百分比），无数据时显示未知占位与观察提示；④面板宽度按标题与提示文字自适应；⑤mod 通过 @SpireEnum 添加的自定义意图按名称/关键字回退到原版图标，避免父模组的枚举 switch 越界。
+
+- **补丁版本**：`0.1.1`
+- **作者**：yanx
+- **适用版本**：`1.1.15`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/intentgraph/%E6%9C%AA%E6%94%B6%E5%BD%95%E6%80%AA%E7%89%A9%E6%84%8F%E5%9B%BE%E8%87%AA%E5%8A%A8%E6%8E%A8%E5%AF%BC-yanx/amethyst.ai.patch.intentgraph.patch-1796984294606-2a32d3b8.jar)
+
 ---
 
 ## invincible\-one
