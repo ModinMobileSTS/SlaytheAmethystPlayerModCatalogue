@@ -198,6 +198,19 @@
 
 ---
 
+## OneshotMod
+
+### 蓝荧光体多层护甲修复
+
+修复卡牌「蓝荧光体」在抽牌堆为空时不提供多层护甲的 bug：将获得多层护甲的效果从「抽牌堆非空」的判断中移出，使抽牌堆为空时仍能获得多层护甲。
+
+- **补丁版本**：`0.1.0`
+- **作者**：oneshot的niko本人
+- **适用版本**：`1.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/OneshotMod/%E8%93%9D%E8%8D%A7%E5%85%89%E4%BD%93%E5%A4%9A%E5%B1%82%E6%8A%A4%E7%94%B2%E4%BF%AE%E5%A4%8D-oneshot%E7%9A%84niko%E6%9C%AC%E4%BA%BA/amethyst.ai.patch.oneshotmod.patch-1797059755141-b6c4f016.jar)
+
+---
+
 ## PickAllBossRelics
 
 ### Pick All Boss Relics 修复
