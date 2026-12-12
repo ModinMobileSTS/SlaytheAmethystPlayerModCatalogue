@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "蓝荧光体多层护甲修复",
+  "description": "修复卡牌「蓝荧光体」在抽牌堆为空时不提供多层护甲的 bug：将获得多层护甲的效果从「抽牌堆非空」的判断中移出，使抽牌堆为空时仍能获得多层护甲。",
+  "version": "0.1.0",
+  "author": {
+    "name": "oneshot的niko本人",
+    "email": "1837577984@qq.com"
+  },
+  "target": {
+    "modId": "OneshotMod",
+    "workshopId": "3646310355",
+    "versions": [
+      "1.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.oneshotmod.patch-1797059755141-b6c4f016.jar"
+}
