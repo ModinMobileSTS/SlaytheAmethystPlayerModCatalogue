@@ -200,6 +200,15 @@
 
 ## OneshotMod
 
+### 自定义事件文本仅对Niko生效
+
+修复启用「自定义事件文本」后，其他角色的事件文本也被替换为 OneShot/霓光风格的问题。通过补丁 LocalizedStrings\.getEventString，在非 Niko 角色时返回游戏原版事件文本，使自定义事件文本仅对模组角色 Niko 生效。
+
+- **补丁版本**：`0.1.0`
+- **作者**：oneshot的niko本人
+- **适用版本**：`1.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/OneshotMod/%E8%87%AA%E5%AE%9A%E4%B9%89%E4%BA%8B%E4%BB%B6%E6%96%87%E6%9C%AC%E4%BB%85%E5%AF%B9Niko%E7%94%9F%E6%95%88-oneshot%E7%9A%84niko%E6%9C%AC%E4%BA%BA/amethyst.ai.patch.oneshotmod.patch-1797060463769-db783c93.jar)
+
 ### 蓝荧光体多层护甲修复
 
 修复卡牌「蓝荧光体」在抽牌堆为空时不提供多层护甲的 bug：将获得多层护甲的效果从「抽牌堆非空」的判断中移出，使抽牌堆为空时仍能获得多层护甲。
