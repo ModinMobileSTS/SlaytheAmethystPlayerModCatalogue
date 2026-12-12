@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "自定义事件文本仅对Niko生效",
+  "description": "修复启用「自定义事件文本」后，其他角色的事件文本也被替换为 OneShot/霓光风格的问题。通过补丁 LocalizedStrings.getEventString，在非 Niko 角色时返回游戏原版事件文本，使自定义事件文本仅对模组角色 Niko 生效。",
+  "version": "0.1.0",
+  "author": {
+    "name": "oneshot的niko本人",
+    "email": "1837577984@qq.com"
+  },
+  "target": {
+    "modId": "OneshotMod",
+    "workshopId": "3646310355",
+    "versions": [
+      "1.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.oneshotmod.patch-1797060463769-db783c93.jar"
+}
