@@ -1057,6 +1057,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`1.0.1`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/shadowpriest/%E6%9A%97%E5%BD%B1%E7%89%A7%E5%B8%88%E4%B8%AD%E6%96%87%E5%8C%96-Judas/amethyst.ai.patch.shadowpriest.patch-1794586649482-a73f46c9.jar)
 
+### 汉化补丁修复
+
+修复影牧师卡牌图鉴中查看升级版/重新打开单卡查看时闪退。根因：单卡大图来自 MOD 共享缓存的纹理，原版 SingleCardViewPopup\.close\(\) 会释放它，之后再次渲染同一张卡抛出 Texture has been disposed。补丁在 close\(\) 时对影牧师卡牌保留该大图（用类名前缀判断，避免依赖父 MOD 类），并拦截对影牧师卡牌纹理的其它释放；绘制前若发现纹理已被释放则跳过该次切换，避免再次整局闪退并写入诊断日志。其它卡牌行为不变。
+
+- **补丁版本**：`0.5.2`
+- **作者**：Judas
+- **适用版本**：`1.0.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/shadowpriest/%E6%B1%89%E5%8C%96%E8%A1%A5%E4%B8%81%E4%BF%AE%E5%A4%8D-Judas/amethyst.ai.patch.shadowpriest.patch-1794635702544-2349ddac.jar)
+
 ---
 
 ## shadowverse\_maps
