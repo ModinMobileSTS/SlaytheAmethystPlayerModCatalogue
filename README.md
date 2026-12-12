@@ -200,6 +200,15 @@
 
 ## OneshotMod
 
+### 方块化卡牌闪退修复
+
+修复使用方块化相关卡牌时偶发的闪退：1\) MelancholyAction 在敌人没有方块化（如被人工制品格挡）时 getPower 返回 null 导致空指针崩溃；2\) Squares 力量的 update/atStartOfTurn 直接操作 AbstractDungeon\.player\.powers 列表，回合开始时在迭代中移除元素引发 ConcurrentModificationException，改为通过 RemoveSpecificPowerAction 延迟安全移除。
+
+- **补丁版本**：`0.1.0`
+- **作者**：oneshot的niko本人
+- **适用版本**：`1.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/OneshotMod/%E6%96%B9%E5%9D%97%E5%8C%96%E5%8D%A1%E7%89%8C%E9%97%AA%E9%80%80%E4%BF%AE%E5%A4%8D-oneshot%E7%9A%84niko%E6%9C%AC%E4%BA%BA/amethyst.ai.patch.oneshotmod.patch-1797086437845-c1b62855.jar)
+
 ### 自定义事件文本仅对Niko生效
 
 修复启用「自定义事件文本」后，其他角色的事件文本也被替换为 OneShot/霓光风格的问题。通过补丁 LocalizedStrings\.getEventString，在非 Niko 角色时返回游戏原版事件文本，使自定义事件文本仅对模组角色 Niko 生效。
