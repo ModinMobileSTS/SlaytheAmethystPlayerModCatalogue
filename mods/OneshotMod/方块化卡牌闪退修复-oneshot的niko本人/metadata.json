@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "方块化卡牌闪退修复",
+  "description": "修复使用方块化相关卡牌时偶发的闪退：1) MelancholyAction 在敌人没有方块化（如被人工制品格挡）时 getPower 返回 null 导致空指针崩溃；2) Squares 力量的 update/atStartOfTurn 直接操作 AbstractDungeon.player.powers 列表，回合开始时在迭代中移除元素引发 ConcurrentModificationException，改为通过 RemoveSpecificPowerAction 延迟安全移除。",
+  "version": "0.1.0",
+  "author": {
+    "name": "oneshot的niko本人",
+    "email": "1837577984@qq.com"
+  },
+  "target": {
+    "modId": "OneshotMod",
+    "workshopId": "3646310355",
+    "versions": [
+      "1.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.oneshotmod.patch-1797086437845-c1b62855.jar"
+}
