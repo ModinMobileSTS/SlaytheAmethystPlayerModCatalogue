@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "能力选择仅显示原版能力",
+  "description": "修复 Loadout 能力选择界面因反射读取其他模组能力的 powerStrings 字段失败（NullPointerException / NoSuchFieldException 刷屏、界面卡死）的问题：在 LoadoutMod.createStuffLists 生成能力列表后追加过滤，剔除所有非原版（非 com.megacrit.cardcrawl.*）能力以及缺少可用 powerStrings 的能力，使能力选择界面只列出可正常显示的原版能力。",
+  "version": "0.1.0",
+  "author": {
+    "name": "念",
+    "email": "wjy_169@qq.com"
+  },
+  "target": {
+    "modId": "loadout",
+    "workshopId": "2814267979",
+    "versions": [
+      "1.2.4"
+    ]
+  },
+  "jar": "amethyst.ai.patch.loadout.patch-1797134776667-f7012746.jar"
+}
