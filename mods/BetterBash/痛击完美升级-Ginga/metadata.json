@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "痛击完美升级",
+  "description": "母模组“更好的痛击”把痛击升级改成只降1费，丢掉了原版升级的伤害+2与易伤+1。本补丁在其基础上补回这两个原版升级效果，使升级后的痛击为1费、10伤害、3层易伤（未升级时保持原版2费、8伤害、2层易伤）。",
+  "version": "1.0.0",
+  "author": {
+    "name": "Ginga",
+    "email": "Ginga20132013@outlook.com"
+  },
+  "target": {
+    "modId": "BetterBash",
+    "workshopId": "3766396125",
+    "versions": [
+      "1.0.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.betterbash.patch-1795203094995-96a2c2da.jar"
+}
