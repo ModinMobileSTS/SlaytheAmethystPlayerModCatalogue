@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Spire Quests 触屏放弃任务",
+  "description": "让 Spire Quests 的「放弃任务」在触屏上可用：原版要求打开任务板后，在已激活任务条目上持续按住鼠标右键 2 秒才会放弃；触屏只能产生左键/触摸事件，因此无法完成。补丁在 QuestUI.update 执行期间把「按住任务条目」的触摸手势临时映射为右键按下/保持/松开状态，长按 2 秒即可放弃任务，仍保留原版的红色渐变倒计时与松手取消，且不会让同帧其它代码看到伪造的右键；调试模式下不生效。",
+  "version": "1.0.0",
+  "author": {
+    "name": "lution",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "anniv8",
+    "workshopId": "3649417096",
+    "versions": [
+      "1.1.5"
+    ]
+  },
+  "jar": "amethyst.ai.patch.anniv8.patch-1797132200441-7a266b4a.jar"
+}
