@@ -42,6 +42,19 @@
 
 ---
 
+## BetterBash
+
+### 痛击完美升级
+
+母模组“更好的痛击”把痛击升级改成只降1费，丢掉了原版升级的伤害\+2与易伤\+1。本补丁在其基础上补回这两个原版升级效果，使升级后的痛击为1费、10伤害、3层易伤（未升级时保持原版2费、8伤害、2层易伤）。
+
+- **补丁版本**：`1.0.0`
+- **作者**：Ginga
+- **适用版本**：`1.0.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/BetterBash/%E7%97%9B%E5%87%BB%E5%AE%8C%E7%BE%8E%E5%8D%87%E7%BA%A7-Ginga/amethyst.ai.patch.betterbash.patch-1795203094995-96a2c2da.jar)
+
+---
+
 ## BlueLaboratory
 
 ### 蓝色实验室中文汉化
@@ -464,6 +477,19 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 - **作者**：浮尘
 - **适用版本**：`1.4.5`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/TimeKeeperMod/TimeKeeper%E7%9A%AE%E8%82%A4%E7%AB%8B%E7%BB%98%E4%BF%AE%E5%A4%8D-%E6%B5%AE%E5%B0%98/amethyst.ai.patch.timekeepermod.patch-1794519907664-4dd7ac7b.jar)
+
+---
+
+## VUPShionMod
+
+### ShionMod全内容解锁
+
+解锁 ShionMod\(Anastasia Project\) 中需要达成条件才能获得的全部角色皮肤/形态（含 Shion、王川各 9/5 种及其他角色皮肤）与模组内置成就：进入角色选择界面时把解锁状态写入当前存档位并保存，统计界面中的模组成就同步显示为已解锁。
+
+- **补丁版本**：`1.0.1`
+- **作者**：Ginga
+- **适用版本**：`10.1.10`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/VUPShionMod/ShionMod%E5%85%A8%E5%86%85%E5%AE%B9%E8%A7%A3%E9%94%81-Ginga/amethyst.ai.patch.vupshionmod.patch-1795205123505-4762952b.jar)
 
 ---
 
