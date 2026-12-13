@@ -990,6 +990,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`1.2.4`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/Loadout%E6%A8%A1%E7%BB%84%E5%8D%A1%E7%89%8C%E6%89%93%E8%A1%A5%E4%B8%81%E4%BF%AE%E5%A4%8D-Yemingxi/amethyst.ai.patch.loadout.patch-1796187657936-f4a127cb.jar)
 
+### 能力选择仅显示原版能力
+
+修复 Loadout 能力选择界面因反射读取其他模组能力的 powerStrings 字段失败（NullPointerException / NoSuchFieldException 刷屏、界面卡死）的问题：在 LoadoutMod\.createStuffLists 生成能力列表后追加过滤，剔除所有非原版（非 com\.megacrit\.cardcrawl\.\*）能力以及缺少可用 powerStrings 的能力，使能力选择界面只列出可正常显示的原版能力。
+
+- **补丁版本**：`0.1.0`
+- **作者**：念
+- **适用版本**：`1.2.4`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/%E8%83%BD%E5%8A%9B%E9%80%89%E6%8B%A9%E4%BB%85%E6%98%BE%E7%A4%BA%E5%8E%9F%E7%89%88%E8%83%BD%E5%8A%9B-%E5%BF%B5/amethyst.ai.patch.loadout.patch-1797134776667-f7012746.jar)
+
 ---
 
 ## morerelics
