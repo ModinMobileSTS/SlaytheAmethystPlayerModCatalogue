@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "ShionMod全内容解锁",
+  "description": "解锁 ShionMod(Anastasia Project) 中需要达成条件才能获得的全部角色皮肤/形态（含 Shion、王川各 9/5 种及其他角色皮肤）与模组内置成就：进入角色选择界面时把解锁状态写入当前存档位并保存，统计界面中的模组成就同步显示为已解锁。",
+  "version": "1.0.1",
+  "author": {
+    "name": "Ginga",
+    "email": "Ginga20132013@outlook.com"
+  },
+  "target": {
+    "modId": "VUPShionMod",
+    "workshopId": "3242483596",
+    "versions": [
+      "10.1.10"
+    ]
+  },
+  "jar": "amethyst.ai.patch.vupshionmod.patch-1795205123505-4762952b.jar"
+}
