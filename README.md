@@ -802,6 +802,15 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 - **适用版本**：`6.0.20`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E5%B4%A9%E5%9D%A0%E9%81%97%E7%89%A9%E8%A1%A5%E4%B8%81-123/catalogue-d2e61ac85aac60cd2819c215.jar)
 
+### 针对骨妹mod的崩坠遗物提示空指针修复
+
+修复崩坠幽魂外质\(Hecktoplasm\)等遗物在 Boss 宝箱生成时因关键词表 parentWord 缺键导致 TipHelper\.capitalize 空指针闪退：启动时补齐 parentWord 缺失记录，并把 AbstractRelic\.initializeTips 中对关键词表的查表替换为空安全版本（兜住启动后才写入的关键词，如死灵法师模组写入的&quot;灵魂&quot;）。同时为收藏家临时生命药水补上缺失的本地化关键词别名\(expansioncontent:temp\_hp\)，消除其提示文本报错。
+
+- **补丁版本**：`0.1.1`
+- **作者**：念
+- **适用版本**：`9.9.6`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/downfall/%E9%92%88%E5%AF%B9%E9%AA%A8%E5%A6%B9mod%E7%9A%84%E5%B4%A9%E5%9D%A0%E9%81%97%E7%89%A9%E6%8F%90%E7%A4%BA%E7%A9%BA%E6%8C%87%E9%92%88%E4%BF%AE%E5%A4%8D-%E5%BF%B5/amethyst.ai.patch.downfall.patch-1797176049826-45447212.jar)
+
 ---
 
 ## estaliaspire1
