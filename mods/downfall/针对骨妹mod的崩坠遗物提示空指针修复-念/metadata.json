@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "针对骨妹mod的崩坠遗物提示空指针修复",
+  "description": "修复崩坠幽魂外质(Hecktoplasm)等遗物在 Boss 宝箱生成时因关键词表 parentWord 缺键导致 TipHelper.capitalize 空指针闪退：启动时补齐 parentWord 缺失记录，并把 AbstractRelic.initializeTips 中对关键词表的查表替换为空安全版本（兜住启动后才写入的关键词，如死灵法师模组写入的\"灵魂\"）。同时为收藏家临时生命药水补上缺失的本地化关键词别名(expansioncontent:temp_hp)，消除其提示文本报错。",
+  "version": "0.1.1",
+  "author": {
+    "name": "念",
+    "email": "wjy_169@qq.com"
+  },
+  "target": {
+    "modId": "downfall",
+    "versions": [
+      "9.9.6"
+    ]
+  },
+  "jar": "amethyst.ai.patch.downfall.patch-1797176049826-45447212.jar"
+}
