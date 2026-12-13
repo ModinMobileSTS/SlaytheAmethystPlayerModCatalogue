@@ -387,6 +387,19 @@ Replay The Spire 自带中文已基本完整，本补丁补齐仍显示英文的
 
 ---
 
+## SpearAndShield
+
+### 商店服务卡与确认键排版优化
+
+商店内&quot;卡牌移除服务&quot;（原版图标）与&quot;卡牌融合服务&quot;（本模组图标）原先互相重叠、融合图标还被屏幕右边缘裁掉，并且都压在右下角&quot;确认&quot;键上，手机上很难点。补丁把两张服务卡统一成相同尺寸、等间距排成一行，整体上移到&quot;确认&quot;键上方（与商店底排卡牌顶边对齐），并保持&quot;移除卡在左、融合卡在右&quot;的相对顺序；同时同步缩放悬停放大效果与点击热区，使三者互不重叠、间距均衡。
+
+- **补丁版本**：`0.2.0`
+- **作者**：念
+- **适用版本**：`1.0.8`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/SpearAndShield/%E5%95%86%E5%BA%97%E6%9C%8D%E5%8A%A1%E5%8D%A1%E4%B8%8E%E7%A1%AE%E8%AE%A4%E9%94%AE%E6%8E%92%E7%89%88%E4%BC%98%E5%8C%96-%E5%BF%B5/amethyst.ai.patch.spearandshield.patch-1797177897070-ca35ff06.jar)
+
+---
+
 ## Spirepass
 
 ### Spirepass 41级彩蛋一键解锁
