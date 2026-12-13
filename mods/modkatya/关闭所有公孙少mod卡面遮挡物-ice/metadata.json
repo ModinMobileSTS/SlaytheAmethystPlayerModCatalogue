@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "关闭所有公孙少mod卡面遮挡物",
+  "description": "关闭卡图的舞龙小狮子",
+  "version": "0.1.0",
+  "author": {
+    "name": "ice",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "modkatya",
+    "workshopId": "3527920606",
+    "versions": [
+      "1.0.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.modkatya.patch-1797144722084-a5f16828.jar"
+}
