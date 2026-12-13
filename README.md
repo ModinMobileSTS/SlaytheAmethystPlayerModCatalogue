@@ -556,6 +556,19 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 
 ---
 
+## anniv8
+
+### Spire Quests 存档进度与藏宝图标记修复
+
+修复 Spire Quests 两个与读档相关的问题：1\) 黄金赌注（BalatroQuest）的「击败8场盲注战斗」进度存在静态变量里，退出重进后归零——改为把进度写入存档并在读档后恢复，同一节点只计一次；2\) 藏宝图（TreasureMapQuest）的标记在任务对象重建时丢失起始节点，导致读档后 X 标记跑到随机休息处或不再出现——标记前改用任务自身保存的起始节点重新计算，并在本幕前方已无可达休息处时不再刷出该任务。
+
+- **补丁版本**：`1.0.0`
+- **作者**：lution
+- **适用版本**：`1.1.5`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/anniv8/Spire%20Quests%20%E5%AD%98%E6%A1%A3%E8%BF%9B%E5%BA%A6%E4%B8%8E%E8%97%8F%E5%AE%9D%E5%9B%BE%E6%A0%87%E8%AE%B0%E4%BF%AE%E5%A4%8D-lution/amethyst.ai.patch.anniv8.patch-1794476013660-193ba5b9.jar)
+
+---
+
 ## annualmember
 
 ### 会员卡领取选择
