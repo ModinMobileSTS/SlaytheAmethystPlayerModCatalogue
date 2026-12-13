@@ -1001,6 +1001,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## modkatya
+
+### 关闭所有公孙少mod卡面遮挡物
+
+关闭卡图的舞龙小狮子
+
+- **补丁版本**：`0.1.0`
+- **作者**：ice
+- **适用版本**：`1.0.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/modkatya/%E5%85%B3%E9%97%AD%E6%89%80%E6%9C%89%E5%85%AC%E5%AD%99%E5%B0%91mod%E5%8D%A1%E9%9D%A2%E9%81%AE%E6%8C%A1%E7%89%A9-ice/amethyst.ai.patch.modkatya.patch-1797144722084-a5f16828.jar)
+
+---
+
 ## morerelics
 
 ### More Relics 简体中文汉化
