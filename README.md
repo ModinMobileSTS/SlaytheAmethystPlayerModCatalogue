@@ -567,6 +567,15 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 - **适用版本**：`1.1.5`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/anniv8/Spire%20Quests%20%E5%AD%98%E6%A1%A3%E8%BF%9B%E5%BA%A6%E4%B8%8E%E8%97%8F%E5%AE%9D%E5%9B%BE%E6%A0%87%E8%AE%B0%E4%BF%AE%E5%A4%8D-lution/amethyst.ai.patch.anniv8.patch-1794476013660-193ba5b9.jar)
 
+### Spire Quests 触屏放弃任务
+
+让 Spire Quests 的「放弃任务」在触屏上可用：原版要求打开任务板后，在已激活任务条目上持续按住鼠标右键 2 秒才会放弃；触屏只能产生左键/触摸事件，因此无法完成。补丁在 QuestUI\.update 执行期间把「按住任务条目」的触摸手势临时映射为右键按下/保持/松开状态，长按 2 秒即可放弃任务，仍保留原版的红色渐变倒计时与松手取消，且不会让同帧其它代码看到伪造的右键；调试模式下不生效。
+
+- **补丁版本**：`1.0.0`
+- **作者**：lution
+- **适用版本**：`1.1.5`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/anniv8/Spire%20Quests%20%E8%A7%A6%E5%B1%8F%E6%94%BE%E5%BC%83%E4%BB%BB%E5%8A%A1-lution/amethyst.ai.patch.anniv8.patch-1797132200441-7a266b4a.jar)
+
 ---
 
 ## annualmember
