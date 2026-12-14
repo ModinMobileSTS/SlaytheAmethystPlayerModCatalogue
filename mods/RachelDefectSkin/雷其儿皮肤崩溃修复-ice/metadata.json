@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "雷其儿皮肤崩溃修复",
+  "description": "修复安装 RamSaver 时雷其儿皮肤启动崩溃",
+  "version": "0.3.0",
+  "author": {
+    "name": "ice",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "RachelDefectSkin",
+    "workshopId": "3852317361",
+    "versions": [
+      "0.1.14"
+    ]
+  },
+  "jar": "amethyst.ai.patch.racheldefectskin.patch-1797214307006-b1e687f2.jar"
+}
