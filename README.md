@@ -1219,6 +1219,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`0.0.6`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/simplemap/Simple%20Map%20%E5%B4%A9%E5%9D%A0%E5%9C%B0%E5%9B%BE%E9%80%82%E9%85%8D-apricityx/amethyst.ai.patch.simplemap.patch-1794147939680-fdaa0bbe.jar)
 
+### 横版地图图标与连线优化
+
+解决 Simple Map 横版（缩小）地图上房间图标过大、连线过细难以判断连通性的问题：按房间间距自适应缩小房间图标并弱化大小脉冲；在开启“直线路径”时用明显加粗的高亮连线绘制房间之间的连接（普通连接浅灰、当前可前往亮蓝、已走过灰蓝）；为精英（红）、火堆（橙）、宝箱（金）、事件（紫）、商店（青绿）房间图标加上区分色，未连通房间自动压暗。
+
+- **补丁版本**：`0.2.0`
+- **作者**：念
+- **适用版本**：`0.0.6`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/simplemap/%E6%A8%AA%E7%89%88%E5%9C%B0%E5%9B%BE%E5%9B%BE%E6%A0%87%E4%B8%8E%E8%BF%9E%E7%BA%BF%E4%BC%98%E5%8C%96-%E5%BF%B5/amethyst.ai.patch.simplemap.patch-1797241236438-5b77f1d0.jar)
+
 ### 横版地图紫音兼容
 
 修复 Simple Map 横版地图与紫音模组地图界面的冲突：重算紫音连线所需的坐标/长度/角度并在打开地图时再校正，节点连线恢复正常；横版模式下把紫音的上窄下宽透视投影换成与矩形横版布局一致的平投影，避免最下方节点跑出屏幕，并让 Boss 连线指向右端 Boss 图标；在横版 Boss 位置补绘 Boss 图标，并在原版点击判定前对齐判定区与悬停状态，使 Boss 可悬停可点击。
