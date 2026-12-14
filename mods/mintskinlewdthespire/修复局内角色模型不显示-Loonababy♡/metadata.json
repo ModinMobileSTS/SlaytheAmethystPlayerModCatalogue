@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "修复局内角色模型不显示",
+  "description": "修复开启“启用角色模型”后对局中仍显示原版角色模型的问题。① Together in Spire 内置的 Skindex 皮肤系统会在进入对局后自动套用每个角色的默认 Base 皮肤（骨架正是原版 images/characters/*/idle/skeleton.*），把 mint 皮肤 mod 加载好的皮肤骨架换回原版；补丁每帧检查玩家骨架，发现被换回原版（Spine 3.4.02）就重新加载 mint 皮肤骨架，玩家主动选择的其它 Skindex 皮肤不受影响。② mint 皮肤 mod 在 BaseMod PostInitialize 才读取开关，而四个角色早已在 CardCrawlGame.create() 的 CharacterManager 中构造完毕；补丁在 create() 开头预读同一份 SpireConfig 开关。",
+  "version": "0.4.2",
+  "author": {
+    "name": "Loonababy♡",
+    "email": "2986237504@qq.com"
+  },
+  "target": {
+    "modId": "mintskinlewdthespire",
+    "versions": [
+      "0.4.5"
+    ]
+  },
+  "jar": "amethyst.ai.patch.mintskinlewdthespire.patch-1797256148099-d9bf0e76.jar"
+}
