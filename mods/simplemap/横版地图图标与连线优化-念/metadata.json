@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "横版地图图标与连线优化",
+  "description": "解决 Simple Map 横版（缩小）地图上房间图标过大、连线过细难以判断连通性的问题：按房间间距自适应缩小房间图标并弱化大小脉冲；在开启“直线路径”时用明显加粗的高亮连线绘制房间之间的连接（普通连接浅灰、当前可前往亮蓝、已走过灰蓝）；为精英（红）、火堆（橙）、宝箱（金）、事件（紫）、商店（青绿）房间图标加上区分色，未连通房间自动压暗。",
+  "version": "0.2.0",
+  "author": {
+    "name": "念",
+    "email": "wjy_169@qq.com"
+  },
+  "target": {
+    "modId": "simplemap",
+    "workshopId": "3208102560",
+    "versions": [
+      "0.0.6"
+    ]
+  },
+  "jar": "amethyst.ai.patch.simplemap.patch-1797241236438-5b77f1d0.jar"
+}
