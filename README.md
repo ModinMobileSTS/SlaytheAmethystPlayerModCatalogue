@@ -290,6 +290,19 @@
 
 ---
 
+## RachelDefectSkin
+
+### 雷其儿皮肤崩溃修复
+
+修复安装 RamSaver 时雷其儿皮肤启动崩溃
+
+- **补丁版本**：`0.3.0`
+- **作者**：ice
+- **适用版本**：`0.1.14`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/RachelDefectSkin/%E9%9B%B7%E5%85%B6%E5%84%BF%E7%9A%AE%E8%82%A4%E5%B4%A9%E6%BA%83%E4%BF%AE%E5%A4%8D-ice/amethyst.ai.patch.racheldefectskin.patch-1797214307006-b1e687f2.jar)
+
+---
+
 ## RainWorld
 
 ### Spine附件缺失崩溃修复
