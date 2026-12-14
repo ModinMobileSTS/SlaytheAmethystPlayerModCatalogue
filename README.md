@@ -738,6 +738,15 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ## cardrefresh
 
+### 刷新次数重复计数修复
+
+修复存在两组卡牌奖励时，反复点击「跳过」再点开另一组奖励卡牌会无限累加刷新次数的问题：改为按奖励条目（RewardItem）去重，同一次奖励组只计 1 次刷新机会。
+
+- **补丁版本**：`0.1.0`
+- **作者**：麦
+- **适用版本**：`0.3.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/cardrefresh/%E5%88%B7%E6%96%B0%E6%AC%A1%E6%95%B0%E9%87%8D%E5%A4%8D%E8%AE%A1%E6%95%B0%E4%BF%AE%E5%A4%8D-%E9%BA%A6/amethyst.ai.patch.cardrefresh.patch-1797255797362-45890dff.jar)
+
 ### 卡牌刷新单卡模式
 
 •修复了sl之后，刷新次数不会还原的问题
