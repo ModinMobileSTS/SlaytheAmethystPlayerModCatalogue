@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "刷新次数重复计数修复",
+  "description": "修复存在两组卡牌奖励时，反复点击「跳过」再点开另一组奖励卡牌会无限累加刷新次数的问题：改为按奖励条目（RewardItem）去重，同一次奖励组只计 1 次刷新机会。",
+  "version": "0.1.0",
+  "author": {
+    "name": "麦",
+    "email": "18769422706@163.com1"
+  },
+  "target": {
+    "modId": "cardrefresh",
+    "workshopId": "3822858439",
+    "versions": [
+      "0.3.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.cardrefresh.patch-1797255797362-45890dff.jar"
+}
