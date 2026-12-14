@@ -1038,6 +1038,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`1.2.4`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/Loadout%E6%A8%A1%E7%BB%84%E5%8D%A1%E7%89%8C%E6%89%93%E8%A1%A5%E4%B8%81%E4%BF%AE%E5%A4%8D-Yemingxi/amethyst.ai.patch.loadout.patch-1796187657936-f4a127cb.jar)
 
+### 秒杀开关泄漏与战斗奖励修复
+
+修复 Loadout「消灭所有敌人」秒杀功能的问题：1\) TildeKey\.killAllMonsters 不检查是否处于战斗就把 InstantKillAction 排进全局动作队列，关闭统计界面时会留下待执行动作并在后续战斗中才触发，导致关闭开关后敌人仍被杀死——现仅在战斗进行中生效，且关闭开关时清除队列中尚未执行的 InstantKillAction；2\) MonsterGroup\.haveMonstersEscaped 在怪物列表为空时返回 true，使 AbstractRoom\.update 跳过金币与药水奖励——现空列表视为未逃跑，避免清怪后本关奖励消失。
+
+- **补丁版本**：`0.1.0`
+- **作者**：念
+- **适用版本**：`1.2.4`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/%E7%A7%92%E6%9D%80%E5%BC%80%E5%85%B3%E6%B3%84%E6%BC%8F%E4%B8%8E%E6%88%98%E6%96%97%E5%A5%96%E5%8A%B1%E4%BF%AE%E5%A4%8D-%E5%BF%B5/amethyst.ai.patch.loadout.patch-1797240473124-1dc5a1a2.jar)
+
 ### 能力选择仅显示原版能力
 
 修复 Loadout 能力选择界面因反射读取其他模组能力的 powerStrings 静态字段失败（NullPointerException / NoSuchFieldException 成串刷屏、界面卡顿卡死）的问题。两处过滤：1\) 在 LoadoutMod\.createStuffLists 生成能力列表后立即剔除所有非原版（非 com\.megacrit\.cardcrawl\.\*）能力及缺少可用 powerStrings 的能力；2\) 在 PowerSelectScreen 构造前再次清理，覆盖其他模组通过 BaseMod\.addPower 在开局/卡包加载时后注册的能力。最终能力选择界面只列出可正常显示的原版能力。
