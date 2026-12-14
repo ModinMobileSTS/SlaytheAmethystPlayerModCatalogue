@@ -1067,6 +1067,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## mintskinlewdthespire
+
+### 修复局内角色模型不显示
+
+修复开启“启用角色模型”后对局中仍显示原版角色模型的问题。① Together in Spire 内置的 Skindex 皮肤系统会在进入对局后自动套用每个角色的默认 Base 皮肤（骨架正是原版 images/characters/\*/idle/skeleton\.\*），把 mint 皮肤 mod 加载好的皮肤骨架换回原版；补丁每帧检查玩家骨架，发现被换回原版（Spine 3\.4\.02）就重新加载 mint 皮肤骨架，玩家主动选择的其它 Skindex 皮肤不受影响。② mint 皮肤 mod 在 BaseMod PostInitialize 才读取开关，而四个角色早已在 CardCrawlGame\.create\(\) 的 CharacterManager 中构造完毕；补丁在 create\(\) 开头预读同一份 SpireConfig 开关。
+
+- **补丁版本**：`0.4.2`
+- **作者**：Loonababy♡
+- **适用版本**：`0.4.5`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/mintskinlewdthespire/%E4%BF%AE%E5%A4%8D%E5%B1%80%E5%86%85%E8%A7%92%E8%89%B2%E6%A8%A1%E5%9E%8B%E4%B8%8D%E6%98%BE%E7%A4%BA-Loonababy%E2%99%A1/amethyst.ai.patch.mintskinlewdthespire.patch-1797256148099-d9bf0e76.jar)
+
+---
+
 ## modkatya
 
 ### 关闭所有公孙少mod卡面遮挡物
