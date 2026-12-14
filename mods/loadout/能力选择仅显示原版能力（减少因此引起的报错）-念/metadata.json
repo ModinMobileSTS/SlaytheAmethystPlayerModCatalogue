@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "能力选择仅显示原版能力",
+  "name": "能力选择仅显示原版能力（减少因此引起的报错）",
   "description": "修复 Loadout 能力选择界面因反射读取其他模组能力的 powerStrings 静态字段失败（NullPointerException / NoSuchFieldException 成串刷屏、界面卡顿卡死）的问题。两处过滤：1) 在 LoadoutMod.createStuffLists 生成能力列表后立即剔除所有非原版（非 com.megacrit.cardcrawl.*）能力及缺少可用 powerStrings 的能力；2) 在 PowerSelectScreen 构造前再次清理，覆盖其他模组通过 BaseMod.addPower 在开局/卡包加载时后注册的能力。最终能力选择界面只列出可正常显示的原版能力。",
   "version": "0.2.0",
   "author": {
