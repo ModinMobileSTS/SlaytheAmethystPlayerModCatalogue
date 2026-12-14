@@ -21,9 +21,9 @@ import org.apache.logging.log4j.Logger;
  * 触发条件永远不成立；第 2/3 幕的起始房间判定在翻转地图后也不可靠。这里统一用
  * “地图界面已打开 + firstRoomChosen == false” 作为每一幕的起始信号。
  *
- * 触发时直接调用本体自己的发放入口 openHextechForAct(act)，因此会自动沿用新版本体的
+ * 触发时直接调用本体自己的发放入口 openHextechForAct(act)，因此会自动沿用本体的
  * 每幕我方/敌方海克斯数量、连续多选与敌方海克斯预抽逻辑；只有在该方法不可用时
- * 才退回“单次抽取 + 打开界面”的老做法。
+ * 才退回“单次抽取 + 打开界面”的做法。
  */
 public class ActStartRuneTrigger implements PostUpdateSubscriber {
 
@@ -102,6 +102,7 @@ public class ActStartRuneTrigger implements PostUpdateSubscriber {
 
     /**
      * 让本体自己的按幕判定不要再补一次，避免把本体的多选队列冲掉。
+     * 本体内部字段改名/改类型时只记录日志，不影响主要功能。
      */
     private static void markParentActHandled(int act) {
         try {
@@ -117,13 +118,11 @@ public class ActStartRuneTrigger implements PostUpdateSubscriber {
     private static boolean openViaParent(int act) {
         if (!parentOpenLookupDone) {
             parentOpenLookupDone = true;
-            try {
-                Method m = TriggerHextechPatch.class.getDeclaredMethod("openHextechForAct", int.class);
-                m.setAccessible(true);
-                parentOpenMethod = m;
-            } catch (Throwable t) {
-                parentOpenMethod = null;
-                logger.warn("[HextechDownfall] Parent openHextechForAct(int) not found, using single-pick fallback: {}", t.toString());
+            parentOpenMethod = findParentOpenMethod();
+            if (parentOpenMethod == null) {
+                logger.warn("[HextechDownfall] Parent per-act opener not found, using single-pick fallback.");
+            } else {
+                logger.info("[HextechDownfall] Using parent opener {}(int) for per-act triggering.", parentOpenMethod.getName());
             }
         }
         if (parentOpenMethod == null) {
@@ -133,8 +132,36 @@ public class ActStartRuneTrigger implements PostUpdateSubscriber {
             parentOpenMethod.invoke(null, Integer.valueOf(act));
             return true;
         } catch (Throwable t) {
-            logger.warn("[HextechDownfall] Parent openHextechForAct failed, using single-pick fallback: {}", t.toString());
+            logger.warn("[HextechDownfall] Parent opener failed, using single-pick fallback: {}", t.toString());
             return false;
         }
+    }
+
+    /**
+     * 先按精确签名查找，再退化为“名字里带 open、参数只有一个 int、返回 void 的静态方法”，
+     * 这样本体重命名或调整可见性时也不至于完全失效。
+     */
+    private static Method findParentOpenMethod() {
+        try {
+            Method exact = TriggerHextechPatch.class.getDeclaredMethod("openHextechForAct", int.class);
+            exact.setAccessible(true);
+            return exact;
+        } catch (Throwable ignored) {
+            // 继续尝试宽松查找
+        }
+        for (Method candidate : TriggerHextechPatch.class.getDeclaredMethods()) {
+            Class<?>[] params = candidate.getParameterTypes();
+            if (params.length == 1 && params[0] == int.class
+                    && candidate.getReturnType() == Void.TYPE
+                    && candidate.getName().toLowerCase().contains("open")) {
+                try {
+                    candidate.setAccessible(true);
+                    return candidate;
+                } catch (Throwable ignored) {
+                    // 换下一个候选
+                }
+            }
+        }
+        return null;
     }
 }
