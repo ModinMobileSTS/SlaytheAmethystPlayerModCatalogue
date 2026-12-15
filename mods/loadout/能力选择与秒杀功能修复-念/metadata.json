@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "能力选择与秒杀功能修复",
+  "description": "合并 Loadout 模组的两组修复。一、能力选择界面：在 LoadoutMod.createStuffLists 之后以及 PowerSelectScreen 构造之前过滤 powersToDisplay，剔除所有非原版（非 com.megacrit.cardcrawl.*）能力与缺少可用 powerStrings 的能力，避免反射读取 powerStrings 失败导致 NPE/NoSuchField 刷屏与界面卡死。二、秒杀功能：AbstractSelectScreen.close 后检测被顶掉的战斗奖励界面状态并用原版 CombatRewardScreen.reopen 恢复，修复点秒杀确认后本关奖励页面消失；TildeKey.onLoad 后强制关闭秒杀开关并同步界面开关，避免读档后继续秒杀后续怪物；TildeKey.killAllMonsters 仅在战斗进行中生效，关闭开关时清除队列中尚未执行的 InstantKillAction；MonsterGroup.haveMonstersEscaped 空列表视为未逃跑，恢复金币与药水奖励。",
+  "version": "0.3.0",
+  "author": {
+    "name": "念",
+    "email": "wjy_169@qq.com"
+  },
+  "target": {
+    "modId": "loadout",
+    "workshopId": "2814267979",
+    "versions": [
+      "1.2.4"
+    ]
+  },
+  "jar": "amethyst.ai.patch.loadout.patch-1797240473124-1dc5a1a2.jar"
+}
