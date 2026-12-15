@@ -1047,14 +1047,14 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`1.2.4`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/Loadout%E6%A8%A1%E7%BB%84%E5%8D%A1%E7%89%8C%E6%89%93%E8%A1%A5%E4%B8%81%E4%BF%AE%E5%A4%8D-Yemingxi/amethyst.ai.patch.loadout.patch-1796187657936-f4a127cb.jar)
 
-### 秒杀开关泄漏与战斗奖励修复
+### 能力选择与秒杀功能修复
 
-修复 Loadout「消灭所有敌人」秒杀功能的问题：1\) TildeKey\.killAllMonsters 不检查是否处于战斗就把 InstantKillAction 排进全局动作队列，关闭统计界面时会留下待执行动作并在后续战斗中才触发，导致关闭开关后敌人仍被杀死——现仅在战斗进行中生效，且关闭开关时清除队列中尚未执行的 InstantKillAction；2\) MonsterGroup\.haveMonstersEscaped 在怪物列表为空时返回 true，使 AbstractRoom\.update 跳过金币与药水奖励——现空列表视为未逃跑，避免清怪后本关奖励消失。
+合并 Loadout 模组的两组修复。一、能力选择界面：在 LoadoutMod\.createStuffLists 之后以及 PowerSelectScreen 构造之前过滤 powersToDisplay，剔除所有非原版（非 com\.megacrit\.cardcrawl\.\*）能力与缺少可用 powerStrings 的能力，避免反射读取 powerStrings 失败导致 NPE/NoSuchField 刷屏与界面卡死。二、秒杀功能：AbstractSelectScreen\.close 后检测被顶掉的战斗奖励界面状态并用原版 CombatRewardScreen\.reopen 恢复，修复点秒杀确认后本关奖励页面消失；TildeKey\.onLoad 后强制关闭秒杀开关并同步界面开关，避免读档后继续秒杀后续怪物；TildeKey\.killAllMonsters 仅在战斗进行中生效，关闭开关时清除队列中尚未执行的 InstantKillAction；MonsterGroup\.haveMonstersEscaped 空列表视为未逃跑，恢复金币与药水奖励。
 
-- **补丁版本**：`0.1.0`
+- **补丁版本**：`0.3.0`
 - **作者**：念
 - **适用版本**：`1.2.4`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/%E7%A7%92%E6%9D%80%E5%BC%80%E5%85%B3%E6%B3%84%E6%BC%8F%E4%B8%8E%E6%88%98%E6%96%97%E5%A5%96%E5%8A%B1%E4%BF%AE%E5%A4%8D-%E5%BF%B5/amethyst.ai.patch.loadout.patch-1797240473124-1dc5a1a2.jar)
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/%E8%83%BD%E5%8A%9B%E9%80%89%E6%8B%A9%E4%B8%8E%E7%A7%92%E6%9D%80%E5%8A%9F%E8%83%BD%E4%BF%AE%E5%A4%8D-%E5%BF%B5/amethyst.ai.patch.loadout.patch-1797240473124-1dc5a1a2.jar)
 
 ### 能力选择仅显示原版能力（减少因此引起的报错）
 
