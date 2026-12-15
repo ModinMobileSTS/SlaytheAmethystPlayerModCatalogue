@@ -84,8 +84,10 @@ public final class RouteScoring {
         float decay = Math.max(0.5f, Math.min(1.0f, NavSysConfigPanel.decayPercent / 100.0f));
         float score = 0.0f;
         float factor = 1.0f;
-        for (MapRoomNode node : path) {
-            score += RouteWeights.weight(node, risk) * factor;
+        for (int i = 0; i < path.size(); i++) {
+            // weightInPath also sees the rest of the route (a question mark counts
+            // more when a shop follows), which a single node cannot know.
+            score += RouteWeights.weightInPath(path, i, risk) * factor;
             factor *= decay;
         }
         score += comboBonus(path);

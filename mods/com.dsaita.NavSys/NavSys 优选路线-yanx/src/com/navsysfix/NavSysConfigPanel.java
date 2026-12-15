@@ -52,7 +52,7 @@ public class NavSysConfigPanel extends EasyConfigPanel {
     public static int baseElite = 100;
     public static int baseRest = 85;
     public static int baseShop = 80;
-    public static int baseQuestion = 70;
+    public static int baseQuestion = 85;
     public static int baseMonster = 55;
     public static int baseChest = 60;
 
@@ -75,7 +75,7 @@ public class NavSysConfigPanel extends EasyConfigPanel {
     /** Weight of floors further ahead (percent per floor, 80-100). */
     public static int decayPercent = 92;
     /** Factor applied to a route with three or more questions in a row. */
-    public static int questionStreakPenalty = 87;
+    public static int questionStreakPenalty = 85;
     /** Factor applied when an elite is followed by 3+ fights before a campfire. */
     public static int eliteNoRestPenalty = 88;
     /** Factor applied to a route with 5+ non-campfire floors in a row. */
@@ -171,7 +171,7 @@ public class NavSysConfigPanel extends EasyConfigPanel {
         dict.put("baseElite", "基础权重 精英（默认100，精英流可调到130+）");
         dict.put("baseRest", "基础权重 火堆（默认85）");
         dict.put("baseShop", "基础权重 商店（默认80）");
-        dict.put("baseQuestion", "基础权重 问号（默认70）");
+        dict.put("baseQuestion", "基础权重 问号（默认85）");
         dict.put("baseMonster", "基础权重 小怪（默认55）");
         dict.put("baseChest", "基础权重 宝箱（默认60）");
 

@@ -1,5 +1,6 @@
 package com.navsysfix;
 
+import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.map.MapRoomNode;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
@@ -11,6 +12,8 @@ import com.megacrit.cardcrawl.rooms.RestRoom;
 import com.megacrit.cardcrawl.rooms.ShopRoom;
 import com.megacrit.cardcrawl.rooms.TreasureRoom;
 import com.megacrit.cardcrawl.rooms.TreasureRoomBoss;
+
+import java.util.List;
 
 /**
  * Node value model: base weight x state factors x preference, exactly as the
@@ -210,11 +213,15 @@ public final class RouteWeights {
                 weight *= eliteRewardFactor(node);
                 break;
             case QUESTION:
-                // Low HP does not suppress events: they often heal or save you.
+                // Events can heal or save you when low, and are worth gambling on
+                // when healthy. In between they are neutral.
                 if (hp <= lowHp) {
-                    weight *= 1.1f + 0.2f * risk;
+                    weight *= 1.15f;
+                } else if (hp >= highHp) {
+                    weight *= 1.05f;
                 }
                 weight *= actFactor(kind);
+                weight *= questionDeckFactor();
                 weight *= relicBoost(hasRelicAny("SsserpentHead", "Ssserpent Head"), 1.25f);
                 break;
             case REST:
@@ -319,7 +326,13 @@ public final class RouteWeights {
     private static float actFactor(Kind kind) {
         int act = act();
         if (act <= 1) {
-            return kind == Kind.ELITE ? 1.15f : 1.0f;
+            if (kind == Kind.ELITE) {
+                return 1.15f;
+            }
+            if (kind == Kind.QUESTION) {
+                return 1.05f;
+            }
+            return 1.0f;
         }
         if (act == 2) {
             if (kind == Kind.ELITE) {
@@ -331,6 +344,95 @@ public final class RouteWeights {
             return 1.0f;
         }
         return kind == Kind.QUESTION ? 0.85f : 1.0f;
+    }
+
+    /**
+     * Question marks are where removals, relics and rare cards come from, so their
+     * value follows what the deck still lacks: a fat or cursed deck wants the
+     * removals, a thin relic bar wants the relics, and a finished deck has less to
+     * gain from the variance.
+     */
+    private static float questionDeckFactor() {
+        float factor = 1.0f;
+        if (deckNeedsRemoval()) {
+            factor *= 1.15f;
+        }
+        if (deckNeedsRelic()) {
+            factor *= 1.10f;
+        }
+        if (NavSysConfigPanel.deckStrength >= 65) {
+            factor *= 0.90f;
+        }
+        return factor;
+    }
+
+    /** A big deck (or one carrying curses) still wants the removals events offer. */
+    private static boolean deckNeedsRemoval() {
+        return deckSize() >= 20 || curseCount() > 0;
+    }
+
+    /** Few relics means an event relic is still a real upgrade. */
+    private static boolean deckNeedsRelic() {
+        return relicCount() < 7;
+    }
+
+    /**
+     * A question mark is worth more when a shop is coming up within three floors:
+     * the events that pay gold (the serpent, the golden idol) can be spent there.
+     */
+    public static float weightInPath(List<MapRoomNode> path, int index, int riskPercent) {
+        MapRoomNode node = path == null ? null : path.get(index);
+        float weight = weight(node, riskPercent);
+        if (kindOf(node) == Kind.QUESTION && shopWithinNext(path, index, 3)) {
+            weight *= 1.10f;
+        }
+        return weight;
+    }
+
+    private static boolean shopWithinNext(List<MapRoomNode> path, int index, int window) {
+        int limit = Math.min(path.size(), index + 1 + window);
+        for (int i = index + 1; i < limit; i++) {
+            if (kindOf(path.get(i)) == Kind.SHOP) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static int deckSize() {
+        try {
+            if (AbstractDungeon.player == null || AbstractDungeon.player.masterDeck == null) {
+                return 0;
+            }
+            return AbstractDungeon.player.masterDeck.size();
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    private static int curseCount() {
+        try {
+            if (AbstractDungeon.player == null || AbstractDungeon.player.masterDeck == null) {
+                return 0;
+            }
+            int curses = 0;
+            for (AbstractCard card : AbstractDungeon.player.masterDeck.group) {
+                if (card != null && card.type == AbstractCard.CardType.CURSE) {
+                    ++curses;
+                }
+            }
+            return curses;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    private static int relicCount() {
+        try {
+            return AbstractDungeon.player == null ? 0 : AbstractDungeon.player.relics.size();
+        } catch (Throwable t) {
+            return 0;
+        }
     }
 
     public static float hpRatio() {
