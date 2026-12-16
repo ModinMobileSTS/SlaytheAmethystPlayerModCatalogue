@@ -1296,6 +1296,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## spire\-pilot
+
+### 尖塔领航 · 安卓兼容修复
+
+修复 Spire Pilot 在 Android 上的可用性问题：1\) 启动早期把 user\.home 指向不可写目录（Android 上为 null 或 &quot;/&quot;）时，重定向到可写目录，让 solver\.log 与 settings\.txt 能真正落盘；2\) postInitialize 后若 HUD 面板处于隐藏状态则强制置为可见；3\) 战斗内若父 Mod 面板没能显示（渲染异常或相位门拦截），在屏幕右侧画一个兜底条，显示 fail/gate/mode 诊断与失败原因，并提供「计算」「自动出牌」「关掉」按钮。父 Mod 面板正常时兜底条不显示。
+
+- **补丁版本**：`0.1.0`
+- **作者**：Znnp\.m
+- **适用版本**：`2.0.7`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/spire-pilot/%E5%B0%96%E5%A1%94%E9%A2%86%E8%88%AA%20%C2%B7%20%E5%AE%89%E5%8D%93%E5%85%BC%E5%AE%B9%E4%BF%AE%E5%A4%8D-Znnp.m/amethyst.ai.patch.spire-pilot.patch-1797383929748-0914258b.jar)
+
+---
+
 ## spireTogether
 
 ### Skindex全皮肤解锁
