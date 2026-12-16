@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "尖塔领航 · 安卓兼容修复",
+  "description": "修复 Spire Pilot 在 Android 上的可用性问题：1) 启动早期把 user.home 指向不可写目录（Android 上为 null 或 \"/\"）时，重定向到可写目录，让 solver.log 与 settings.txt 能真正落盘；2) postInitialize 后若 HUD 面板处于隐藏状态则强制置为可见；3) 战斗内若父 Mod 面板没能显示（渲染异常或相位门拦截），在屏幕右侧画一个兜底条，显示 fail/gate/mode 诊断与失败原因，并提供「计算」「自动出牌」「关掉」按钮。父 Mod 面板正常时兜底条不显示。",
+  "version": "0.1.0",
+  "author": {
+    "name": "Znnp.m",
+    "email": "3368868612@qq.com"
+  },
+  "target": {
+    "modId": "spire-pilot",
+    "versions": [
+      "2.0.7"
+    ]
+  },
+  "jar": "amethyst.ai.patch.spire-pilot.patch-1797383929748-0914258b.jar"
+}
