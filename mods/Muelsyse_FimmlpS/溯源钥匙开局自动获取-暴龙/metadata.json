@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "溯源钥匙开局自动获取",
+  "description": "在缪尔赛思本体「模组设置」面板末尾新增开关「开局自动获得溯源钥匙」（默认关闭）。开启后，新开局或读档时若持有生命吊坠/自然之息，直接把溯源钥匙置为已获得（遗物 sourceKey=true、getSourceKey=false，顶栏显示白色钥匙）；关闭时按遗物真实状态同步钥匙标志，不会残留上一局的钥匙贴图，原有获取方式（生命吊坠计数达到20后在战斗奖励中出现钥匙）完全不变。",
+  "version": "0.1.1",
+  "author": {
+    "name": "暴龙",
+    "email": "695061269@qq.com2"
+  },
+  "target": {
+    "modId": "Muelsyse_FimmlpS",
+    "workshopId": "3327276872",
+    "versions": [
+      "1.0.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.muelsyse_fimmlps.patch-1797476787460-092b2389.jar"
+}
