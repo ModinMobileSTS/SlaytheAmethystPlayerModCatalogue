@@ -211,6 +211,19 @@
 
 ---
 
+## Muelsyse\_FimmlpS
+
+### 溯源钥匙开局自动获取
+
+在缪尔赛思本体「模组设置」面板末尾新增开关「开局自动获得溯源钥匙」（默认关闭）。开启后，新开局或读档时若持有生命吊坠/自然之息，直接把溯源钥匙置为已获得（遗物 sourceKey=true、getSourceKey=false，顶栏显示白色钥匙）；关闭时按遗物真实状态同步钥匙标志，不会残留上一局的钥匙贴图，原有获取方式（生命吊坠计数达到20后在战斗奖励中出现钥匙）完全不变。
+
+- **补丁版本**：`0.1.1`
+- **作者**：暴龙
+- **适用版本**：`1.0.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/Muelsyse_FimmlpS/%E6%BA%AF%E6%BA%90%E9%92%A5%E5%8C%99%E5%BC%80%E5%B1%80%E8%87%AA%E5%8A%A8%E8%8E%B7%E5%8F%96-%E6%9A%B4%E9%BE%99/amethyst.ai.patch.muelsyse_fimmlps.patch-1797476787460-092b2389.jar)
+
+---
+
 ## OneshotMod
 
 ### 方块化卡牌闪退修复
