@@ -649,15 +649,6 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 
 ## anniv8
 
-### Spire Quests 任务栏排版与文本修复
-
-修复 Spire Quests 简体中文中残留的 anniv8: 内部键（金注、减益、点燃、任务绑定提示），并调整右上角任务追踪器的行距、任务间距与半透明底板，避免中文文字挤在一起难以辨认。
-
-- **补丁版本**：`0.1.0`
-- **作者**：csc001
-- **适用版本**：`1.1.5`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/anniv8/Spire%20Quests%20%E4%BB%BB%E5%8A%A1%E6%A0%8F%E6%8E%92%E7%89%88%E4%B8%8E%E6%96%87%E6%9C%AC%E4%BF%AE%E5%A4%8D-csc001/amethyst.ai.patch.anniv8.patch-1797650377814-00dc4855.jar)
-
 ### Spire Quests 存档进度与藏宝图标记修复
 
 修复 Spire Quests 两个与读档相关的问题：1\) 黄金赌注（BalatroQuest）的「击败8场盲注战斗」进度存在静态变量里，退出重进后归零——改为把进度写入存档并在读档后恢复，同一节点只计一次；2\) 藏宝图（TreasureMapQuest）的标记在任务对象重建时丢失起始节点，导致读档后 X 标记跑到随机休息处或不再出现——标记前改用任务自身保存的起始节点重新计算，并在本幕前方已无可达休息处时不再刷出该任务。
@@ -675,6 +666,15 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 - **作者**：lution
 - **适用版本**：`1.1.5`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/anniv8/Spire%20Quests%20%E8%A7%A6%E5%B1%8F%E6%94%BE%E5%BC%83%E4%BB%BB%E5%8A%A1-lution/amethyst.ai.patch.anniv8.patch-1797132200441-7a266b4a.jar)
+
+### 任务遗物文本与任务栏排版修复
+
+修复 Bundle of Energy/Bundlecore 任务遗物（黏滑圆顶礼帽、镀金之剑）描述中的英文内部关键词为中文，并补充“具现”关键词；同时保留 Spire Quests 任务栏行距、任务间距与底板调整及 anniv8 中文内部键修复。
+
+- **补丁版本**：`0.2.0`
+- **作者**：csc001
+- **适用版本**：`1.1.5`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/anniv8/%E4%BB%BB%E5%8A%A1%E9%81%97%E7%89%A9%E6%96%87%E6%9C%AC%E4%B8%8E%E4%BB%BB%E5%8A%A1%E6%A0%8F%E6%8E%92%E7%89%88%E4%BF%AE%E5%A4%8D-csc001/amethyst.ai.patch.anniv8.patch-1797650377814-00dc4855.jar)
 
 ---
 
