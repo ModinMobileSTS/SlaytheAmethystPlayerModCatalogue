@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Aspiration 英文残留汉化",
+  "description": "补译 Aspiration 模组仍为英文的可见文本：将游戏内模组徽章简介“A mod, boyo.”汉化为“一个模组，老兄。”。",
+  "version": "0.1.0",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "aspiration",
+    "workshopId": "1611701846",
+    "versions": [
+      "1.9.6"
+    ]
+  },
+  "jar": "amethyst.ai.patch.aspiration.patch-1797641100263-6a9b10c1.jar"
+}
