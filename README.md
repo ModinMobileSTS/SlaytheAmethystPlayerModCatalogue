@@ -612,6 +612,19 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 
 ---
 
+## anniv6
+
+### 尖塔生态 中文补完与修正
+
+为 Spire Biomes（anniv6）简体中文补充遗漏并修正错误的本地化文本：补上缺失的卡牌升级描述与统计标签、修正未翻译的遗物计数器/怪物名称/界面标签，并补上缺失的兼容补丁界面文本（仅覆盖 zhs，不改动其他语言，也不影响英文）。
+
+- **补丁版本**：`0.1.0`
+- **作者**：csc001
+- **适用版本**：`1.6.4`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/anniv6/%E5%B0%96%E5%A1%94%E7%94%9F%E6%80%81%20%E4%B8%AD%E6%96%87%E8%A1%A5%E5%AE%8C%E4%B8%8E%E4%BF%AE%E6%AD%A3-csc001/amethyst.ai.patch.anniv6.patch-1797646146339-81a41475.jar)
+
+---
+
 ## anniv7
 
 ### 尖塔咖啡厅汉化
