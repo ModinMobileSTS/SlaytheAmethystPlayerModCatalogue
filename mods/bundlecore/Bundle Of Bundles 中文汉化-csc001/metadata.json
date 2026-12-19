@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Bundle Of Bundles 中文汉化",
+  "description": "为 Bundle Of Bundles (bundlecore) 9.3.2 补齐简体中文本地化。原模组在 zhs 下部分文本回退英文且个别数组长度与英文不一致；本补丁在游戏语言为简体中文时重新加载完整中文的卡牌、遗物、能力、药水、充能球、怪物、UI、教程与关键词文本，覆盖同名 ID，并补回被英文覆盖的原版「黑暗核心」遗物文本。",
+  "version": "1.0.0",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "bundlecore",
+    "workshopId": "2915571146",
+    "versions": [
+      "9.3.2"
+    ]
+  },
+  "jar": "amethyst.ai.patch.bundlecore.patch-1797644399893-f2cf0113.jar"
+}
