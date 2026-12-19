@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Spire Arcade 中文翻译",
+  "description": "为 Spire Arcade（minigames）模组新增简体中文本地化：新增 zhs 的 eventStrings.json 与 uiStrings.json 全部翻译，并通过补丁让模组在中文语言环境下读取 zhs 字符串文件。",
+  "version": "0.1.0",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "minigames",
+    "workshopId": "2366400517",
+    "versions": [
+      "1.0.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.minigames.patch-1797646765876-e2fd89d1.jar"
+}
