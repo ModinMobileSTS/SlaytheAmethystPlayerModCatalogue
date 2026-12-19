@@ -671,6 +671,19 @@ Ascension Reborn（进阶重制）简体中文汉化：补齐模组中仍为英�
 
 ---
 
+## aspiration
+
+### Aspiration 英文残留汉化
+
+补译 Aspiration 模组仍为英文的可见文本：将游戏内模组徽章简介“A mod, boyo\.”汉化为“一个模组，老兄。”。
+
+- **补丁版本**：`0.1.0`
+- **作者**：csc001
+- **适用版本**：`1.9.6`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/aspiration/Aspiration%20%E8%8B%B1%E6%96%87%E6%AE%8B%E7%95%99%E6%B1%89%E5%8C%96-csc001/amethyst.ai.patch.aspiration.patch-1797641100263-6a9b10c1.jar)
+
+---
+
 ## bloodstains
 
 ### Bloodstains 血迹卡汉化
