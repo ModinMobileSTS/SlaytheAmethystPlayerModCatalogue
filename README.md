@@ -1167,6 +1167,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## minigames
+
+### Spire Arcade 中文翻译
+
+为 Spire Arcade（minigames）模组新增简体中文本地化：新增 zhs 的 eventStrings\.json 与 uiStrings\.json 全部翻译，并通过补丁让模组在中文语言环境下读取 zhs 字符串文件。
+
+- **补丁版本**：`0.1.0`
+- **作者**：csc001
+- **适用版本**：`1.0.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/minigames/Spire%20Arcade%20%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91-csc001/amethyst.ai.patch.minigames.patch-1797646765876-e2fd89d1.jar)
+
+---
+
 ## mintskinlewdthespire
 
 ### 修复局内角色模型不显示
