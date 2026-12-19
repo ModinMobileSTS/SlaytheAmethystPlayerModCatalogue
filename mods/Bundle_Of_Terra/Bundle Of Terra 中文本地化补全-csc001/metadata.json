@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Bundle Of Terra 中文本地化补全",
+  "description": "补全并修正 Bundle Of Terra 的简体中文本地化：翻译遗物、药水、能力、事件、卡牌、充能球与怪物条目中残留的英文与过时描述，并为模组关键字补充中文名称与说明。",
+  "version": "1.0.0",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "Bundle_Of_Terra",
+    "workshopId": "3133446535",
+    "versions": [
+      "5.3.5"
+    ]
+  },
+  "jar": "amethyst.ai.patch.bundle_of_terra.patch-1797643919276-2d390baf.jar"
+}
