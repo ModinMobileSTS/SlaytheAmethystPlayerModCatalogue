@@ -68,6 +68,19 @@
 
 ---
 
+## Bundle\_Of\_Peglin
+
+### Bundle Of Peglin 中文本地化
+
+为 Bundle Of Peglin 补齐并修正简体中文本地化：翻译未汉化的遗物/能力/设置文本，修正与当前英文版不符的遗物与关键词描述，并覆盖加载中文文本文件。
+
+- **补丁版本**：`1.0.0`
+- **作者**：csc001
+- **适用版本**：`7.2.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/Bundle_Of_Peglin/Bundle%20Of%20Peglin%20%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-csc001/amethyst.ai.patch.bundle_of_peglin.patch-1797642584245-6b9824e5.jar)
+
+---
+
 ## DNKmod
 
 ### DNKmod 汉化与金币倍率
