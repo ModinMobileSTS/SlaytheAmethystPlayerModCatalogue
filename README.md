@@ -771,6 +771,19 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ---
 
+## bundle\_of\_potions
+
+### Bundle Of Potions 中文本地化补全
+
+补全并修正 Bundle Of Potions 的简体中文本地化：覆盖 74 种药剂的名称、描述与风味文本中的未翻译或过时内容（如英文残留、过时的数值描述、缺失的效果说明），并翻译“充满力量的罐子”的选择界面提示文本。
+
+- **补丁版本**：`1.0.0`
+- **作者**：csc001
+- **适用版本**：`4.1.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/bundle_of_potions/Bundle%20Of%20Potions%20%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96%E8%A1%A5%E5%85%A8-csc001/amethyst.ai.patch.bundle_of_potions.patch-1797642927340-2ab35be5.jar)
+
+---
+
 ## card\-forge
 
 ### Card Forge 汉化与铸卡界面
