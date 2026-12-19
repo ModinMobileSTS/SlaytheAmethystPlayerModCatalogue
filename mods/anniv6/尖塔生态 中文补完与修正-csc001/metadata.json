@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "尖塔生态 中文补完与修正",
+  "description": "为 Spire Biomes（anniv6）简体中文补充遗漏并修正错误的本地化文本：补上缺失的卡牌升级描述与统计标签、修正未翻译的遗物计数器/怪物名称/界面标签，并补上缺失的兼容补丁界面文本（仅覆盖 zhs，不改动其他语言，也不影响英文）。",
+  "version": "0.1.0",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "anniv6",
+    "workshopId": "3142318909",
+    "versions": [
+      "1.6.4"
+    ]
+  },
+  "jar": "amethyst.ai.patch.anniv6.patch-1797646146339-81a41475.jar"
+}
