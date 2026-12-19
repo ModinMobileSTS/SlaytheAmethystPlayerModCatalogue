@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Bundle Of Food 中文本地化",
+  "description": "为 Bundle Of Food 5.2.3 提供完整且与英文版对齐的简体中文本地化，覆盖 44 个遗物的名称、描述与风味文本，补全缺失的 PowerID 词条，并更新 4 个自定义关键词、休息处烹饪选项与怪物文本，修正旧版中文中过时的数值和机制描述。",
+  "version": "1.0.0",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "bundle_of_food",
+    "workshopId": "2883637756",
+    "versions": [
+      "5.2.3"
+    ]
+  },
+  "jar": "amethyst.ai.patch.bundle_of_food.patch-1797642244499-3dc4ae04.jar"
+}
