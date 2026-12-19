@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Bundle Of Energy 汉化",
+  "description": "为 Bundle Of Energy 提供简体中文文本（56 件遗物、卡牌“皮革鞭”、能力“反活力/能量流失”、模组简介），仅简体中文下覆盖英文。本次新增：3 个创作者关键词补中文名（酥脆炒饭 / 海洋秘火术士 / 银幕卡纳斯图斯）并从 Keywords.json 载入中文关键词说明，3 件遗物（西比尔毛绒玩偶、甜美树苗、愤怒图腾）描述里的英文关键词 token 改为中文。",
+  "version": "1.1.0",
+  "author": {
+    "name": "csc0010",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "bundle_of_energy",
+    "workshopId": "3437163868",
+    "versions": [
+      "2.2.3"
+    ]
+  },
+  "jar": "amethyst.ai.patch.bundle_of_energy.patch-1797648836300-833f9fcf.jar"
+}
