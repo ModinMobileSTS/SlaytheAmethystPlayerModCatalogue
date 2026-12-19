@@ -797,6 +797,19 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ---
 
+## bundlecore
+
+### Bundle Of Bundles 中文汉化
+
+为 Bundle Of Bundles \(bundlecore\) 9\.3\.2 补齐简体中文本地化。原模组在 zhs 下部分文本回退英文且个别数组长度与英文不一致；本补丁在游戏语言为简体中文时重新加载完整中文的卡牌、遗物、能力、药水、充能球、怪物、UI、教程与关键词文本，覆盖同名 ID，并补回被英文覆盖的原版「黑暗核心」遗物文本。
+
+- **补丁版本**：`1.0.0`
+- **作者**：csc001
+- **适用版本**：`9.3.2`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/bundlecore/Bundle%20Of%20Bundles%20%E4%B8%AD%E6%96%87%E6%B1%89%E5%8C%96-csc001/amethyst.ai.patch.bundlecore.patch-1797644399893-f2cf0113.jar)
+
+---
+
 ## card\-forge
 
 ### Card Forge 汉化与铸卡界面
