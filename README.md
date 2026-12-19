@@ -738,6 +738,15 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ## bundle\_of\_food
 
+### Bundle Of Food 中文本地化
+
+为 Bundle Of Food 5\.2\.3 提供完整且与英文版对齐的简体中文本地化，覆盖 44 个遗物的名称、描述与风味文本，补全缺失的 PowerID 词条，并更新 4 个自定义关键词、休息处烹饪选项与怪物文本，修正旧版中文中过时的数值和机制描述。
+
+- **补丁版本**：`1.0.0`
+- **作者**：csc001
+- **适用版本**：`5.2.3`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/bundle_of_food/Bundle%20Of%20Food%20%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-csc001/amethyst.ai.patch.bundle_of_food.patch-1797642244499-3dc4ae04.jar)
+
 ### Bundle Of Food 遗物无法选中修复
 
 修复 boss 宝箱遗物选择界面中模组遗物无法选中的问题。原因是 bundlecore 在该界面追加的第四个（任务）遗物会复用同一实例，而 AbstractRelic\.spawn 只复位 isObtained、不复位 isDone；实例一旦被获得过，重新显示时引擎按“已获得”分支处理，点按只会打开遗物详情弹窗。补丁在 BossRelicSelectScreen\.open 结束时把界面内所有遗物的 isDone / isObtained 复位，使其恢复可选中与确认获得。
