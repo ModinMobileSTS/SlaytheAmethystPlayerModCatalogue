@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Spire Quests 任务栏排版与文本修复",
+  "description": "修复 Spire Quests 简体中文中残留的 anniv8: 内部键（金注、减益、点燃、任务绑定提示），并调整右上角任务追踪器的行距、任务间距与半透明底板，避免中文文字挤在一起难以辨认。",
+  "version": "0.1.0",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "anniv8",
+    "workshopId": "3649417096",
+    "versions": [
+      "1.1.5"
+    ]
+  },
+  "jar": "amethyst.ai.patch.anniv8.patch-1797650377814-00dc4855.jar"
+}
