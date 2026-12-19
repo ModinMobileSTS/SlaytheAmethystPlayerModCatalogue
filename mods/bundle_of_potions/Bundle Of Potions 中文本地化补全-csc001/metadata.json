@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Bundle Of Potions 中文本地化补全",
+  "description": "补全并修正 Bundle Of Potions 的简体中文本地化：覆盖 74 种药剂的名称、描述与风味文本中的未翻译或过时内容（如英文残留、过时的数值描述、缺失的效果说明），并翻译“充满力量的罐子”的选择界面提示文本。",
+  "version": "1.0.0",
+  "author": {
+    "name": "csc001",
+    "email": "csc0010274@163.com"
+  },
+  "target": {
+    "modId": "bundle_of_potions",
+    "workshopId": "2889885168",
+    "versions": [
+      "4.1.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.bundle_of_potions.patch-1797642927340-2ab35be5.jar"
+}
