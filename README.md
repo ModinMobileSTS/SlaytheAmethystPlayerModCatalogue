@@ -81,6 +81,19 @@
 
 ---
 
+## Bundle\_Of\_Terra
+
+### Bundle Of Terra 中文本地化补全
+
+补全并修正 Bundle Of Terra 的简体中文本地化：翻译遗物、药水、能力、事件、卡牌、充能球与怪物条目中残留的英文与过时描述，并为模组关键字补充中文名称与说明。
+
+- **补丁版本**：`1.0.0`
+- **作者**：csc001
+- **适用版本**：`5.3.5`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/Bundle_Of_Terra/Bundle%20Of%20Terra%20%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96%E8%A1%A5%E5%85%A8-csc001/amethyst.ai.patch.bundle_of_terra.patch-1797643919276-2d390baf.jar)
+
+---
+
 ## DNKmod
 
 ### DNKmod 汉化与金币倍率
