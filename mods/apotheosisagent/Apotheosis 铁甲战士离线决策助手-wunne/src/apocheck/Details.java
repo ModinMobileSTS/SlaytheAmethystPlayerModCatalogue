@@ -1,0 +1,23 @@
+package apocheck;
+import java.util.*;
+import apocheck.Encoder.Tok;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.megacrit.cardcrawl.helpers.*;
+import com.megacrit.cardcrawl.cards.AbstractCard;
+import com.megacrit.cardcrawl.core.Settings;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+final class Details {
+ final Board board;final int best;final Map<Integer,Double> probs=new LinkedHashMap<>();final String header,sub;final String mode;
+ static String pct(double d){return d>0&&d<.0005?"<0.1%":String.format(Locale.ROOT,"%.1f%%",100*d);}
+ Details(Board b,String mode){board=b;this.mode=mode;float[] y=b.e.score(b.rows);int top=0;for(int i=1;i<y.length;i++)if(y[i]>y[top])top=i;best=top;double sum=0;for(float v:y)sum+=Math.exp(v-y[top]);StringBuilder line=new StringBuilder();
+ for(int i=0;i<y.length;i++){Tok a=b.moves.get(i);double p=Math.exp(y[i]-y[top])/sum;probs.put(a.src,probs.getOrDefault(a.src,0d)+p);if(a.src==0)line.append(a.label+" "+pct(p)+"   ");else if((mode.equals("REST")||mode.equals("EVENT"))&&y.length<=6)line.append((mode.equals("REST")?a.label:a.label.split(" ")[0])+" "+pct(p)+"   ");}
+ Tok a=b.moves.get(top);header="AI 建议："+a.label+"   "+pct(1/sum);sub=line.toString();}
+ void tag(SpriteBatch sb,int id,float x,float y,float scale){Double p=probs.get(id);Color col=p==null?Color.LIGHT_GRAY:board.moves.get(best).src==id?Settings.GREEN_TEXT_COLOR:p>=.1?Settings.GOLD_COLOR:Settings.CREAM_COLOR;
+ if(x<0||x>Settings.WIDTH||y<0||y>Settings.HEIGHT*.93f)return;float s=Settings.scale*scale;Color saved=new Color(sb.getColor());sb.setColor(.035f,.06f,.085f,.89f);sb.draw(ImageMaster.WHITE_SQUARE_IMG,x-56*s,y-18*s,112*s,36*s);sb.setColor(saved);FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,p==null?"—":pct(p),x,y,col,scale);}
+ void draw(SpriteBatch sb){boolean fight=mode.equals("FIGHT");float s=Settings.scale,w=Settings.WIDTH,h=Settings.HEIGHT;float y=h*(fight?.79f:.865f);FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,header,w*.5f,y,Settings.GOLD_COLOR);if(!sub.isEmpty())FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,sub,w*.5f,y-34*s,Settings.CREAM_COLOR,.85f);
+ if(fight||mode.equals("CARD_REWARD")||mode.equals("GRID"))for(Map.Entry<Integer,AbstractCard> pair:board.cards.entrySet()){AbstractCard c=pair.getValue();if(c==null||c.drawScale<.15f)continue;float cy=c.current_y+AbstractCard.IMG_HEIGHT*c.drawScale*.51f+16*s;if(fight)cy=Math.max(cy,h*.19f);tag(sb,pair.getKey(),c.current_x,cy,fight&&board.cards.size()>7?.78f:.96f);}
+ if(fight){for(Integer id:board.bottles.keySet()){Hitbox hb=board.bottles.get(id).hb;tag(sb,id,hb.cX,hb.cY-61*s,.72f);}Tok a=board.moves.get(best);if(a.cr>1&&board.enemies.get(a.cr)!=null){Hitbox hb=board.enemies.get(a.cr).hb;FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,"◆ 目标",hb.cX,hb.cY,Settings.GREEN_TEXT_COLOR);}}
+ if(mode.equals("MAP")){Choices b=(Choices)board;for(Integer id:b.nodes.keySet()){Hitbox hb=b.nodes.get(id).hb;tag(sb,id,hb.cX,hb.cY+47*s,.8f);}}
+ }
+}

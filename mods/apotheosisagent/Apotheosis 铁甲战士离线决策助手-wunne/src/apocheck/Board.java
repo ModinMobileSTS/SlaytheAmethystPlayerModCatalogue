@@ -1,0 +1,38 @@
+package apocheck;
+import apocheck.Encoder.Tok;
+import java.util.*;
+import com.megacrit.cardcrawl.actions.GameActionManager;
+import com.megacrit.cardcrawl.characters.AbstractPlayer;
+import com.megacrit.cardcrawl.cards.*;
+import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import com.megacrit.cardcrawl.core.AbstractCreature;
+import com.megacrit.cardcrawl.powers.AbstractPower;
+import com.megacrit.cardcrawl.relics.AbstractRelic;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import com.megacrit.cardcrawl.ui.panels.EnergyPanel;
+class Board {
+ final Map<Integer,AbstractCard> cards=new LinkedHashMap<>();final Map<Integer,AbstractMonster> enemies=new HashMap<>();final Map<Integer,com.megacrit.cardcrawl.potions.AbstractPotion> bottles=new HashMap<>();
+ void potions(AbstractPlayer p,Tok[] targets){int i=97;for(com.megacrit.cardcrawl.potions.AbstractPotion pot:p.potions){int id=e.id("potions",pot.ID);boolean can=targets!=null&&id>0&&pot.canUse();Tok t=add("POTION","potions").v("slot_exists",1).v("potion_id",id).v("can_use_now",can?1:0).v("target_required",pot.targetRequired?1:0).v("potency",id==0?0:pot.getPotency()).v("can_discard",id==0?0:1);t.src=i++;if(!can)continue;bottles.put(t.src,pot);for(int j=0;j<(pot.targetRequired?targets.length:1);j++){if(pot.targetRequired&&targets[j]==null)continue;Tok a=new Tok("ACTION","card").v("verb",2).v("potion_id",id).v("potency",pot.getPotency()).v("targeted",pot.targetRequired?1:0).v("lethal",0);a.src=t.src;a.label="使用 "+pot.name;if(pot.targetRequired){a.cr=j+2;a.label+=" → "+enemies.get(a.cr).name;}moves.add(a);}}}
+ final Encoder e;final List<Tok> rows=new ArrayList<>(),moves=new ArrayList<>();
+ Board(Encoder enc){e=enc;}
+ Tok add(String type,String col){Tok t=new Tok(type,col);rows.add(t);return t;}
+ void power(AbstractCreature owner,int target){for(AbstractPower p:owner.powers){int id=e.id("powers",p.ID);if(id==0)continue;Tok t=add("POWER","powers").v("power_id",id).v("amount",p.amount).v("amount_neg",-p.amount).v("owner",target).v("side",target==0?0:1).v("amount2_neg",0);t.cr=1+target;}}
+ void play(Tok c,int hits,String name,Tok target,int damage){Tok a=new Tok("ACTION","card");a.putAll(c);a.src=c.src;a.label=name;a.v("verb",1).v("targeted",target==null?0:1).v("lethal",0);if(target!=null){int left=Math.max(0,target.val("hp_block")-hits*Math.max(0,damage));a.v("target_left",left).v("lethal",left==0?1:0).v("hover_dmg",damage);a.cr=target.cr;}moves.add(a);}
+ void finish(){Tok end=new Tok("ACTION","card").v("verb",0).v("targeted",0).v("lethal",0);end.label="结束回合";moves.add(end);rows.addAll(moves);}
+ String advise(){float[] y=e.score(rows);int best=0;for(int i=1;i<y.length;i++)if(y[i]>y[best])best=i;return moves.get(best).label;}
+ void capture(){AbstractPlayer p=AbstractDungeon.player;int turn=GameActionManager.turn;
+ Tok g=add("GLOBAL","scalars").v("decision_kind",1).v("turn",turn).v("act",AbstractDungeon.actNum).v("floor",AbstractDungeon.floorNum).v("ascension",AbstractDungeon.ascensionLevel).v("gold",p.gold).v("hand_size",p.hand.size()).v("draw_size",p.drawPile.size()).v("discard_size",p.discardPile.size()).v("exhaust_size",p.exhaustPile.size()).v("cards_played_this_turn",AbstractDungeon.actionManager.cardsPlayedThisTurn.size());
+ add("VALUE",null);Tok player=add("PLAYER","scalars");player.putAll(g);player.cr=1;player.v("hp",p.currentHealth).v("max_hp",p.maxHealth).v("block",p.currentBlock).v("energy",EnergyPanel.totalCount).v("energy_master",p.energy.energyMaster).v("potion_slots",p.potionSlots).v("character",e.code("player_class","IRONCLAD")).v("orb_slots",0);
+ ArrayList<AbstractMonster> mobs=AbstractDungeon.getMonsters().monsters;Tok[] targets=new Tok[mobs.size()];int incoming=0;boolean hide=p.hasRelic("Runic Dome");
+ for(int j=0;j<mobs.size();j++){AbstractMonster m=mobs.get(j);if(m.isDeadOrEscaped()||m.halfDead||m.isDying)continue;int id=e.id("monsters",m.id);if(id==0)throw new IllegalArgumentException("怪物未收录");int dmg=hide?0:Math.max(0,m.getIntentDmg()),hits=dmg>0?1:0;
+ if(hits>0)try{java.lang.reflect.Field field=AbstractMonster.class.getDeclaredField("intentMultiAmt");field.setAccessible(true);hits=Math.max(1,field.getInt(m));}catch(Exception ignored){}
+ incoming+=hits*dmg;Tok t=add("MONSTER","monsters").v("monster_id",id).v("hp",m.currentHealth).v("max_hp",m.maxHealth).v("block",m.currentBlock).v("list_pos",j).v("hp_block",m.currentHealth+m.currentBlock).v("intent",e.code("intent",hide?"HIDDEN":m.intent.name())).v("intent_dmg",dmg).v("intent_hits",hits).v("intent_total",hits*dmg).v("card_targetable",1).v("potion_targetable",1);t.cr=j+2;targets[j]=t;enemies.put(j+2,m);power(m,j+1);}
+ player.v("incoming",incoming).v("incoming_net",Math.max(0,incoming-p.currentBlock));power(p,0);
+ for(AbstractRelic r:p.relics){int id=e.id("relics",r.relicId);if(id!=0)add("RELIC","relics").v("relic_id",id).v("counter",r.counter);}
+ int src=0,loc=0;for(CardGroup group:new CardGroup[]{p.hand,p.drawPile,p.discardPile,p.exhaustPile}){loc++;int slot=0;for(AbstractCard c:group.group){slot++;int id=e.id("cards",c.cardID);if(id==0){if(loc==1)throw new IllegalArgumentException("手牌未收录");continue;}
+ Tok t=add("CARD","card").v("card_id",id).v("loc",loc).v("count",1).v("upgrades",c.timesUpgraded).v("cost",c.cost).v("cost_for_turn",c.costForTurn).v("base_damage",c.baseDamage).v("base_block",c.baseBlock).v("damage",c.damage).v("block",c.block).v("magic",c.magicNumber).v("misc",c.misc).v("ethereal",c.isEthereal?1:0).v("exhaust",c.exhaust?1:0).v("free_to_play_once",c.freeToPlayOnce?1:0).v("retain",c.retain||c.selfRetain?1:0).v("innate",c.isInnate?1:0).v("cost_modified",c.isCostModified?1:0).v("cost_modified_for_turn",c.isCostModifiedForTurn?1:0);t.src=++src;int hits=e.content(t);if(loc!=1)continue;
+ cards.put(t.src,c);String label="第"+slot+"张 "+c.name;String old=c.cantUseMessage;
+ try{if(c.target==AbstractCard.CardTarget.ENEMY||c.target==AbstractCard.CardTarget.SELF_AND_ENEMY){for(int j=0;j<targets.length;j++){AbstractMonster m=mobs.get(j);if(targets[j]==null||!c.canUse(p,m))continue;t.v("playable_now",1);int damage=c.damage;if(m.hasPower("Vulnerable")&&damage>0)damage=(int)(damage*(p.hasRelic("Paper Frog")?1.75:1.5));play(t,hits,label+" → "+m.name+(mobs.size()>1?" ("+m.currentHealth+" HP)":""),targets[j],damage);}}
+ else if(c.canUse(p,null)){t.v("playable_now",1);play(t,hits,label,null,0);}}finally{c.cantUseMessage=old;}
+ }}potions(p,targets);finish();if(rows.size()>160)throw new IllegalArgumentException("局面过大");}
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Apotheosis 铁甲战士离线决策助手",
+  "description": "修正模型编号偏移。新增手牌、药水和结束回合偏好百分比及目标提示；使用原模型的奖励和其他分支提供战利品、选牌与跳过、地图、篝火、商店、升级删牌和部分事件建议。采用简化局面与路径特征，不自动操作，不预测胜率。",
+  "version": "0.6.0",
+  "author": {
+    "name": "wunne",
+    "email": "1171870833@qq.com"
+  },
+  "target": {
+    "modId": "apotheosisagent",
+    "workshopId": "3853063981",
+    "versions": [
+      "0.1.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.apotheosisagent.patch-1797780554656-a6120a61.jar"
+}
