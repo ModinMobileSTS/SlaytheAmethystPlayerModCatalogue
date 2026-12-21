@@ -5,11 +5,12 @@ import java.io.*;
 import com.google.gson.*;
 final class Encoder {
  final CombatNet net;
- final JsonObject f,t;
+ final JsonObject f,t;final JsonArray policy;
+ int branch(Tok g){return g.val("turn")>0?0:policy.get(g.val("decision_kind")).getAsInt();}
  final TreeMap<Integer,JsonObject> seg=new TreeMap<>();
  final Map<String,Integer> ids=new HashMap<>();
  Encoder(ZipFile z)throws Exception{
-  JsonObject o=new JsonParser().parse(new InputStreamReader(z.getInputStream(z.getEntry("ApotheosisAgent/models/pi3c10/agent.json")),"UTF-8")).getAsJsonObject();f=o.getAsJsonObject("featurizer");t=o.getAsJsonObject("tables");
+  JsonObject o=new JsonParser().parse(new InputStreamReader(z.getInputStream(z.getEntry("ApotheosisAgent/models/pi3c10/agent.json")),"UTF-8")).getAsJsonObject();policy=o.getAsJsonObject("model").getAsJsonArray("policy_kind_group");f=o.getAsJsonObject("featurizer");t=o.getAsJsonObject("tables");
   int p=1;for(JsonElement e:t.getAsJsonArray("segments")){JsonObject s=e.getAsJsonObject();seg.put(p,s);p+=s.has("rows")?s.get("rows").getAsInt():s.has("hi")?s.get("hi").getAsInt()-s.get("lo").getAsInt():1;}
   if(p!=t.get("rows").getAsInt())throw new IOException("segments "+p);
   try(BufferedReader br=new BufferedReader(new InputStreamReader(z.getInputStream(z.getEntry("ApotheosisAgent/crates/sts-generated/src/ids.lock")),"UTF-8"))){String l;while((l=br.readLine())!=null){String[] a=l.split("\t");if(a.length>=4&&a[0].equals("id"))ids.put(a[1]+":"+a[3],1+Integer.parseInt(a[2]));}}
@@ -39,5 +40,5 @@ final class Encoder {
  }
  float[] score(List<Tok> list){int n=list.size();float[][] x=new float[n][];byte[][] rel=new byte[n][n];int[] acts=new int[n];int count=0;
   for(int i=0;i<n;i++){Tok a=list.get(i);x[i]=embed(a);if(a.label!=null)acts[count++]=i;for(int j=0;j<n;j++)if(i!=j){Tok b=list.get(j);if(a.cr>0&&a.cr==b.cr)rel[i][j]=1;if(a.src>0&&a.src==b.src)rel[i][j]|=(a.label==null)!=(b.label==null)?2:a.label!=null?4:0;}}
-  int kind=list.get(0).val("decision_kind");return net.score(x,rel,0,Arrays.copyOf(acts,count),kind==1?0:(kind==9||kind==10||kind==11||kind==15)?1:2);}
+  return net.score(x,rel,0,Arrays.copyOf(acts,count),branch(list.get(0)));}
 }
