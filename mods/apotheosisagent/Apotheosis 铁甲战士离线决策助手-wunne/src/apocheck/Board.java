@@ -26,7 +26,14 @@ class Board {
   int prev=c.damage,base=c.baseDamage,block=c.block,magic=c.magicNumber;boolean modified=c.isDamageModified,modBlock=c.isBlockModified,modMagic=c.isMagicNumberModified;int[] multi=c.multiDamage;
   try{c.calculateCardDamage(m);return c.damage;}catch(RuntimeException ex){return prev;}finally{c.damage=prev;c.baseDamage=base;c.block=block;c.magicNumber=magic;c.isDamageModified=modified;c.isBlockModified=modBlock;c.isMagicNumberModified=modMagic;c.multiDamage=multi;}
  }
- void capture(){capture(false);}
+ boolean simple;
+ void capture(){capture(false);AbstractPlayer p=AbstractDungeon.player;
+  if(!p.powers.isEmpty()||!bottles.isEmpty()||enemies.isEmpty()||rows.size()>38)return;
+  for(AbstractMonster m:enemies.values())if(!m.powers.isEmpty()||!m.getClass().getName().startsWith("com.megacrit.cardcrawl.monsters."))return;
+  for(AbstractRelic r:p.relics)if(!r.relicId.matches("Burning Blood|NeowsBlessing|Anchor|Vajra|Bag of Preparation|Lantern|Strawberry|Pear|Mango|PreservedInsect|Golden Idol|Old Coin|Happy Flower|Oddly Smooth Stone|Regal Pillow|Blood Vial|Tiny Chest|Juzu Bracelet|Dream Catcher|Meal Ticket|Potion Belt|Molten Egg 2|Toxic Egg 2|Frozen Egg 2|Orichalcum"))return;
+  for(AbstractCard c:p.hand.group)if(!c.cardID.matches("Strike_R|Defend_R|Bash|AscendersBane|Wound|Dazed|Burn|Slimed|Void|Iron Wave|Shrug It Off|Cleave|Pommel Strike|Clothesline|Thunderclap|Inflame|Flex|True Grit|Armaments|Metallicize")||c.freeToPlayOnce||c.isCostModifiedForTurn||c.costForTurn!=c.cost||!c.getClass().getName().startsWith("com.megacrit.cardcrawl.cards."))return;
+  simple=true;
+ }
  void capture(boolean selecting){AbstractPlayer p=AbstractDungeon.player;int turn=GameActionManager.turn;
  Tok g=add("GLOBAL","scalars").v("decision_kind",1).v("turn",turn).v("act",AbstractDungeon.actNum).v("floor",AbstractDungeon.floorNum).v("ascension",AbstractDungeon.ascensionLevel).v("gold",p.gold).v("hand_size",p.hand.size()).v("draw_size",p.drawPile.size()).v("discard_size",p.discardPile.size()).v("exhaust_size",p.exhaustPile.size()).v("cards_played_this_turn",AbstractDungeon.actionManager.cardsPlayedThisTurn.size());
  int attacks=0;for(AbstractCard played:AbstractDungeon.actionManager.cardsPlayedThisTurn)if(played.type==AbstractCard.CardType.ATTACK)attacks++;
