@@ -695,9 +695,9 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 
 ### Apotheosis 铁甲战士离线决策助手
 
-补充弃牌、消耗、回收、复制、瓶装和多选提示；药水满时将可丢弃药水加入奖励和商店候选，增加战利品离开、宝箱建议及其他候选百分比。部分选牌用途按当前动作推断。
+区分战斗生成选牌与战后奖励，修复战斗选牌分支、镜子与鲸鱼代价编号；合并同类候选，补充怪物历史、目标伤害及事件预览，校验动作与显示顺序。
 
-- **补丁版本**：`0.7.0`
+- **补丁版本**：`0.8.1`
 - **作者**：wunne
 - **适用版本**：`0.1.0`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/apotheosisagent/Apotheosis%20%E9%93%81%E7%94%B2%E6%88%98%E5%A3%AB%E7%A6%BB%E7%BA%BF%E5%86%B3%E7%AD%96%E5%8A%A9%E6%89%8B-wunne/amethyst.ai.patch.apotheosisagent.patch-1797780554656-a6120a61.jar)
