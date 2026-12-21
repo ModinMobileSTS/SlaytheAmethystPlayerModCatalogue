@@ -23,6 +23,10 @@ final class LongView {
   }else if(!mode.equals("SHOP_SCREEN")||!(getCurrRoom() instanceof ShopRoom))return null;
   if(player.hasRelic("CeramicFish")||player.hasRelic("Darkstone Periapt")||player.hasRelic("Hoarder")||player.hasRelic("Orrery")&&mode.equals("CARD_REWARD"))return null;
   Choices map=new Choices(b.e);map.collect("MAP");if(map.moves.isEmpty()||map.rows.size()>48||map.originals.size()!=player.masterDeck.size())return null;
+  // Purchases, removal and Bowl can change event eligibility. Compare both branches
+  // with only the three distributions independent of those changes.
+  Tok global=b.rows.get(0);for(String k:new String[]{"event_chance_monster","event_chance_shop","event_chance_treasure","chances0","chances1","chances2"})if(global.containsKey(k))map.global.v(k,global.val(k));
+  for(Tok from:b.rows)if(from.bags!=null){int end=0;while(end<from.bags.length&&from.bags[end]<4)end+=3;for(Tok to:map.rows)if(to.type.equals("ROOM"))to.bags=Arrays.copyOf(from.bags,end);break;}
   LongView view=new LongView(map);
   if(mode.equals("GRID")&&b.rows.get(0).val("select_purpose")==3){
    for(Map.Entry<Integer,AbstractCard> entry:b.cards.entrySet()){

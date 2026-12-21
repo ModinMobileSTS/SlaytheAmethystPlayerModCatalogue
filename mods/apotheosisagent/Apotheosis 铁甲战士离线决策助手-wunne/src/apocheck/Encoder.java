@@ -5,6 +5,7 @@ import java.io.*;
 import com.google.gson.*;
 final class Encoder {
  final CombatNet net;
+ final Outlook outlook=new Outlook();
  final JsonObject f,t;final JsonArray policy;
  int branch(Tok g){return g.val("turn")>0?0:policy.get(g.val("decision_kind")).getAsInt();}
  final TreeMap<Integer,JsonObject> seg=new TreeMap<>();
@@ -26,13 +27,14 @@ final class Encoder {
   if(c.equals("Q")){float[] z=net.get("encoder.tables.code.Q"),v=new float[z.length/n];for(int j=0;j<n;j++)for(int k=0;k<v.length;k++)v[k]+=phi[i*n+j]*z[j*v.length+k];for(int d=0;d<256;d++)x[d]+=CombatNet.dot(w,d*v.length,v,0,v.length);}
   else for(int j=0;j<n;j++){float a=phi[i*n+j];if(a!=0)for(int d=0;d<256;d++)x[d]+=a*w[j*256+d];}
  }
- static class Tok extends HashMap<String,Integer>{String type,table,label;int src,cr;Tok(String t,String col){type=t;table=col;}Tok v(String k,int n){put(k,n);return this;}int val(String k){return getOrDefault(k,0);}}
+ static class Tok extends HashMap<String,Integer>{String type,table,label;int src,cr;int[] bags;Tok(String t,String col){type=t;table=col;}Tok v(String k,int n){put(k,n);return this;}int val(String k){return getOrDefault(k,0);}}
  float[] embed(Tok a){String type=a.type;JsonObject g=f.getAsJsonObject("groups").getAsJsonObject(type);int[] values=new int[g.getAsJsonArray("lo").size()];int j=0;
   if(a.table!=null){JsonObject col=a.table.equals("card")?f.getAsJsonObject("card_col"):f.getAsJsonObject("col").getAsJsonObject(a.table);int[] fields=new int[512];if(type.equals("ACTION")&&a.val("verb")!=1&&a.val("verb")!=4)Arrays.fill(fields,-100000);else for(Map.Entry<String,JsonElement> e:col.entrySet())fields[e.getValue().getAsInt()]=a.val(e.getKey());for(JsonElement v:g.getAsJsonArray("cols"))values[j++]=fields[v.getAsInt()];}
   for(JsonElement v:g.getAsJsonArray("derived")){JsonArray ar=v.getAsJsonArray();int n=ar.get(1).getAsInt();String key=ar.get(0).getAsString();for(int i=0;i<n;i++)values[j++]=a.getOrDefault(key+(n==1?"":i),-100000);}
   float[] x=new float[256];for(int i=0;i<values.length;i++){int lo=g.getAsJsonArray("lo").get(i).getAsInt(),hi=g.getAsJsonArray("hi").get(i).getAsInt();if(values[i]>lo)row(x,Math.min(hi,values[i])+g.getAsJsonArray("off").get(i).getAsInt());}
   row(x,f.getAsJsonObject("type_row").get(type).getAsInt());
   if(a.val("max_hp")>0&&(type.equals("PLAYER")||type.equals("MONSTER"))){float[] knots=net.get("encoder.tables.knots_F"),w=net.get(t.getAsJsonObject("fraction").getAsJsonObject(type).get("param").getAsString());float fraction=(float)a.val("hp")/a.val("max_hp");for(int i=0;i<knots.length-1;i++){float v=Math.max(0,Math.min(1,(fraction-knots[i])/(knots[i+1]-knots[i])));for(int d=0;d<256;d++)x[d]+=v*w[i*256+d];}}
+  if(type.equals("ROOM")){outlook.apply(this,a.bags,x);if(a.containsKey("root0"))Route.root(this,a,x);}
   String k="encoder.mixer."+type+".";float[] y=net.linear(net.norm(x,k+"0"),k+"1");for(int i=0;i<y.length;i++)y[i]=CombatNet.gelu(y[i]);CombatNet.add(x,net.linear(y,k+"3"));return x;
  }
  int content(Tok a){int id=a.val("card_id"),u=a.val("upgrades")>0?1:0,cost=a.val("cost");a.v("ctype",(int)net.get("featurizer.ctype")[id]).v("ctarget",(int)net.get("featurizer.ctarget")[id*2+u]).v("cost_kind",cost==-1?1:cost==-2?2:0).v(u>0?"id_upgraded":"id_base",id);
