@@ -18,7 +18,7 @@ final class Encoder {
   net=new CombatNet(z,model);
  }
  int id(String group,String key){return ids.getOrDefault(group+":"+key,0);}
- int code(String group,String key){JsonObject e=f.getAsJsonObject("enum").getAsJsonObject(group);return e.has(key)?e.get(key).getAsInt():0;}
+ int code(String group,String key){JsonObject e=f.getAsJsonObject("enum").getAsJsonObject(group);return e!=null&&e.has(key)?e.get(key).getAsInt():0;}
  void row(float[] x,int r){
   Map.Entry<Integer,JsonObject> entry=seg.floorEntry(r);int i=r-entry.getKey();JsonObject s=entry.getValue();float[] w=net.get(s.get("param").getAsString());
   if(!s.get("kind").getAsString().equals("num")){for(int d=0;d<256;d++)x[d]+=w[i*256+d];return;}

@@ -9,15 +9,25 @@ final class SearchProbe {
  java.io.File archive; Encoder value; boolean disabled;
  static long free(){Runtime r=Runtime.getRuntime();return r.maxMemory()-r.totalMemory()+r.freeMemory();}
  static Tok copy(Tok t){Tok x=new Tok(t.type,t.table);x.putAll(t);x.cr=t.cr;x.src=t.src;x.label=t.label;return x;}
+ static Tok find(Board b,String type,int cr,int power){for(Tok t:b.rows)if(t.type.equals(type)&&t.cr==cr&&t.val("power_id")==power)return t;return null;}
+ static int amount(Board b,int cr,String name){Tok t=find(b,"POWER",cr,b.e.id("powers",name));return t==null?0:t.val("amount");}
+ static boolean apply(Board b,int cr,String name,int plus){
+  int id=b.e.id("powers",name);if(id<=0||plus<1)return false;
+  Tok t=find(b,"POWER",cr,id);if(t==null){t=b.add("POWER","powers").v("power_id",id).v("owner",cr-1).v("side",cr==1?0:1).v("amount2_neg",0).v("just_applied",0).v("power_type",b.e.code("power_type",cr==1?"BUFF":"DEBUFF"));t.cr=cr;}
+  int n=t.val("amount")+plus;if(cr==1)n=Math.min(n,999);t.v("amount",n).v("amount_neg",-n);return true;
+ }
+ static int hits(Board b,Tok t){return t.val("card_id")==b.e.id("cards","Twin Strike")?2:1;}
+ static void refresh(Tok t,int strength){if(t.val("base_damage")>0){int d=t.val("base_damage")+strength;t.v("damage",d).v("dmg_live",d);}}
  static Board after(Board b,Tok a){
-  int id=a.val("card_id");boolean attack=id==116;
-  if(a.val("verb")!=1||(!attack&&id!=33)||a.val("cost_for_turn")!=1||a.val("lethal")!=0)return null;
+  int id=a.val("card_id"),cost=a.val("cost_for_turn");boolean bash=id==7,wave=id==b.e.id("cards","Iron Wave"),buff=id==b.e.id("cards","Inflame");
+  boolean attack=id==116||bash||wave||hits(b,a)==2;
+  if(id<=0||a.val("verb")!=1||(!attack&&id!=33&&!buff)||cost!=(bash?2:1)||a.val("lethal")!=0)return null;
   Board next=new Board(b.e);Tok player=null,monster=null,discard=null;
   for(Tok old:b.rows){if(old.label!=null)continue;Tok t=copy(old);next.rows.add(t);
    if(t.type.equals("PLAYER")||t.type.equals("GLOBAL")){
-    t.v("hand_size",t.val("hand_size")-1).v("discard_size",t.val("discard_size")+1).v("cards_played_this_turn",t.val("cards_played_this_turn")+1);
+    t.v("hand_size",t.val("hand_size")-1).v("discard_size",t.val("discard_size")+(buff?0:1)).v("cards_played_this_turn",t.val("cards_played_this_turn")+1);
     if(attack)t.v("attacks_played_this_turn",t.val("attacks_played_this_turn")+1);
-    if(t.type.equals("PLAYER")){player=t;if(t.val("energy")<1)return null;t.v("energy",t.val("energy")-1);}
+    if(t.type.equals("PLAYER")){player=t;if(t.val("energy")<cost)return null;t.v("energy",t.val("energy")-cost);}
    }else if(t.type.equals("MONSTER")&&t.cr==a.cr)monster=t;
    else if(t.type.equals("CARD")&&t.val("loc")==1){
     if(t.src==a.src){discard=t;t.v("loc",3);t.remove("playable_now");t.remove("dmg_live");t.remove("blk_live");}
@@ -25,9 +35,17 @@ final class SearchProbe {
    }
   }
   if(player==null||discard==null)return null;
-  if(attack){int d=a.val("hover_dmg");if(monster==null||d<=0||d>=monster.val("hp_block"))return null;int block=monster.val("block");monster.v("block",Math.max(0,block-d)).v("hp",monster.val("hp")-Math.max(0,d-block)).v("hp_block",monster.val("hp_block")-d);}
-  else{if(a.val("block")<=0)return null;player.v("block",Math.min(999,player.val("block")+a.val("block")));player.v("incoming_net",Math.max(0,player.val("incoming")-player.val("block")));}
-  for(Tok m:b.moves){if(m.val("verb")!=1||m.src==a.src||m.val("cost_for_turn")>player.val("energy"))continue;Tok t=copy(m);if(attack&&m.cr==a.cr){int left=Math.max(0,monster.val("hp_block")-m.val("hover_dmg"));t.v("target_left",left).v("lethal",left==0?1:0);}next.moves.add(t);}
+  if(buff){next.rows.removeIf(t->t.type.equals("CARD")&&t.src==a.src);if(!apply(next,1,"Strength",a.val("magic")))return null;
+   for(Tok t:next.rows)if(t.type.equals("CARD")&&t.val("loc")==1)refresh(t,amount(next,1,"Strength"));}
+  if(attack){int d=a.val("hover_dmg")*hits(b,a);if(monster==null||d<=0||d>=monster.val("hp_block"))return null;int block=monster.val("block");monster.v("block",Math.max(0,block-d)).v("hp",monster.val("hp")-Math.max(0,d-block)).v("hp_block",monster.val("hp_block")-d);}
+  if(bash&&!apply(next,a.cr,"Vulnerable",a.val("magic")))return null;
+  if(id==33||wave){if(a.val("block")<=0)return null;player.v("block",Math.min(999,player.val("block")+a.val("block")));player.v("incoming_net",Math.max(0,player.val("incoming")-player.val("block")));}
+  for(Tok m:b.moves){if(m.val("verb")!=1||m.src==a.src||m.val("cost_for_turn")>player.val("energy"))continue;Tok t=copy(m);if(buff)refresh(t,amount(next,1,"Strength"));
+   if(m.cr>1&&(buff||attack&&m.cr==a.cr)){
+    Tok target=find(next,"MONSTER",m.cr,0);if(target==null)return null;
+    int dmg=m.val("hover_dmg");if(buff||bash){if(t.val("base_damage")<=0)return null;dmg=t.val("base_damage")+amount(next,1,"Strength");if(amount(next,m.cr,"Vulnerable")>0)dmg=dmg*3/2;}
+    int left=Math.max(0,target.val("hp_block")-dmg*hits(next,t));t.v("hover_dmg",dmg).v("target_left",left).v("lethal",left==0?1:0);
+   }next.moves.add(t);}
   next.finish();Audit.merge(next);return next;
  }
  static int other(Details d){Board b=d.board;Tok a=b.moves.get(d.best);if(a.val("verb")!=1)return -1;int j=-1;
@@ -42,5 +60,5 @@ final class SearchProbe {
   }catch(java.util.concurrent.CancellationException ignored){}catch(Exception|OutOfMemoryError ex){disabled=true;value=null;owner.log(ex);}
  }
  static void check(Encoder e){Board b=new Board(e);b.add("GLOBAL","scalars").v("turn",1).v("decision_kind",1).v("hand_size",2);b.add("VALUE",null);Tok p=b.add("PLAYER","scalars").v("energy",1).v("incoming",8).v("hand_size",2);p.cr=1;Tok m=b.add("MONSTER","monsters").v("hp",20).v("max_hp",20).v("block",2).v("hp_block",22);m.cr=2;
-  for(int id:new int[]{116,33}){Tok t=b.add("CARD","card").v("loc",1).v("card_id",id).v("count",1).v("cost_for_turn",1).v("block",id==33?5:-1);t.src=b.moves.size()+1;b.play(t,1,"test",id==116?m:null,6);}b.finish();Board x=after(b,b.moves.get(0)),y=after(b,b.moves.get(1));if(x.rows.get(3).val("hp")!=16||y.rows.get(2).val("incoming_net")!=3||x.moves.size()!=1||p.val("energy")!=1||m.val("hp")!=20)throw new IllegalStateException("preview");System.out.println("[Apo] preview checks OK");}
+  for(int id:new int[]{116,33}){Tok t=b.add("CARD","card").v("loc",1).v("card_id",id).v("count",1).v("cost_for_turn",1).v("block",id==33?5:-1);t.src=b.moves.size()+1;b.play(t,1,"test",id==116?m:null,6);}b.finish();Board x=after(b,b.moves.get(0)),y=after(b,b.moves.get(1));if(x.rows.get(3).val("hp")!=16||y.rows.get(2).val("incoming_net")!=3||x.moves.size()!=1||p.val("energy")!=1||m.val("hp")!=20)throw new IllegalStateException("preview");PreviewTest.check(e);System.out.println("[Apo] preview checks OK");}
 }

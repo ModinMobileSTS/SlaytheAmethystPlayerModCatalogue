@@ -28,10 +28,14 @@ class Board {
  }
  boolean simple;
  void capture(){capture(false);AbstractPlayer p=AbstractDungeon.player;
-  if(!p.powers.isEmpty()||!bottles.isEmpty()||enemies.isEmpty()||rows.size()>38)return;
-  for(AbstractMonster m:enemies.values())if(!m.powers.isEmpty()||!m.getClass().getName().startsWith("com.megacrit.cardcrawl.monsters."))return;
+  for(AbstractPower pow:p.powers)if(!(pow instanceof com.megacrit.cardcrawl.powers.StrengthPower)||pow.amount<0||e.id("powers",pow.ID)==0)return;
+  if(com.megacrit.cardcrawl.core.Settings.isDebug||!bottles.isEmpty()||enemies.isEmpty()||rows.size()>38)return;
+  for(AbstractMonster m:enemies.values()){
+   if(!m.getClass().getName().startsWith("com.megacrit.cardcrawl.monsters."))return;
+   for(AbstractPower pow:m.powers)if(!(pow instanceof com.megacrit.cardcrawl.powers.VulnerablePower||pow instanceof com.megacrit.cardcrawl.powers.StrengthPower)||e.id("powers",pow.ID)==0)return;
+  }
   for(AbstractRelic r:p.relics)if(!r.relicId.matches("Burning Blood|NeowsBlessing|Anchor|Vajra|Bag of Preparation|Lantern|Strawberry|Pear|Mango|PreservedInsect|Golden Idol|Old Coin|Happy Flower|Oddly Smooth Stone|Regal Pillow|Blood Vial|Tiny Chest|Juzu Bracelet|Dream Catcher|Meal Ticket|Potion Belt|Molten Egg 2|Toxic Egg 2|Frozen Egg 2|Orichalcum"))return;
-  for(AbstractCard c:p.hand.group)if(!c.cardID.matches("Strike_R|Defend_R|Bash|AscendersBane|Wound|Dazed|Burn|Slimed|Void|Iron Wave|Shrug It Off|Cleave|Pommel Strike|Clothesline|Thunderclap|Inflame|Flex|True Grit|Armaments|Metallicize")||c.freeToPlayOnce||c.isCostModifiedForTurn||c.costForTurn!=c.cost||!c.getClass().getName().startsWith("com.megacrit.cardcrawl.cards."))return;
+  for(AbstractCard c:p.hand.group)if(!c.cardID.matches("Strike_R|Defend_R|Bash|AscendersBane|Wound|Dazed|Burn|Slimed|Void|Iron Wave|Twin Strike|Shrug It Off|Cleave|Pommel Strike|Clothesline|Thunderclap|Inflame|Flex|True Grit|Armaments|Metallicize")||c.freeToPlayOnce||c.isCostModifiedForTurn||c.costForTurn!=c.cost||!c.getClass().getName().startsWith("com.megacrit.cardcrawl.cards."))return;
   simple=true;
  }
  void capture(boolean selecting){AbstractPlayer p=AbstractDungeon.player;int turn=GameActionManager.turn;
@@ -48,7 +52,7 @@ class Board {
  int src=0,loc=0;for(CardGroup group:new CardGroup[]{p.hand,p.drawPile,p.discardPile,p.exhaustPile}){loc++;int slot=0;for(AbstractCard c:group.group){slot++;int id=e.id("cards",c.cardID);if(id==0){if(loc==1)throw new IllegalArgumentException("手牌未收录");continue;}
  Tok t=add("CARD","card").v("card_id",id).v("loc",loc).v("count",1).v("upgrades",c.timesUpgraded).v("cost",c.cost).v("cost_for_turn",c.costForTurn).v("base_damage",c.baseDamage).v("base_block",c.baseBlock).v("damage",c.damage).v("block",c.block).v("magic",c.magicNumber).v("misc",c.misc).v("ethereal",c.isEthereal?1:0).v("exhaust",c.exhaust?1:0).v("free_to_play_once",c.freeToPlayOnce?1:0).v("retain",c.retain||c.selfRetain?1:0).v("innate",c.isInnate?1:0).v("cost_modified",c.isCostModified?1:0).v("cost_modified_for_turn",c.isCostModifiedForTurn?1:0);t.src=++src;originals.put(c,t);t.v("bottled",c.inBottleFlame||c.inBottleLightning||c.inBottleTornado?1:0);int hits=e.content(t);if(loc!=1||selecting)continue;
  cards.put(t.src,c);String label="第"+slot+"张 "+c.name;String old=c.cantUseMessage;
- try{if(c.target==AbstractCard.CardTarget.ENEMY||c.target==AbstractCard.CardTarget.SELF_AND_ENEMY){for(int j=0;j<targets.length;j++){AbstractMonster m=mobs.get(j);if(targets[j]==null||!c.canUse(p,m))continue;t.v("playable_now",1);int damage=preview(c,m);play(t,hits,label+" → "+m.name+(mobs.size()>1?" ("+m.currentHealth+" HP)":""),targets[j],damage);}}
+ try{if(c.target==AbstractCard.CardTarget.ENEMY||c.target==AbstractCard.CardTarget.SELF_AND_ENEMY){for(int j=0;j<targets.length;j++){AbstractMonster m=mobs.get(j);if(targets[j]==null||!c.canUse(p,m))continue;t.v("playable_now",1);int damage=preview(c,m);play(t,"Twin Strike".equals(c.cardID)?2:hits,label+" → "+m.name+(mobs.size()>1?" ("+m.currentHealth+" HP)":""),targets[j],damage);}}
  else if(c.canUse(p,null)){t.v("playable_now",1);play(t,hits,label,null,0);}}finally{c.cantUseMessage=old;}
  }}potions(p,selecting?null:targets);if(!selecting)finish();if(rows.size()>160)throw new IllegalArgumentException("局面过大");}
 }
