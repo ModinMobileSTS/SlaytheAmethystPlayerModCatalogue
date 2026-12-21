@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "Apotheosis 铁甲战士离线决策助手",
-  "description": "修正非战斗牌组选牌类型和卡牌缺省值，核对商店删牌的升级状态、分组及推荐标签，记录本地评分。",
-  "version": "0.10.3",
+  "description": "补齐商店和牌组选牌的牌组总数、当前首领、钥匙与掉落修正等输入；商店首选移除打击+时在本地日志记录压缩的模型输入。",
+  "version": "0.10.4",
   "author": {
     "name": "wunne",
     "email": "1171870833@qq.com"

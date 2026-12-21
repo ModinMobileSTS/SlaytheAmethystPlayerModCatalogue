@@ -1,5 +1,6 @@
 package apocheck;
 import java.util.*;
+import com.megacrit.cardcrawl.core.Settings;
 import apocheck.Encoder.Tok;
 import static com.megacrit.cardcrawl.dungeons.AbstractDungeon.*;
 import static selfsts.protocol.ChoiceScreenUtils.*;
@@ -15,7 +16,12 @@ import java.util.regex.*;
 class Choices extends Board {
  int source=0,opt=102;Tok global;final Map<Integer,MapRoomNode> nodes=new HashMap<>();
  Choices(Encoder e){super(e);}
+ static void deckContext(Tok g,Encoder e,int size,String boss,int cardRate,int potionRate,boolean end,boolean green,boolean blue,boolean red,boolean shop){
+  g.v("deck_size",size).v("act_boss_id",boss==null?0:e.id("encounters",boss)).v("card_blizz_randomizer",cardRate).v("blizzard_potion_mod",potionRate).v("final_act",end?1:0).v("emerald_key",end&&green?1:0).v("sapphire_key",end&&blue?1:0).v("ruby_key",end&&red?1:0);
+  if(shop)g.v("room_kind",4);
+ }
  void base(int kind){global=add("GLOBAL","scalars").v("decision_kind",kind).v("act",actNum).v("floor",floorNum).v("ascension",ascensionLevel).v("gold",player.gold).v("purge_cost",ShopScreen.actualPurgeCost);add("VALUE",null);
+  if(kind==14||kind==12)deckContext(global,e,player.masterDeck.size(),bossKey,cardBlizzRandomizer,AbstractRoom.blizzardPotionMod,Settings.isFinalActAvailable,Settings.hasEmeraldKey,Settings.hasSapphireKey,Settings.hasRubyKey,getCurrRoom() instanceof ShopRoom);
  Tok p=add("PLAYER","scalars").v("hp",player.currentHealth).v("max_hp",player.maxHealth).v("energy_master",player.energy.energyMaster).v("character",e.code("player_class","IRONCLAD")).v("potion_slots",player.potionSlots).v("incoming",0).v("incoming_net",0).v("orb_slots",0);p.cr=1;
  for(AbstractRelic r:player.relics)add("RELIC","relics").v("relic_id",e.id("relics",r.relicId)).v("counter",r.counter).v("used_up",r.usedUp?1:0).v("grayscale",r.grayscale?1:0);potions(player,null);
  for(AbstractCard c:player.masterDeck.group)card(c,8,null);Audit.merge(this);source=0;for(Tok row:rows)if(row.type.equals("CARD"))row.src=++source;}
