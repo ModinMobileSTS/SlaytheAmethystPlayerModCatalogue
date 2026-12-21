@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Spicy Shops 词缀与折扣遗物出现率提升",
+  "description": "提高 Spicy Shops 商店里带词缀卡牌、带词缀药水、附带诅咒遗物与不可辨识遗物的出现概率与数量上限：词缀卡牌每店由 1-4 张提高到 2-5 张；带词缀药水每瓶概率由 25% 提高到 50% 并保底至少 1 瓶（最多 4 瓶全带）；附带诅咒与不可辨识的遗物每店上限由 1 个提高到 2 个，出现概率由 33% 提高到约 66%。同时修正一店里出现多个不可辨识遗物时提示文本只能还原一个的问题。",
+  "version": "0.1.0",
+  "author": {
+    "name": "lution",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "spicyShops",
+    "workshopId": "2176103737",
+    "versions": [
+      "1.2.4"
+    ]
+  },
+  "jar": "amethyst.ai.patch.spicyshops.patch-1797825824063-ac6ead9c.jar"
+}
