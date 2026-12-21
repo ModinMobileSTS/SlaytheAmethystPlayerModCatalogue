@@ -10,12 +10,26 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 final class Details {
  volatile String preview;final float[] logits;final Board board;final int best;final Map<Integer,Double> probs=new LinkedHashMap<>();final String header,sub;final String mode;
  static String pct(double d){return d>0&&d<.0005?"<0.1%":String.format(Locale.ROOT,"%.1f%%",100*d);}
- Details(Board b,String mode){board=b;this.mode=mode;float[] y=logits=b.e.score(b.rows);int checked=0;for(Tok t:b.rows)if(t.label!=null){if(checked>=b.moves.size()||b.moves.get(checked++)!=t)throw new IllegalStateException("action alignment");}if(checked!=b.moves.size()||checked!=y.length||checked==0)throw new IllegalStateException("missing scores");int top=0;for(int i=1;i<y.length;i++)if(y[i]>y[top])top=i;best=top;double sum=0;for(float v:y)sum+=Math.exp(v-y[top]);StringBuilder line=new StringBuilder();
- for(int i=0;i<y.length;i++){Tok a=b.moves.get(i);double p=Math.exp(y[i]-y[top])/sum;probs.put(a.src,probs.getOrDefault(a.src,0d)+p);if(a.src==0)line.append(a.label+" "+pct(p)+"   ");else if((mode.equals("REST")||mode.equals("EVENT"))&&y.length<=6)line.append((mode.equals("REST")?a.label:a.label.split(" ")[0])+" "+pct(p)+"   ");}
+ Details(Board b,String mode){this(b,mode,b.e.score(b.rows));}
+ private Details(Board b,String mode,float[] y){board=b;this.mode=mode;logits=y;int checked=0;for(Tok t:b.rows)if(t.label!=null){if(checked>=b.moves.size()||b.moves.get(checked++)!=t)throw new IllegalStateException("action alignment");}if(checked!=b.moves.size()||checked!=y.length||checked==0)throw new IllegalStateException("missing scores");int top=0;for(int i=1;i<y.length;i++)if(y[i]>y[top])top=i;best=top;double sum=0;for(float v:y)sum+=Math.exp(v-y[top]);StringBuilder line=new StringBuilder();
+ for(int i=0;i<y.length;i++){Tok a=b.moves.get(i);double p=Math.exp(y[i]-y[top])/sum;double prior=probs.getOrDefault(a.src,0d);probs.put(a.src,"FIGHT".equals(mode)?Math.max(prior,p):prior+p);if(a.src==0)line.append(a.label+" "+pct(p)+"   ");else if((mode.equals("REST")||mode.equals("EVENT"))&&y.length<=6)line.append((mode.equals("REST")?a.label:a.label.split(" ")[0])+" "+pct(p)+"   ");}
  Tok a=b.moves.get(top);double total=probs.get(a.src);header="AI 建议："+a.label+"   "+(total>1/sum+1e-6?"合计 "+pct(total)+" · 此目标 ":"")+pct(1/sum);sub=line.toString();}
+ static void verifyDisplay(){
+  Board b=new Board(null);int[] src={2,2,4,97,97,0};double[] p={.23,.23,.259,.12,.13,.031};float[] y=new float[p.length];
+  for(int i=0;i<p.length;i++){Tok t=b.add("ACTION","card");t.src=src[i];t.label="test"+i;b.moves.add(t);y[i]=(float)Math.log(p[i]);}
+  Details d=new Details(b,"FIGHT",y);if(d.best!=2||Math.abs(d.probs.get(2)-.23)>1e-6||Math.abs(d.probs.get(97)-.13)>1e-6||!d.header.endsWith("25.9%"))throw new IllegalStateException("action display");
+  y[1]=0;d=new Details(b,"FIGHT",y);if(d.best!=1||d.header.contains("合计")||!d.header.endsWith(pct(d.probs.get(2))))throw new IllegalStateException("target display");System.out.println("[Apo] best target card, potion and header OK");
+ }
+ boolean currentFight(){
+  if(AbstractDungeon.player==null||AbstractDungeon.player.hand.size()!=board.cards.size())return false;
+  for(Map.Entry<Integer,AbstractCard> c:board.cards.entrySet()){int i=c.getKey()-1;if(i<0||i>=AbstractDungeon.player.hand.size()||AbstractDungeon.player.hand.group.get(i)!=c.getValue())return false;}
+  for(Integer id:board.bottles.keySet()){int i=id-97;if(i<0||i>=AbstractDungeon.player.potions.size()||AbstractDungeon.player.potions.get(i)!=board.bottles.get(id))return false;}
+  for(com.megacrit.cardcrawl.monsters.AbstractMonster m:board.enemies.values())if(m.isDeadOrEscaped()||m.halfDead||m.isDying)return false;
+  return true;
+ }
  void tag(SpriteBatch sb,int id,float x,float y,float scale){Double p=probs.get(id);Color col=p==null?Color.LIGHT_GRAY:board.moves.get(best).src==id?Settings.GREEN_TEXT_COLOR:p>=.1?Settings.GOLD_COLOR:Settings.CREAM_COLOR;
  if(x<0||x>Settings.WIDTH||y<0||y>Settings.HEIGHT*.93f)return;float s=Settings.scale*scale;Color saved=new Color(sb.getColor());sb.setColor(.035f,.06f,.085f,.89f);sb.draw(ImageMaster.WHITE_SQUARE_IMG,x-56*s,y-18*s,112*s,36*s);sb.setColor(saved);FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,p==null?"—":pct(p),x,y,col,scale);}
- void draw(SpriteBatch sb){boolean fight=mode.equals("FIGHT");float s=Settings.scale,w=Settings.WIDTH,h=Settings.HEIGHT;float y=h*(fight?.79f:.865f);FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,header,w*.5f,y,Settings.GOLD_COLOR);if(!sub.isEmpty())FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,sub,w*.5f,y-34*s,Settings.CREAM_COLOR,.85f);
+ void draw(SpriteBatch sb){boolean fight=mode.equals("FIGHT");if(fight&&!currentFight())return;float s=Settings.scale,w=Settings.WIDTH,h=Settings.HEIGHT;float y=h*(fight?.79f:.865f);FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,header,w*.5f,y,Settings.GOLD_COLOR);if(!sub.isEmpty())FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,sub,w*.5f,y-34*s,Settings.CREAM_COLOR,.85f);
  String extra=preview;if(extra!=null)FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,extra,w*.5f,y-(mode.equals("SHOP_SCREEN")?98:66)*s,Settings.CREAM_COLOR,.8f);
   if(fight||mode.equals("CARD_REWARD")||mode.equals("GRID"))for(Map.Entry<Integer,AbstractCard> pair:board.cards.entrySet()){AbstractCard c=pair.getValue();if(c==null||c.drawScale<.15f)continue;float cy=c.current_y+AbstractCard.IMG_HEIGHT*c.drawScale*.51f+16*s;if(fight)cy=Math.max(cy,h*.19f);tag(sb,pair.getKey(),c.current_x,cy,fight&&board.cards.size()>7?.78f:.96f);}
  if(fight){for(Integer id:board.bottles.keySet()){Hitbox hb=board.bottles.get(id).hb;tag(sb,id,hb.cX,hb.cY-61*s,.72f);}Tok a=board.moves.get(best);if(a.cr>1&&board.enemies.get(a.cr)!=null){Hitbox hb=board.enemies.get(a.cr).hb;FontHelper.renderFontCentered(sb,FontHelper.tipHeaderFont,"◆ 目标",hb.cX,hb.cY,Settings.GREEN_TEXT_COLOR);}}
