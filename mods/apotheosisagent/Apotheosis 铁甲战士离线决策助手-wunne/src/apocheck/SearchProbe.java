@@ -6,7 +6,7 @@ import apocheck.Encoder.Tok;
 
 // Only compare the two highest distinct plays. Never invoke game actions on the worker.
 final class SearchProbe {
- java.io.File archive; Encoder value; boolean disabled;
+ java.io.File archive; Encoder value,macro; boolean disabled,macroDisabled;
  static long free(){Runtime r=Runtime.getRuntime();return r.maxMemory()-r.totalMemory()+r.freeMemory();}
  static Tok copy(Tok t){Tok x=new Tok(t.type,t.table);x.putAll(t);x.cr=t.cr;x.src=t.src;x.label=t.label;return x;}
  static Tok find(Board b,String type,int cr,int power){for(Tok t:b.rows)if(t.type.equals(type)&&t.cr==cr&&t.val("power_id")==power)return t;return null;}

@@ -9,13 +9,14 @@ import java.util.regex.*;
 final class CombatNet {
  final Map<String,float[]> weights=new HashMap<>();
  static final Pattern SHAPE=Pattern.compile("'shape': *\\(([^)]*)\\)");
- CombatNet(ZipFile zip,String model) throws IOException {
+ final boolean macro;
+ CombatNet(ZipFile zip,String model) throws IOException {macro=model.equals("w_p3c10");
   try(ZipInputStream in=new ZipInputStream(new BufferedInputStream(zip.getInputStream(zip.getEntry("ApotheosisAgent/models/"+model+"/agent.npz")),65536))){
    DataInputStream data=new DataInputStream(in);ZipEntry e;int total=0;byte[] buf=new byte[32768];
    while((e=in.getNextEntry())!=null){
     String file=e.getName();if(!file.endsWith(".npy"))continue;
     String name=file.substring(0,file.length()-4);
-    if(!(name.startsWith("v.")||name.startsWith("w.")||name.startsWith("trunk.")||name.equals("w_pi.weight")||name.startsWith("encoder.")||name.startsWith("featurizer.")))continue;
+    if(!(macro&&name.startsWith("w_tower.blocks.")||name.startsWith("v.")||name.startsWith("w.")||name.startsWith("trunk.")||name.equals("w_pi.weight")||name.startsWith("encoder.")||name.startsWith("featurizer.")))continue;
     data.readFully(buf,0,8);if(buf[0]!=(byte)147||buf[6]!=1)throw new IOException("NPY version "+name);
     int h=Short.reverseBytes(data.readShort())&65535;if(h>buf.length)throw new IOException("header");data.readFully(buf,0,h);
     String meta=new String(buf,0,h,StandardCharsets.US_ASCII);Matcher shape=SHAPE.matcher(meta);
@@ -36,9 +37,11 @@ final class CombatNet {
  static float gelu(float x){double a=Math.abs(x)*0.7071067811865476,t=1/(1+.3275911*a);double erf=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a);return (float)(.5*x*(1+Math.copySign(erf,x)));}
  float[] score(float[][] input,byte[][] relations,int global,int[] actions,int group,int valueKind,java.util.function.BooleanSupplier stop){
   int n=input.length;float[][] x=new float[n][],q=new float[n][];for(int i=0;i<n;i++)x[i]=input[i].clone();
-  for(int layer=0;layer<8;layer++){
+  boolean tower=macro&&valueKind>=0;
+  for(int layer=0;layer<(tower?10:8);layer++){
    if(stop!=null&&stop.getAsBoolean())throw new java.util.concurrent.CancellationException();
-   String k="trunk.blocks."+layer+".";
+   if(layer==8)for(int i=0;i<n;i++)x[i]=norm(x[i],"trunk.ln");
+   String k=layer<8?"trunk.blocks."+layer+".":"w_tower.blocks."+(layer-8)+".";
    float[] same=get(k+"beta_same"),src=get(k+"beta_src"),sib=get(k+"beta_sib");
    for(int i=0;i<n;i++)q[i]=linear(norm(x[i],k+"ln1"),k+"qkv");
    float[] p=new float[n];
@@ -55,7 +58,7 @@ final class CombatNet {
     add(x[i],linear(a,k+"proj"));float[] m=linear(norm(x[i],k+"ln2"),k+"mlp.0");for(int d=0;d<m.length;d++)m[d]=gelu(m[d]);add(x[i],linear(m,k+"mlp.2"));
    }
   }
-  if(valueKind>=0){float[] h=linear(norm(x[1],"trunk.ln"),"v.0");for(int i=0;i<h.length;i++)h[i]=gelu(h[i]);float v=linear(h,"v.2")[valueKind];if(!Float.isFinite(v))throw new IllegalStateException("value");return new float[]{v};}
+  if(valueKind>=0){float[] h=linear(tower?x[1]:norm(x[1],"trunk.ln"),tower?"w.0":"v.0");for(int i=0;i<h.length;i++)h[i]=gelu(h[i]);float v=linear(h,tower?"w.2":"v.2")[valueKind];if(!Float.isFinite(v))throw new IllegalStateException("value");return new float[]{v};}
   float[] g=norm(x[global],"trunk.ln"),w=get("w_pi.weight"),out=new float[actions.length];
   for(int j=0;j<actions.length;j++){float[] y=norm(x[actions[j]],"trunk.ln");for(int d=0;d<256;d++)out[j]+=g[d]*dot(w,group*65536+d*256,y,0,256);out[j]/=16;if(!Float.isFinite(out[j]))throw new IllegalStateException("nonfinite");}return out;
  }
