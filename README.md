@@ -1440,6 +1440,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## spicyShops
+
+### Spicy Shops 遗物折扣与栏位调整
+
+调整 Spicy Shops 的遗物折扣、卡牌词缀与药水价格：诅咒遗物价格为原价 5%、不可辨识遗物 20%、药水栏位遗物改为购买时获得一个药水栏位且由减 200 改为加价 100（含提示文本）；词缀“保留/固有/再洗入”改为原价、“废品”免费、“魔术数字”为 0\.75 倍且升级会降低魔术数字时免费；为“格挡”“伤害”“魔术数字”“费用 \+1”这些原本没有说明的词缀补上卡牌描述文本；浓缩药水 1\.2 倍、充裕药水 1\.5 倍，并保留原版 ±5% 的随机价格浮动。
+
+- **补丁版本**：`0.2.1`
+- **作者**：lution
+- **适用版本**：`1.2.4`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/spicyShops/Spicy%20Shops%20%E9%81%97%E7%89%A9%E6%8A%98%E6%89%A3%E4%B8%8E%E6%A0%8F%E4%BD%8D%E8%B0%83%E6%95%B4-lution/amethyst.ai.patch.spicyshops.patch-1796409039731-9babf10c.jar)
+
+---
+
 ## spire\-pilot
 
 ### 尖塔领航 · 安卓兼容修复
