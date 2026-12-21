@@ -45,13 +45,13 @@ import selfsts.protocol.ChoiceScreenUtils;
    int max=count(screen,hand?"numCardsToSelect":"numCards",1);boolean any=flag(screen,"anyNumber"),zero=flag(screen,"canPickZero");if(any||max<=0)max=choices.size()+picked.size();max=Math.min(96,max);
    String why=purpose(hand);int code=e.code("select_purpose",why);boolean combat=getCurrRoom().phase==AbstractRoom.RoomPhase.COMBAT;
    if(combat){super.capture(true);global=rows.get(0);global.v("decision_kind",hand?2:3);for(Tok t:rows)if(t.type.equals("CARD"))source=Math.max(source,t.src);}
-   else base(hand?2:3);
+   else base(hand?2:14);
    global.v("select_purpose",code).v("select_picked",picked.size()).v("select_max",max).v("select_min",zero?0:any?1:max).v("select_any_number",any?1:0).v("select_can_pick_zero",zero?1:0);
    Audit.source(this,why);if(combat)Audit.combatSource(this);
    for(AbstractCard c:picked){Tok original=originals.get(c);if(hand&&original!=null){original.v("selected",1).v("loc",7);continue;}int prev=rows.size();card(c,hand?7:12,null);if(rows.size()>prev)rows.get(prev).v("selected",1).v("group",hand?0:original==null?14:original.val("loc"));}
    int slot=0;if(picked.size()<max)for(AbstractCard c:choices){slot++;if(picked.contains(c)||why.equals("UPGRADE")&&!c.canUpgrade())continue;
     if(hand&&combat){Tok t=originals.get(c);if(t!=null&&t.val("loc")==1){t.v("eligible",1);Tok a=new Tok("ACTION","card");a.putAll(t);a.src=t.src;a.v("verb",4).v("purpose",code).v("sel_loc",1).v("targeted",0).v("lethal",0);a.label=verb(why)+"第"+slot+"张 "+c.name;cards.put(a.src,c);moves.add(a);}}
-    else {int before=moves.size();card(c,hand?1:12,verb(why));if(!hand&&moves.size()>before){Tok origin=originals.get(c);int group=origin==null?14:origin.val("loc");rows.get(rows.size()-1).v("group",group);moves.get(before).v("group",group);}}}
+    else {int before=moves.size();card(c,hand?1:12,verb(why));if(!hand&&moves.size()>before){Tok origin=originals.get(c);int group=!combat&&global.val("select_source_kind")==6&&code==4?8:origin==null?14:origin.val("loc");rows.get(rows.size()-1).v("group",group);moves.get(before).v("group",group);}}}
    if(ChoiceScreenUtils.isConfirmButtonAvailable()&&(picked.size()>0||zero||any)){Tok a=new Tok("ACTION","card").v("verb",6).v("purpose",code).v("targeted",0).v("lethal",0);a.label="确认选择";moves.add(a);}seal();
   }
   void discard(){int i=97;for(AbstractPotion p:player.potions){int src=i++,id=e.id("potions",p.ID);if(id==0||p instanceof PotionSlot||!p.canDiscard())continue;Tok a=new Tok("ACTION","card").v("verb",3).v("targeted",0).v("lethal",0).v("potion_id",id).v("potency",p.getPotency());a.src=src;a.label="丢弃第"+(src-96)+"瓶 "+p.name;moves.add(a);}}

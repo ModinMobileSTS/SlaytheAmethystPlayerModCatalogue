@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "Apotheosis 铁甲战士离线决策助手",
-  "description": "战斗手牌及药水显示单个最佳操作概率，防止局面改变后旧标记残留；修正双目标显示自检的数据传递。",
-  "version": "0.10.2",
+  "description": "修正非战斗牌组选牌类型和卡牌缺省值，核对商店删牌的升级状态、分组及推荐标签，记录本地评分。",
+  "version": "0.10.3",
   "author": {
     "name": "wunne",
     "email": "1171870833@qq.com"
