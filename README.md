@@ -1222,14 +1222,14 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 - **适用版本**：`0.4.5`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/mintskinlewdthespire/%E4%BF%AE%E5%A4%8D%E5%B1%80%E5%86%85%E8%A7%92%E8%89%B2%E6%A8%A1%E5%9E%8B%E4%B8%8D%E6%98%BE%E7%A4%BA-Loonababy%E2%99%A1/amethyst.ai.patch.mintskinlewdthespire.patch-1797256148099-d9bf0e76.jar)
 
-### 涅奥美化开关
+### 涅奥与角色模型开关
 
-为 mint尖塔瑟瑟皮肤mod 的涅奥（Neow）美化添加可选开关：在 Mint Mod 全局设置面板中新增「启用涅奥美化」开关（默认开启），关闭后 Neow 事件不再替换为 mint\_neow 动画并跳过资源预加载。
+为 mint尖塔瑟瑟皮肤mod 增加可选开关：①涅奥美化开关（默认开启）；②战士/猎人/机器人/观者四个职业的模型开关（默认开启，需配合原 mod 的「启用角色模型」总开关使用）。关闭某个职业后，该职业的 mint 模型不再替换，可正常使用其他皮肤 mod。（关闭某个职业后，需要退出重新启动）
 
-- **补丁版本**：`0.1.0`
+- **补丁版本**：`0.2.0`
 - **作者**：bierqizhi
 - **适用版本**：`0.4.5`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/mintskinlewdthespire/%E6%B6%85%E5%A5%A5%E7%BE%8E%E5%8C%96%E5%BC%80%E5%85%B3-bierqizhi/amethyst.ai.patch.mintskinlewdthespire.patch-1797887803478-fedae711.jar)
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/mintskinlewdthespire/%E6%B6%85%E5%A5%A5%E4%B8%8E%E8%A7%92%E8%89%B2%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%85%B3-bierqizhi/amethyst.ai.patch.mintskinlewdthespire.patch-1797887803478-fedae711.jar)
 
 ---
 
