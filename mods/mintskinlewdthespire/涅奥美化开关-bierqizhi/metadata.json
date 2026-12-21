@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "涅奥美化开关",
+  "description": "为 mint尖塔瑟瑟皮肤mod 的涅奥（Neow）美化添加可选开关：在 Mint Mod 全局设置面板中新增「启用涅奥美化」开关（默认开启），关闭后 Neow 事件不再替换为 mint_neow 动画并跳过资源预加载。",
+  "version": "0.1.0",
+  "author": {
+    "name": "bierqizhi",
+    "email": "3411191574@qq.com"
+  },
+  "target": {
+    "modId": "mintskinlewdthespire",
+    "workshopId": "3747700458",
+    "versions": [
+      "0.4.5"
+    ]
+  },
+  "jar": "amethyst.ai.patch.mintskinlewdthespire.patch-1797887803478-fedae711.jar"
+}
