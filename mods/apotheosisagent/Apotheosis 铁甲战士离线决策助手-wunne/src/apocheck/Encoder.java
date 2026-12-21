@@ -40,7 +40,8 @@ final class Encoder {
   for(int i=0;i<15;i++)a.v("effect_flags"+i,(int)net.get("featurizer.eff_flag")[id*15+i]);return hits;
  }
  float[] score(List<Tok> list){return run(list,null);}
- float[] run(List<Tok> list,java.util.function.BooleanSupplier stop){int n=list.size();float[][] x=new float[n][];byte[][] rel=new byte[n][n];int[] acts=new int[n];int count=0;
+ float[] run(List<Tok> list,java.util.function.BooleanSupplier stop){return evaluate(list,stop,stop!=null);}
+ float[] evaluate(List<Tok> list,java.util.function.BooleanSupplier stop,boolean critic){if(stop!=null&&stop.getAsBoolean())throw new java.util.concurrent.CancellationException();int n=list.size();float[][] x=new float[n][];byte[][] rel=new byte[n][n];int[] acts=new int[n];int count=0;
   for(int i=0;i<n;i++){Tok a=list.get(i);x[i]=embed(a);if(a.label!=null)acts[count++]=i;for(int j=0;j<n;j++)if(i!=j){Tok b=list.get(j);if(a.cr>0&&a.cr==b.cr)rel[i][j]=1;if(a.src>0&&a.src==b.src)rel[i][j]|=(a.label==null)!=(b.label==null)?2:a.label!=null?4:0;}}
-  return net.score(x,rel,0,Arrays.copyOf(acts,count),branch(list.get(0)),stop==null?-1:list.get(0).val("decision_kind"),stop);}
+  return net.score(x,rel,0,Arrays.copyOf(acts,count),branch(list.get(0)),!critic?-1:list.get(0).val("decision_kind"),stop);}
 }

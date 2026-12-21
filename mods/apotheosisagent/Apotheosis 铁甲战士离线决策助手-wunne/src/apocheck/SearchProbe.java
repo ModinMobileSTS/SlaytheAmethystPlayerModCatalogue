@@ -51,12 +51,27 @@ final class SearchProbe {
  static int other(Details d){Board b=d.board;Tok a=b.moves.get(d.best);if(a.val("verb")!=1)return -1;int j=-1;
   for(int i=0;i<b.moves.size();i++){Tok m=b.moves.get(i);if(m.val("card_id")==a.val("card_id")&&m.cr==a.cr&&m.val("upgrades")==a.val("upgrades"))continue;if(j<0||d.logits[i]>d.logits[j])j=i;}return j;
  }
+ static Tok follow(Board b,BooleanSupplier stop){
+  if(b.moves.size()<2)return null;
+  float[] y=b.e.evaluate(b.rows,stop,false);
+  if(y.length!=b.moves.size())return null;
+  int best=0;for(int i=1;i<y.length;i++)if(y[i]>y[best])best=i;
+  Tok t=b.moves.get(best);return t.val("verb")==1&&t.val("lethal")==0?t:null;
+ }
+ static String sequence(Tok first,Tok second){return "两步预演："+first.label+"  再  "+second.label.replaceFirst("^第[0-9]+张 +","");}
+ static void display(ModelCheck o,Details d,BooleanSupplier stop,String line){synchronized(o){if(!stop.getAsBoolean()&&o.answer==d)d.preview=line;}}
  void compare(ModelCheck owner,Details d,int stamp){if(disabled||!d.mode.equals("FIGHT")||!d.board.simple||owner.epoch!=stamp)return;
   Board b=d.board;int j=other(d);if(j<0)return;Tok a=b.moves.get(d.best),c=b.moves.get(j);Board left=after(b,a),right=after(b,c);if(left==null||right==null)return;
   long end=System.nanoTime()+1000000000L;BooleanSupplier stop=()->owner.epoch!=stamp||System.nanoTime()>=end;
   try{if(value==null){if(free()<100L<<20)return;try(ZipFile z=new ZipFile(archive)){value=new Encoder(z,"v_c10");}}
-   if(stop.getAsBoolean()||free()<32L<<20)return;float x=value.run(left.rows,stop)[0],y=value.run(right.rows,stop)[0];if(stop.getAsBoolean()||Math.abs(x-y)<1e-5)return;
-   String line="一步预演："+(x>y?a:c).label+"   （仅比较两种出牌）";synchronized(owner){if(!stop.getAsBoolean()&&owner.answer==d)d.preview=line;}
+   if(stop.getAsBoolean()||free()<32L<<20)return;
+   long start=System.nanoTime();float x=value.run(left.rows,stop)[0],y=value.run(right.rows,stop)[0];
+   if(Math.abs(x-y)>=1e-5)display(owner,d,stop,"一步预演："+(x>y?a:c).label+"   （仅比较两种出牌）");
+   long now=System.nanoTime();if(stop.getAsBoolean()||end-now<(now-start)*3/2||left.moves.size()<2||right.moves.size()<2||free()<32L<<20)return;
+   Tok u=follow(left,stop);if(u==null)return;Board l2=after(left,u);if(l2==null)return;
+   Tok v=follow(right,stop);if(v==null)return;Board r2=after(right,v);if(r2==null||stop.getAsBoolean())return;
+   float lx=value.run(l2.rows,stop)[0],ry=value.run(r2.rows,stop)[0];
+   if(Math.abs(lx-ry)>=1e-5)display(owner,d,stop,lx>ry?sequence(a,u):sequence(c,v));
   }catch(java.util.concurrent.CancellationException ignored){}catch(Exception|OutOfMemoryError ex){disabled=true;value=null;owner.log(ex);}
  }
  static void check(Encoder e){Board b=new Board(e);b.add("GLOBAL","scalars").v("turn",1).v("decision_kind",1).v("hand_size",2);b.add("VALUE",null);Tok p=b.add("PLAYER","scalars").v("energy",1).v("incoming",8).v("hand_size",2);p.cr=1;Tok m=b.add("MONSTER","monsters").v("hp",20).v("max_hp",20).v("block",2).v("hp_block",22);m.cr=2;

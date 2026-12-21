@@ -18,6 +18,11 @@ final class PreviewTest {
   Board twin=after(buff,move(buff,"Twin Strike"));require(find(twin,"MONSTER",2,0).val("hp")==25,"double hit");
   Board iron=after(twin,move(twin,"Iron Wave"));require(find(iron,"MONSTER",2,0).val("hp")==15&&find(iron,"PLAYER",1,0).val("incoming_net")==4&&iron.moves.size()==1,"wave");
   require(g.val("hand_size")==4&&m.val("hp")==50&&p.val("energy")==5&&amount(b,1,"Strength")==0,"input isolation");
-  require(e.score(buff.rows).length==buff.moves.size(),"action count");System.out.println("[Apo] Bash > Inflame > Twin Strike > Iron Wave OK");
+  require(e.score(buff.rows).length==buff.moves.size(),"action count");
+  require(follow(iron,()->false)==null,"end turn");
+  boolean cancelled=false;try{follow(bash,()->true);}catch(java.util.concurrent.CancellationException ok){cancelled=true;}require(cancelled,"cancel");
+  Board firstBuff=after(b,move(b,"Inflame"));Board reverse=after(firstBuff,move(firstBuff,"Bash"));require(find(reverse,"MONSTER",2,0).val("hp")==43&&find(buff,"MONSTER",2,0).val("hp")==45,"order");
+  for(Board branch:new Board[]{bash,firstBuff}){Tok second=follow(branch,()->false);float[] scores=e.score(branch.rows);int k=0;for(int i=1;i<scores.length;i++)if(scores[i]>scores[k])k=i;Tok predicted=branch.moves.get(k);require(predicted.val("verb")==0?second==null:second==predicted&&after(branch,second)!=null,"policy continuation");}
+  Tok sample=new Tok("ACTION","card");sample.label="第3张 打击";require(!sequence(move(b,"Bash"),sample).contains("第3张"),"slot");System.out.println("[Apo] two-step policy, order, cancellation OK");System.out.println("[Apo] Bash > Inflame > Twin Strike > Iron Wave OK");
  }
 }
