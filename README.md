@@ -281,6 +281,19 @@
 
 ---
 
+## OuterWildsMod
+
+### 时间流逝加倍
+
+让挪麦雕像的「时间」流逝速度加倍：进入房间、战斗胜利、获得卡牌的计时增量翻倍（日志由 \+3 变为 \+6），火堆冥想的计时增量由 11 翻倍为 22。
+
+- **补丁版本**：`1.0.0`
+- **作者**：lution
+- **适用版本**：`1.0.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/OuterWildsMod/%E6%97%B6%E9%97%B4%E6%B5%81%E9%80%9D%E5%8A%A0%E5%80%8D-lution/amethyst.ai.patch.outerwildsmod.patch-1797919938477-6b96bb4b.jar)
+
+---
+
 ## PickAllBossRelics
 
 ### Pick All Boss Relics 修复
