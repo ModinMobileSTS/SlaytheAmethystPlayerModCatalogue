@@ -1067,6 +1067,19 @@ Fear And Hunger 模组原本无条件替换全部游戏音乐（主菜单、三�
 
 ---
 
+## gianthead
+
+### 三生万物打出崩溃修复
+
+修复 bigheadmod 卡牌「三生万物」\(gianthead:Triad\_Creates\_All\) 打出时因 CardLibrary\.getCopy 返回 null 导致的 NullPointerException：改为直接复制牌堆中的实体卡牌（makeStatEquivalentCopy），兼容未在卡牌库注册的第三方卡牌（如 Downfall 遗物宝石枪生成的 guardian:GemstoneGunCard）。
+
+- **补丁版本**：`0.1.0`
+- **作者**：八云蓝
+- **适用版本**：`0.1.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/gianthead/%E4%B8%89%E7%94%9F%E4%B8%87%E7%89%A9%E6%89%93%E5%87%BA%E5%B4%A9%E6%BA%83%E4%BF%AE%E5%A4%8D-%E5%85%AB%E4%BA%91%E8%93%9D/amethyst.ai.patch.gianthead.patch-1797904409767-15b3e322.jar)
+
+---
+
 ## hextechrunes
 
 ### 海克斯崩坠模式兼容
