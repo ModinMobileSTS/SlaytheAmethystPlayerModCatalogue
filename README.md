@@ -1372,6 +1372,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## pinacolada\-fabricate
+
+### 自制角色管理器
+
+为 Fabricate 增加“自制角色”功能：主菜单自定义面板新增“自制角色”管理界面（也可用控制台命令 customchar 管理），可新建/改名/删除最多 4 个自制角色并保存到 custom/characters/custom\_characters\.json；重启后每个自制角色以独立卡色（对应 LibraryType 与玩家职业）注册到选人界面，接入模组自带的属性、初始卡组与遗物、卡池、升阶能力与外观皮肤编辑器；内置该卡色的“打击/防御”两张普通卡（其余卡牌由自定义卡牌编辑器制作），核心套装价值上限 60，并对空卡池做兜底避免报错。
+
+- **补丁版本**：`0.4.0`
+- **作者**：T3Getty
+- **适用版本**：`4.3.2`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/pinacolada-fabricate/%E8%87%AA%E5%88%B6%E8%A7%92%E8%89%B2%E7%AE%A1%E7%90%86%E5%99%A8-T3Getty/amethyst.ai.patch.pinacolada-fabricate.patch-1797930340869-3136f9e4.jar)
+
+---
+
 ## rankupcard
 
 ### Starter Rank Up Relic
