@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "Apotheosis 铁甲战士离线决策助手",
-  "description": "单张选牌确认时保留选牌前的建议与百分比，另行显示当前选中的牌，不再将确认按钮的100%当作选牌建议。",
-  "version": "0.12.3",
+  "description": "修正大图书馆事件参数编码：阅读不再把固定文案中的20当作动态参数，睡觉从事件healAmt读取回复量；新增满血、残血与不同回复量的回归检查。",
+  "version": "0.12.6",
   "author": {
     "name": "wunne",
     "email": "1171870833@qq.com"

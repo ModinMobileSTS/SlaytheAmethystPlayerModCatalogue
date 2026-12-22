@@ -12,7 +12,6 @@ import com.megacrit.cardcrawl.shop.*;
 import com.megacrit.cardcrawl.neow.*;
 import com.megacrit.cardcrawl.ui.buttons.LargeDialogOptionButton;
 import com.megacrit.cardcrawl.rooms.*;
-import java.util.regex.*;
 class Choices extends Board {
  int source=0,opt=102;Tok global;final Map<Integer,MapRoomNode> nodes=new HashMap<>();
  Choices(Encoder e){super(e);}
@@ -51,6 +50,6 @@ class Choices extends Board {
  try{if(neow){java.lang.reflect.Field field=NeowEvent.class.getDeclaredField("rewards");field.setAccessible(true);gifts=(List<?>)field.get(ev);}else id=e.id("events",(String)ev.getClass().getField("ID").get(null));}catch(Exception ignored){}
  if(!neow&&id==0){String simple=ev.getClass().getSimpleName();for(String key:e.ids.keySet())if(key.startsWith("events:")&&key.substring(7).replaceAll("[^a-zA-Z]","").equalsIgnoreCase(simple))id=e.ids.get(key);if(id==0)return;}
  base(neow?5:7);global.v("event_id",id);for(LargeDialogOptionButton button:buttons){int i=all.indexOf(button);String text=button.msg.replaceAll("#[a-zA-Z]","").replace(" NL "," ");String label="第"+(i+1)+"项 "+text.substring(0,Math.min(12,text.length()));if(neow){if(gifts==null||i<0||i>=gifts.size())continue;NeowReward r=(NeowReward)gifts.get(i);int code=Arrays.asList("","RANDOM_COLORLESS_2","THREE_CARDS","ONE_RANDOM_RARE_CARD","REMOVE_CARD","UPGRADE_CARD","RANDOM_COLORLESS","TRANSFORM_CARD","THREE_SMALL_POTIONS","RANDOM_COMMON_RELIC","TEN_PERCENT_HP_BONUS","HUNDRED_GOLD","THREE_ENEMY_KILL","REMOVE_TWO","TRANSFORM_TWO_CARDS","ONE_RARE_RELIC","THREE_RARE_CARDS","TWO_FIFTY_GOLD","TWENTY_PERCENT_HP_BONUS","BOSS_RELIC").indexOf(r.type.name());if(code>0)Audit.gift(option(3,label).v("o_neow",code).v("o_neow_drawback",r.drawback==null?1:r.drawback.ordinal()+1),r,code);}
- else{int index=-1;if(ev instanceof com.megacrit.cardcrawl.events.exordium.LivingWall){if(i<0||i>2||all.size()!=3)return;index=i;}else try{String[] choices=(String[])ev.getClass().getField("OPTIONS").get(null);int longest=0;for(int j=0;j<choices.length;j++)if(choices[j].length()>longest&&button.msg.startsWith(choices[j])){longest=choices[j].length();index=j;}}catch(Exception ignored){}if(index<0)index=i;if(index<0)continue;Tok t=option(2,label).v("o_event",id).v("o_ev_label",index);Audit.named(e,t,button);Matcher match=Pattern.compile("-?[0-9]{1,5}").matcher(text);for(int j=1;j<=3&&match.find();j++)t.v("o_ev_p"+j,Integer.parseInt(match.group()));}}
+ else{int index=-1;if(ev instanceof com.megacrit.cardcrawl.events.exordium.LivingWall){if(i<0||i>2||all.size()!=3)return;index=i;}else try{String[] choices=(String[])ev.getClass().getField("OPTIONS").get(null);int longest=0;for(int j=0;j<choices.length;j++)if(choices[j].length()>longest&&button.msg.startsWith(choices[j])){longest=choices[j].length();index=j;}}catch(Exception ignored){}if(index<0)index=i;if(index<0)continue;Tok t=option(2,label).v("o_event",id).v("o_ev_label",index);Audit.named(e,t,button);EventOptions.parameters(ev,index,text,t);}}
  }
 }
