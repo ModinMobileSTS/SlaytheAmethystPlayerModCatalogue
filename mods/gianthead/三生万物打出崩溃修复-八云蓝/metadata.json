@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "三生万物打出崩溃修复",
+  "description": "修复 bigheadmod 卡牌「三生万物」(gianthead:Triad_Creates_All) 打出时因 CardLibrary.getCopy 返回 null 导致的 NullPointerException：改为直接复制牌堆中的实体卡牌（makeStatEquivalentCopy），兼容未在卡牌库注册的第三方卡牌（如 Downfall 遗物宝石枪生成的 guardian:GemstoneGunCard）。",
+  "version": "0.1.0",
+  "author": {
+    "name": "八云蓝",
+    "email": "lndjy196899@163.com"
+  },
+  "target": {
+    "modId": "gianthead",
+    "workshopId": "3557341479",
+    "versions": [
+      "0.1.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.gianthead.patch-1797904409767-15b3e322.jar"
+}
