@@ -94,6 +94,19 @@
 
 ---
 
+## CommunicationMod
+
+### Apotheosis 本地AI进程内运行修复
+
+修复 Apotheosis 0\.6\.2 搜索版父模组本地 AI 无法启动的问题：其通过 app\_process 启动的 AI worker 子进程刚加载 libcrypto\_python\.so 就被系统以退出码 137 杀掉，导致搜索始终未初始化。补丁把 communicationmod\.LocalAI 的工作线程改为在游戏 JVM 进程内直接加载内置 Python 运行时（与子进程同一入口 LocalAI\.load），失败时自动回退到原来的 worker 子进程；首次启动时输出运行时路径、库文件大小与内存诊断日志。已在沙盒中验证 Agent 成功连接并输出胜率/出牌建议。
+
+- **补丁版本**：`0.1.0`
+- **作者**：古绫地恋
+- **适用版本**：`1.2.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/CommunicationMod/Apotheosis%20%E6%9C%AC%E5%9C%B0AI%E8%BF%9B%E7%A8%8B%E5%86%85%E8%BF%90%E8%A1%8C%E4%BF%AE%E5%A4%8D-%E5%8F%A4%E7%BB%AB%E5%9C%B0%E6%81%8B/amethyst.ai.patch.communicationmod.patch-1797935980877-c671f723.jar)
+
+---
+
 ## DNKmod
 
 ### DNKmod 汉化与金币倍率
