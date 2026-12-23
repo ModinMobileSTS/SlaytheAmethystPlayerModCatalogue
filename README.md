@@ -1206,6 +1206,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## leagueChars
+
+### League Chars 中文本地化补全
+
+补全 League Chars 的简体中文本地化：补齐亚索（12 张）与金克丝（12 张）全部卡牌及多兰法强开局、混乱风暴衍生牌文本；补齐缺失的 10 条能力文本并修正 CriticalStrikeChancePower 错误键名；补全遗物（浪客之道、罪恶快感）、角色（亚索、金克丝）、事件、充能球与药剂文本；修正卡牌残留英文与无尽之刃/能量引爆升级描述；并补注册 8 个中文关键词，使卡牌描述中的关键词正确高亮与显示提示。
+
+- **补丁版本**：`0.1.0`
+- **作者**：玄羽
+- **适用版本**：`3.0.4`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/leagueChars/League%20Chars%20%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96%E8%A1%A5%E5%85%A8-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.leaguechars.patch-1798024431433-d0cb2628.jar)
+
+---
+
 ## legendarypotions
 
 ### 传奇药水中文化
