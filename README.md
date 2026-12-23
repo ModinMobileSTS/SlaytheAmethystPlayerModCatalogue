@@ -721,9 +721,9 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 
 ### Apotheosis 铁甲战士离线决策助手
 
-按敌人当前意图编码攻击伤害和次数，清除非攻击意图遗留的上一招伤害，修复零伤害攻击次数丢失；加入未知意图、所有意图类别和隐藏意图回归检查。
+按原始事件协议提取数字参数，排除固定文案数字并读取设计师实际费用和数量；升级纠偏收紧至铁甲防御，战斗与删牌人工调整明确标示并保留原模型评分；清理临时重放代码，保留事件与纠偏回归及模型就绪日志。
 
-- **补丁版本**：`0.12.15`
+- **补丁版本**：`0.12.30`
 - **作者**：wunne
 - **适用版本**：`0.1.0`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/apotheosisagent/Apotheosis%20%E9%93%81%E7%94%B2%E6%88%98%E5%A3%AB%E7%A6%BB%E7%BA%BF%E5%86%B3%E7%AD%96%E5%8A%A9%E6%89%8B-wunne/amethyst.ai.patch.apotheosisagent.patch-1797780554656-a6120a61.jar)
