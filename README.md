@@ -224,6 +224,19 @@
 
 ---
 
+## HugYouRelics
+
+### HugYouRelics 简中本地化
+
+为 HugYouRelics 2\.0 添加简体中文（zhs）本地化资源：遗物、卡牌、事件、能力、药水、充能球、UI 与关键词文本，覆盖全部 189 个遗物条目及卡牌/事件/能力/药水/UI 字符串，保持原文本分段与占位符结构。
+
+- **补丁版本**：`1.0.0`
+- **作者**：玄羽
+- **适用版本**：`2.0.6.2`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/HugYouRelics/HugYouRelics%20%E7%AE%80%E4%B8%AD%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.hugyourelics.patch-1798044546373-1728c988.jar)
+
+---
+
 ## KimMoca
 
 ### 金莫卡汉化
