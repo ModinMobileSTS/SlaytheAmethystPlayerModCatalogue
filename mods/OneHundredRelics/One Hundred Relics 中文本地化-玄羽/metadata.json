@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "One Hundred Relics 中文本地化",
+  "description": "为 One Hundred Relics 补充简体中文本地化：新增 localization/zhs 下的遗物、卡牌、能力、事件、关键词等全部字符串文件（含 104 个遗物名称/描述/风味文本与 Charge 关键词），并修正两处硬编码的奖励标题文本。",
+  "version": "1.0.0",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "OneHundredRelics",
+    "workshopId": "2906600896",
+    "versions": [
+      "1.0.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.onehundredrelics.patch-1798022244717-95aa5769.jar"
+}
