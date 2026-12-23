@@ -42,6 +42,7 @@ final class CombatIntent {
         if (target.val("intent_hits") != 3 || target.val("intent_total") != 0) {
             throw new IllegalStateException("zero damage multi attack");
         }
+        DefenseCorrectionCheck.check(encoder);
         System.out.println("[Apo] non-attack stale damage, zero damage attack and hidden intent OK");
         IntentCheck.check(encoder);
     }
