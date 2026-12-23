@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "HugYouRelics 简中本地化",
+  "description": "为 HugYouRelics 2.0 添加简体中文（zhs）本地化资源：遗物、卡牌、事件、能力、药水、充能球、UI 与关键词文本，覆盖全部 189 个遗物条目及卡牌/事件/能力/药水/UI 字符串，保持原文本分段与占位符结构。",
+  "version": "1.0.0",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "HugYouRelics",
+    "workshopId": "3041264534",
+    "versions": [
+      "2.0.6.2"
+    ]
+  },
+  "jar": "amethyst.ai.patch.hugyourelics.patch-1798044546373-1728c988.jar"
+}
