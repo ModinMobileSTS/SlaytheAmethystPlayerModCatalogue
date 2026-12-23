@@ -263,6 +263,19 @@
 
 ---
 
+## OneHundredRelics
+
+### One Hundred Relics 中文本地化
+
+为 One Hundred Relics 补充简体中文本地化：新增 localization/zhs 下的遗物、卡牌、能力、事件、关键词等全部字符串文件（含 104 个遗物名称/描述/风味文本与 Charge 关键词），并修正两处硬编码的奖励标题文本。
+
+- **补丁版本**：`1.0.0`
+- **作者**：玄羽
+- **适用版本**：`1.0.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/OneHundredRelics/One%20Hundred%20Relics%20%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.onehundredrelics.patch-1798022244717-95aa5769.jar)
+
+---
+
 ## OneshotMod
 
 ### 方块化卡牌闪退修复
