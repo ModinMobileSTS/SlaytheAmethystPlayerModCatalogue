@@ -640,9 +640,9 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 
 ### 邪恶小法师汉化
 
-为 Veigar Mod 添加简体中文本地化：新增 zhs 卡牌/能力/遗物/事件/药水/角色/充能球/关键词翻译，在游戏语言为简体中文时加载覆盖英文文本，并翻译模组设置面板标签。
+为 Veigar Mod 添加简体中文本地化（卡牌/能力/遗物/事件/药水/角色/充能球/关键词及设置面板、模组徽章标签）；修正中文卡面中模组关键词与本体关键词的排版与高亮（关键词独立成词并使用中文关键词名）；修复横版地图 Simple Map 启动时因 simplemap/images 与 simplemap/localization 目录探测失败导致游戏崩溃的问题。
 
-- **补丁版本**：`0.1.0`
+- **补丁版本**：`0.3.1`
 - **作者**：玄羽
 - **适用版本**：`1.3.5`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/VeigarMod/%E9%82%AA%E6%81%B6%E5%B0%8F%E6%B3%95%E5%B8%88%E6%B1%89%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.veigarmod.patch-1798126576824-a3c20c13.jar)
