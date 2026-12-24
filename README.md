@@ -133,6 +133,19 @@
 
 ---
 
+## EvolutionMod
+
+### The Evolution 简中本地化
+
+为 The Evolution（EvolutionMod 1\.3\.3）添加简体中文汉化：覆盖卡牌、遗物、能力、药水、基因（充能球）与角色文本的完整中文 JSON，并重新注册全部 11 个模组关键字（中文名与中文说明，卡牌文本改用 evolutionmod:形态 / evolutionmod:适应 记号以正确显示）。同时把硬编码在 Java 中的英文改为中文：基因悬浮提示前缀与“Orb:”字样、卡牌专用提示（铭印/随机形态/适应）、“Adaptations”提示与适应层数后缀、“最多选择 N 个基因”选牌提示、角色心脏与吸血鬼文本、模组信息面板。中文文本仅在游戏语言为简/繁体中文时启用，其他语言保留模组原文。
+
+- **补丁版本**：`1.0.0`
+- **作者**：玄羽
+- **适用版本**：`1.3.3`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/EvolutionMod/The%20Evolution%20%E7%AE%80%E4%B8%AD%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.evolutionmod.patch-1798130192590-113b14b3.jar)
+
+---
+
 ## FlamingIronclad
 
 ### FlamingIronclad 简体中文翻译
