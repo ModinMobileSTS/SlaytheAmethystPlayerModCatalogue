@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "邪恶小法师汉化",
-  "description": "为 Veigar Mod 添加简体中文本地化：新增 zhs 卡牌/能力/遗物/事件/药水/角色/充能球/关键词翻译，在游戏语言为简体中文时加载覆盖英文文本，并翻译模组设置面板标签。",
-  "version": "0.1.0",
+  "description": "为 Veigar Mod 添加简体中文本地化（卡牌/能力/遗物/事件/药水/角色/充能球/关键词及设置面板、模组徽章标签）；修正中文卡面中模组关键词与本体关键词的排版与高亮（关键词独立成词并使用中文关键词名）；修复横版地图 Simple Map 启动时因 simplemap/images 与 simplemap/localization 目录探测失败导致游戏崩溃的问题。",
+  "version": "0.3.1",
   "author": {
     "name": "玄羽",
     "email": "2536729131@qq.com"

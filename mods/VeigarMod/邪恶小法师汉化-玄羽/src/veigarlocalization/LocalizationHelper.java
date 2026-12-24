@@ -1,6 +1,8 @@
 package veigarlocalization;
 
 import basemod.BaseMod;
+import basemod.ModBadge;
+import basemod.ReflectionHacks;
 import com.badlogic.gdx.Gdx;
 import com.google.gson.Gson;
 import com.megacrit.cardcrawl.core.Settings;
@@ -12,6 +14,7 @@ import com.megacrit.cardcrawl.localization.PotionStrings;
 import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.localization.RelicStrings;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 public final class LocalizationHelper {
 
@@ -61,6 +64,28 @@ public final class LocalizationHelper {
             // Re-register with the same internal names so the keyword tokens used by the
             // mod's cards keep resolving, but with Chinese title and description.
             BaseMod.addKeyword(MOD_ID_LOWER, keyword.PROPER_NAME, keyword.NAMES.clone(), keyword.DESCRIPTION);
+        }
+    }
+
+    public static void translateModBadge() {
+        try {
+            List<?> badges = ReflectionHacks.getPrivateStatic(BaseMod.class, "modBadges");
+            if (badges == null) {
+                return;
+            }
+            for (Object badge : badges) {
+                if (badge == null) {
+                    continue;
+                }
+                String name = ReflectionHacks.getPrivate(badge, ModBadge.class, "modName");
+                if ("Veigar Mod".equals(name)) {
+                    ReflectionHacks.setPrivate(badge, ModBadge.class, "modName", "邪恶小法师");
+                    ReflectionHacks.setPrivate(badge, ModBadge.class, "tip",
+                            "Art_XL, Juki11 NL 邪恶小法师：小小的大魔王。");
+                }
+            }
+        } catch (Throwable ignored) {
+            // Badge translation is cosmetic; never break the mod load for it.
         }
     }
 
