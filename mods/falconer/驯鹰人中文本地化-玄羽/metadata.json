@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "驯鹰人中文本地化",
+  "description": "为 Falconer（驯鹰人）模组补充简体中文本地化：卡牌、能力、遗物、药水、关键词、角色文本，以及 3 张牌的“无法打出”提示与模组徽章说明。",
+  "version": "1.0.1",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "falconer",
+    "workshopId": "3327402896",
+    "versions": [
+      "0.84"
+    ]
+  },
+  "jar": "amethyst.ai.patch.falconer.patch-1798131423119-37676177.jar"
+}
