@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Steam商人娘化兼容",
+  "description": "让 Steam 风格商人在加载娘化模组（Feminize the Spire）时使用其娘化商人立绘、娘化指向手图片，并跟随娘化模组的 R18 开关切换到 nsfw 皮肤。",
+  "version": "0.1.1",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "SteamMerchant",
+    "workshopId": "3411293070",
+    "versions": [
+      "1.0.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.steammerchant.patch-1798129380553-cad6ab65.jar"
+}
