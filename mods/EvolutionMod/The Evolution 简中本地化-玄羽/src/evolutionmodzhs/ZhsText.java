@@ -144,10 +144,10 @@ public final class ZhsText {
         // 带模组前缀的两个关键字：卡牌文本使用 evolutionmod:形态 / evolutionmod:适应 记号，
         // CN 渲染时会自动去掉小写前缀，显示为“形态”/“适应”。
         BaseMod.addKeyword("evolutionmod", "形态", new String[]{"形态", "form"},
-                "如果你拥有该类型的 基因 ，则触发后面的效果；否则 生成 一个该类型的 基因 。");
+                "若你已拥有该类型的 基因 ，则触发后面的效果；否则 生成 一个该类型的 基因 。");
 
         BaseMod.addKeyword("evolutionmod", "适应", new String[]{"适应", "adapt"},
-                "消耗一个已 生成 的 基因 。在战斗结束前将其效果添加到这张牌上，然后将这张牌洗入你的抽牌堆。 NL 适应后的效果会尽可能以这张牌的目标为目标。");
+                "消耗一个已 生成 的 基因 ，在战斗结束前把它的效果附加到这张牌上，然后将这张牌洗入你的抽牌堆。 NL 适应后的效果会尽可能以这张牌的目标为目标。");
 
         // 无前缀关键字：同时注册英文名与中文名，键名与模组原版一致（仅新增中文词条）
         BaseMod.addKeyword("轮换", new String[]{"shift", "轮换"},
@@ -163,7 +163,7 @@ public final class ZhsText {
                 "当 生长 达到 2 层时，获得 1 点能量并减少 2 层 生长 。");
 
         BaseMod.addKeyword("雄蜂", new String[]{"drone", "drones", "雄蜂"},
-                "雄蜂 是 0 耗能的攻击牌，会受 效力 加成，具有 虚无 ，打出时 消耗 。");
+                "雄蜂 是 0 耗能的攻击牌，受 效力 加成，并具有 虚无 ，打出时 消耗 。");
 
         BaseMod.addKeyword("狂怒", new String[]{"rage", "狂怒"},
                 "本回合中你每打出一张攻击牌，就获得相应点数的 格挡 。");
@@ -176,5 +176,11 @@ public final class ZhsText {
 
         BaseMod.addKeyword("暗影", new String[]{"shadows", "暗影"},
                 "当 #y暗影 达到阈值时，每层对全体敌人造成 2 点伤害并施加 1 层 #y虚弱 。 NL 首次阈值为 1 。");
+
+        // 让不带模组前缀的中文写法（例如卡牌文本里的“形态”“适应”）也能被识别并弹出提示
+        BaseMod.addKeyword("形态", new String[]{"形态"},
+                "若你已拥有该类型的 基因 ，则触发后面的效果；否则 生成 一个该类型的 基因 。");
+        BaseMod.addKeyword("适应", new String[]{"适应"},
+                "消耗一个已 生成 的 基因 ，在战斗结束前把它的效果附加到这张牌上，然后将这张牌洗入你的抽牌堆。 NL 适应后的效果会尽可能以这张牌的目标为目标。");
     }
 }
