@@ -4,6 +4,7 @@ import Snowpunk.SnowpunkMod;
 import basemod.BaseMod;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch2;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
+import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.localization.PotionStrings;
@@ -31,5 +32,16 @@ public class ZhsStringsPatch {
         BaseMod.loadCustomStringsFile(PowerStrings.class, BASE + "Powerstrings.json");
         BaseMod.loadCustomStringsFile(RelicStrings.class, BASE + "Relicstrings.json");
         BaseMod.loadCustomStringsFile(PotionStrings.class, BASE + "Potionstrings.json");
+
+        // 多次升级卡牌的名称后缀（“Mk”等级）取自父模组 MkPatches / MkMod 的静态缓存，
+        // 这些静态字段可能在补丁文本生效之前就已初始化，这里重新指向补丁文本。
+        try {
+            String[] mkText = CardCrawlGame.languagePack.getCardStrings("Snowpunk:MkMod").EXTENDED_DESCRIPTION;
+            if (mkText != null && mkText.length > 0) {
+                Snowpunk.patches.MkPatches.TEXT = mkText;
+                Snowpunk.cardmods.MkMod.TEXT = mkText;
+            }
+        } catch (Throwable ignored) {
+        }
     }
 }
