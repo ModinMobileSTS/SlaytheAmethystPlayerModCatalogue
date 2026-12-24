@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "The Evolution 简中本地化",
+  "description": "为 The Evolution（EvolutionMod 1.3.3）添加简体中文汉化：覆盖卡牌、遗物、能力、药水、基因（充能球）与角色文本的完整中文 JSON，并重新注册全部 11 个模组关键字（中文名与中文说明，卡牌文本改用 evolutionmod:形态 / evolutionmod:适应 记号以正确显示）。同时把硬编码在 Java 中的英文改为中文：基因悬浮提示前缀与“Orb:”字样、卡牌专用提示（铭印/随机形态/适应）、“Adaptations”提示与适应层数后缀、“最多选择 N 个基因”选牌提示、角色心脏与吸血鬼文本、模组信息面板。中文文本仅在游戏语言为简/繁体中文时启用，其他语言保留模组原文。",
+  "version": "1.0.0",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "EvolutionMod",
+    "workshopId": "2459411513",
+    "versions": [
+      "1.3.3"
+    ]
+  },
+  "jar": "amethyst.ai.patch.evolutionmod.patch-1798130192590-113b14b3.jar"
+}
