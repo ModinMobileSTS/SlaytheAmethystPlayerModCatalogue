@@ -543,6 +543,19 @@ Replay The Spire 自带中文已基本完整，本补丁补齐仍显示英文的
 
 ---
 
+## SteamMerchant
+
+### Steam商人娘化兼容
+
+让 Steam 风格商人在加载娘化模组（Feminize the Spire）时使用其娘化商人立绘、娘化指向手图片，并跟随娘化模组的 R18 开关切换到 nsfw 皮肤。
+
+- **补丁版本**：`0.1.1`
+- **作者**：玄羽
+- **适用版本**：`1.0.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/SteamMerchant/Steam%E5%95%86%E4%BA%BA%E5%A8%98%E5%8C%96%E5%85%BC%E5%AE%B9-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.steammerchant.patch-1798129380553-cad6ab65.jar)
+
+---
+
 ## Stellive
 
 ### 帕斯泰尔中文补丁
