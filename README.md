@@ -211,6 +211,19 @@
 
 ---
 
+## HighlightPath2\.0
+
+### HighlightPath 触屏标记按钮
+
+为 HighlightPath 2\.0 适配触屏操作：在地图界面新增圆形标记按钮，默认位于图例面板左侧、与图例图标列（精英/休息/商人等）垂直居中对齐。点按按钮进入/退出标记模式（中心白点表示已开启），标记模式下点击节点切换路径高亮标记（替代原版鼠标右键），并阻止误触进入节点。支持长按按钮拖动换位置，位置按屏幕比例自动保存。
+
+- **补丁版本**：`0.2.0`
+- **作者**：无聊人
+- **适用版本**：`0.0.6`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/HighlightPath2.0/HighlightPath%20%E8%A7%A6%E5%B1%8F%E6%A0%87%E8%AE%B0%E6%8C%89%E9%92%AE-%E6%97%A0%E8%81%8A%E4%BA%BA/amethyst.ai.patch.highlightpath2.0.patch-1798108633665-0c62a630.jar)
+
+---
+
 ## HighwaymanMod
 
 ### Highwayman 简体中文汉化
