@@ -1109,6 +1109,19 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ---
 
+## falconer
+
+### 驯鹰人中文本地化
+
+为 Falconer（驯鹰人）模组补充简体中文本地化：卡牌、能力、遗物、药水、关键词、角色文本，以及 3 张牌的“无法打出”提示与模组徽章说明。
+
+- **补丁版本**：`1.0.1`
+- **作者**：玄羽
+- **适用版本**：`0.84`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/falconer/%E9%A9%AF%E9%B9%B0%E4%BA%BA%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.falconer.patch-1798131423119-37676177.jar)
+
+---
+
 ## fnh
 
 ### 恐惧与饥饿神明牌加强
