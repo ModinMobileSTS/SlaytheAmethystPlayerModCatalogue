@@ -420,6 +420,19 @@
 
 ---
 
+## RagdollPhysics
+
+### 能量粒子轨道
+
+美化你的能量表现形式与交互。
+
+- **补丁版本**：`2.0.0`
+- **作者**：行者帕
+- **适用版本**：`1.1.7`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/RagdollPhysics/%E8%83%BD%E9%87%8F%E7%B2%92%E5%AD%90%E8%BD%A8%E9%81%93-%E8%A1%8C%E8%80%85%E5%B8%95/amethyst.ai.patch.ragdollphysics.patch-1793725160103-e3db6396.jar)
+
+---
+
 ## RainWorld
 
 ### Spine附件缺失崩溃修复
