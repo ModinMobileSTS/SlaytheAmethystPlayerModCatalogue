@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "决斗者模组卡牌中文化",
-  "description": "为 Duelist Mod 提供简体中文本地化：在语言为简体中文时，用父模组自带的 zhs 文本覆盖卡牌/能力/遗物/药水/宝珠/角色/事件字符串（对数组长度不足的条目做安全跳过），并按 cards_patch.json 与 cards_patch_2..60.json 分批补充卡牌名称与描述译文。本版新增第 22–32 批卡牌译文（僵尸、复仇死者、不知火、兽族、铁兽战线、栗子球、卡通、捕食植物、旋风、战士族、超重、磁石等系列），至此英文卡牌字符串已全部译完。",
-  "version": "0.4.0",
+  "description": "为 Duelist Mod 提供简体中文本地化（卡牌/能力/遗物/药水/宝珠/事件/关键词/小贴士均已覆盖）；修复艾克佐迪亚部件列表片段丢失半角逗号导致战斗开始时 ExodiaPower.updateDescription 抛 StringIndexOutOfBoundsException 崩溃的问题，并为 UI 译文增加结构字符（逗号、NL）保留校验。",
+  "version": "0.6.3",
   "author": {
     "name": "Robin",
     "email": "875185834@qq.com"
