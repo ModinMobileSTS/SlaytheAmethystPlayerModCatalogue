@@ -22,10 +22,17 @@ import orison.core.abstracts.AbstractOrison;
  * Draws a dedicated hint panel next to the hovered / held hand card in combat,
  * listing every attached Orison with its name, full effect text and remaining
  * uses.
+ *
+ * The panel layout (texts and measured heights) is cached and only rebuilt when
+ * the hovered card or its orisons change, or after a short refresh interval, so
+ * the per-frame cost stays negligible on mobile.
  */
 public final class OrisonHintRenderer {
 
     private static final Logger logger = LogManager.getLogger(OrisonHintRenderer.class);
+
+    /** how long a measured layout may be reused before it is rebuilt */
+    private static final long LAYOUT_REFRESH_MS = 250L;
 
     private static boolean ready = false;
     private static ReflectionHacks.RStaticMethod renderTipBox;
@@ -34,6 +41,20 @@ public final class OrisonHintRenderer {
     private static float boxW;
     private static float bodyTextWidth;
     private static float tipDescLineSpacing;
+
+    // cached layout of the currently hovered card
+    private static AbstractCard cachedCard = null;
+    private static int cachedCount = -1;
+    private static long cachedSignature = 0L;
+    private static long cachedAt = 0L;
+    private static String[] cachedTitles = new String[0];
+    private static String[] cachedBodies = new String[0];
+    private static float[] cachedHeights = new float[0];
+    private static float cachedTotalHeight = 0.0f;
+    private static long lastWarnedSignature = -1L;
+
+    // reused scratch list so the render path does not allocate every frame
+    private static final ArrayList<AbstractOrison> scratch = new ArrayList<AbstractOrison>();
 
     private OrisonHintRenderer() {
     }
@@ -90,21 +111,36 @@ public final class OrisonHintRenderer {
         return c;
     }
 
-    public static List<AbstractOrison> getOrisons(AbstractCard card) {
-        List<AbstractOrison> result = new ArrayList<AbstractOrison>();
+    public static boolean hasOrison(AbstractCard card) {
         if (card == null) {
-            return result;
+            return false;
         }
         ArrayList<AbstractCardModifier> mods = CardModifierManager.modifiers(card);
         if (mods == null) {
-            return result;
+            return false;
         }
         for (AbstractCardModifier mod : mods) {
             if (mod instanceof AbstractOrison) {
-                result.add((AbstractOrison) mod);
+                return true;
             }
         }
-        return result;
+        return false;
+    }
+
+    private static void collectOrisons(AbstractCard card, List<AbstractOrison> out) {
+        out.clear();
+        if (card == null) {
+            return;
+        }
+        ArrayList<AbstractCardModifier> mods = CardModifierManager.modifiers(card);
+        if (mods == null) {
+            return;
+        }
+        for (AbstractCardModifier mod : mods) {
+            if (mod instanceof AbstractOrison) {
+                out.add((AbstractOrison) mod);
+            }
+        }
     }
 
     /**
@@ -118,7 +154,80 @@ public final class OrisonHintRenderer {
         if (card != getHoveredHandCard()) {
             return false;
         }
-        return !getOrisons(card).isEmpty();
+        return hasOrison(card);
+    }
+
+    private static long signature(List<AbstractOrison> orisons) {
+        long sig = 1125899906842597L;
+        for (int i = 0; i < orisons.size(); i++) {
+            String title = null;
+            try {
+                title = orisons.get(i).getTitle();
+            } catch (Throwable ignored) {
+                // treated as a failed entry below
+            }
+            sig = 31L * sig + (title == null ? 0 : title.hashCode());
+        }
+        return sig;
+    }
+
+    private static void updateLayout(AbstractCard card, List<AbstractOrison> orisons) {
+        int count = orisons.size();
+        long sig = signature(orisons);
+        long now = System.currentTimeMillis();
+        if (card == cachedCard && count == cachedCount && sig == cachedSignature
+                && now - cachedAt < LAYOUT_REFRESH_MS) {
+            return;
+        }
+        cachedCard = card;
+        cachedCount = count;
+        cachedSignature = sig;
+        cachedAt = now;
+        if (cachedTitles.length != count) {
+            cachedTitles = new String[count];
+            cachedBodies = new String[count];
+            cachedHeights = new float[count];
+        }
+        float total = 0.0f;
+        boolean failed = false;
+        for (int i = 0; i < count; i++) {
+            String title = null;
+            String body = null;
+            float h = 0.0f;
+            try {
+                AbstractOrison orison = orisons.get(i);
+                title = orison.getTitle();
+                if (title == null) {
+                    title = "";
+                }
+                body = orison.getTotalDescription();
+                if (body == null) {
+                    body = "";
+                }
+                h = -FontHelper.getSmartHeight(FontHelper.tipHeaderFont, title, bodyTextWidth,
+                        tipDescLineSpacing)
+                        - FontHelper.getSmartHeight(FontHelper.tipBodyFont, body, bodyTextWidth,
+                                tipDescLineSpacing)
+                        - 7.0f * Settings.scale;
+            } catch (Throwable t) {
+                // one broken orison must not hide the others
+                failed = true;
+                title = null;
+                body = null;
+                h = 0.0f;
+            }
+            cachedTitles[i] = title;
+            cachedBodies[i] = body;
+            cachedHeights[i] = h;
+            if (title != null) {
+                total += h + boxEdgeH * 3.15f;
+            }
+        }
+        cachedTotalHeight = total;
+        if (failed && lastWarnedSignature != sig) {
+            lastWarnedSignature = sig;
+            logger.warn("[OrisonHint] skipped an orison whose hint text could not be built");
+        }
     }
 
     public static void render(SpriteBatch sb) {
@@ -129,8 +238,7 @@ public final class OrisonHintRenderer {
         if (card == null) {
             return;
         }
-        List<AbstractOrison> orisons = getOrisons(card);
-        if (orisons.isEmpty()) {
+        if (!hasOrison(card)) {
             return;
         }
         if (!ready) {
@@ -140,30 +248,13 @@ public final class OrisonHintRenderer {
             return;
         }
         try {
-            int count = orisons.size();
-            String[] titles = new String[count];
-            String[] bodies = new String[count];
-            float[] heights = new float[count];
-            float totalHeight = 0.0f;
-            for (int i = 0; i < count; i++) {
-                AbstractOrison orison = orisons.get(i);
-                String title = orison.getTitle();
-                String body = orison.getTotalDescription();
-                if (title == null) {
-                    title = "";
-                }
-                if (body == null) {
-                    body = "";
-                }
-                titles[i] = title;
-                bodies[i] = body;
-                float h = -FontHelper.getSmartHeight(FontHelper.tipHeaderFont, TipHelper.capitalize(title),
-                        bodyTextWidth, tipDescLineSpacing)
-                        - FontHelper.getSmartHeight(FontHelper.tipBodyFont, body, bodyTextWidth,
-                                tipDescLineSpacing)
-                        - 7.0f * Settings.scale;
-                heights[i] = h;
-                totalHeight += h + boxEdgeH * 3.15f;
+            collectOrisons(card, scratch);
+            if (scratch.isEmpty()) {
+                return;
+            }
+            updateLayout(card, scratch);
+            if (cachedCount <= 0 || cachedTotalHeight <= 0.0f) {
+                return;
             }
 
             // anchor the panel to the left of the card, falling back to the right side
@@ -175,8 +266,8 @@ public final class OrisonHintRenderer {
             float y = card.current_y + AbstractCard.IMG_HEIGHT / 2.0f - boxEdgeH;
 
             float minY = 40.0f * Settings.scale;
-            if (y - totalHeight < minY) {
-                y = minY + totalHeight;
+            if (y - cachedTotalHeight < minY) {
+                y = minY + cachedTotalHeight;
             }
             float maxY = Settings.HEIGHT - 60.0f * Settings.scale;
             if (y > maxY) {
@@ -190,10 +281,14 @@ public final class OrisonHintRenderer {
             }
 
             sb.setColor(Color.WHITE);
-            for (int i = 0; i < count; i++) {
-                ReflectionHacks.setPrivateStatic(TipHelper.class, "textHeight", Float.valueOf(heights[i]));
-                renderTipBox.invoke(new Object[] { Float.valueOf(x), Float.valueOf(y), sb, titles[i], bodies[i] });
-                y -= heights[i] + boxEdgeH * 3.15f;
+            for (int i = 0; i < cachedCount; i++) {
+                if (cachedTitles[i] == null) {
+                    continue;
+                }
+                ReflectionHacks.setPrivateStatic(TipHelper.class, "textHeight", Float.valueOf(cachedHeights[i]));
+                renderTipBox.invoke(new Object[] { Float.valueOf(x), Float.valueOf(y), sb, cachedTitles[i],
+                        cachedBodies[i] });
+                y -= cachedHeights[i] + boxEdgeH * 3.15f;
             }
             sb.setColor(Color.WHITE);
         } catch (Throwable t) {
