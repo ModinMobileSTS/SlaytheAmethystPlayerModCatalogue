@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "能量粒子轨道",
+  "description": "美化你的能量表现形式与交互。",
+  "version": "2.0.0",
+  "author": {
+    "name": "行者帕",
+    "email": "2160824923@qq.com"
+  },
+  "target": {
+    "modId": "RagdollPhysics",
+    "workshopId": "3572679057",
+    "versions": [
+      "1.1.7"
+    ]
+  },
+  "jar": "amethyst.ai.patch.ragdollphysics.patch-1793725160103-e3db6396.jar"
+}
