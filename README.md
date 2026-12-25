@@ -1273,6 +1273,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ## kaguya\_silent
 
+### Kaguya R18差分开关
+
+修复原mod在loadConfig中强制把nsfw写成false且不读取配置的问题：在loadConfig后从独立配置kaguya\_silent\_r18恢复nsfw（默认开启），并在mod设置面板新增「R18差分」开关，切换后立即持久化并刷新选人动画与营火场景注册/贴图。
+
+- **补丁版本**：`0.1.0`
+- **作者**：fleur
+- **适用版本**：`0.62.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/kaguya_silent/Kaguya%20R18%E5%B7%AE%E5%88%86%E5%BC%80%E5%85%B3-fleur/amethyst.ai.patch.kaguya_silent.patch-1798167746969-3555cf58.jar)
+
 ### 开启R18差分开关
 
 原 mod 的 loadConfig\(\) 把 nsfw 强制写成 false，配置文件里的值从不读取，设置面板也没有 R18 开关，导致 R18 差分（选项界面动画、战斗/商店/营火立绘、营火场景）永远无法启用。补丁在 loadConfig 之后按独立配置恢复 nsfw（默认开启），并在 mod 设置面板新增「R18 差分」开关，切换后立即持久化并刷新选人动画与营火场景。
