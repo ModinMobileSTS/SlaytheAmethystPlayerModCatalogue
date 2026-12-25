@@ -46,7 +46,7 @@ public class SuppressOrisonTooltipPatch {
             if (tip == null) {
                 continue;
             }
-            if (!removed && ownTitle.equals(tip.title)) {
+            if (ownTitle.equals(tip.title)) {
                 removed = true;
                 continue;
             }
