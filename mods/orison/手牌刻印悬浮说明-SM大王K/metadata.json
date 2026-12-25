@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "手牌刻印悬浮说明",
+  "description": "手牌刻印悬浮说明（Orison Quicklook）\n为 Orison 刻印模组补充的纯显示向补丁：不用打开牌组查看卡牌，战斗中就能读到刻印效果。\n\n功能\n- 战斗中悬停（触屏为点按/按住）手牌，卡牌旁出现刻印说明面板（名称 + 完整效果 + 剩余次数）\n- 数值取自当前实例，配合「四月礼赞」翻倍、自定义配置数值均正确显示\n- 一张牌有多个刻印时逐条堆叠显示\n- 左侧空间不足时自动改到右侧，并自动避免超出屏幕\n\n不变的部分\n- 牌组、单卡大图、选牌、卡牌奖励界面仍使用原版提示\n- 不修改刻印数值、掉落、事件等任何玩法逻辑\n\n依赖：Orison（刻印模组）、BaseMod、StSLib",
+  "version": "1.0.3",
+  "author": {
+    "name": "SM大王K",
+    "email": "wjc755496480@qq.comw"
+  },
+  "target": {
+    "modId": "orison",
+    "workshopId": "3550528092",
+    "versions": [
+      "3.4.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.orison.patch-1798172216017-ee8f661d.jar"
+}
