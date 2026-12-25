@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Kaguya R18差分开关",
+  "description": "修复原mod在loadConfig中强制把nsfw写成false且不读取配置的问题：在loadConfig后从独立配置kaguya_silent_r18恢复nsfw（默认开启），并在mod设置面板新增「R18差分」开关，切换后立即持久化并刷新选人动画与营火场景注册/贴图。",
+  "version": "0.1.0",
+  "author": {
+    "name": "fleur",
+    "email": "1186331864@qq.com"
+  },
+  "target": {
+    "modId": "kaguya_silent",
+    "workshopId": "3850553788",
+    "versions": [
+      "0.62.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.kaguya_silent.patch-1798167746969-3555cf58.jar"
+}
