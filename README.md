@@ -1488,30 +1488,36 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 功能
 
-\- 战斗中悬停（触屏为点按/按住）手牌，卡牌旁出现刻印说明面板（名称 \+ 完整效果 \+ 剩余次数）
+\- 战斗中悬停（触屏为点按/按住）手牌，卡牌旁出现刻印说明面板（名称 \+ 图标 \+ 完整效果 \+ 剩余次数）
 
 \- 数值取自当前实例，配合「四月礼赞」翻倍、自定义配置数值均正确显示
 
-\- 一张牌有多个刻印时逐条堆叠显示
+\- 一张牌有多个刻印时逐条堆叠；某条刻印数据异常只跳过该条，不影响其余显示
 
-\- 左侧空间不足时自动改到右侧，并自动避免超出屏幕
+\- 左侧空间不足时自动改到右侧，并自动避开屏幕边缘，不会压住右侧的原版关键词提示
 
 
 
 不变的部分
 
-\- 牌组、单卡大图、选牌、卡牌奖励界面仍使用原版提示
+\- 牌组、单卡大图、选牌、卡牌奖励界面仍使用原版提示；其他模组为该牌添加的提示照常显示
 
 \- 不修改刻印数值、掉落、事件等任何玩法逻辑
 
 
 
+其他
+
+\- 面板布局有缓存，仅在悬停卡牌或刻印变化时重新计算，对帧率几乎无影响
+
+
+
 依赖：Orison（刻印模组）、BaseMod、StSLib
 
-- **补丁版本**：`1.0.3`
-- **作者**：SM大王K
+- **补丁版本**：`1.1.2`
+- **作者**：KSM大王
 - **适用版本**：`3.4.0`
-- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/orison/%E6%89%8B%E7%89%8C%E5%88%BB%E5%8D%B0%E6%82%AC%E6%B5%AE%E8%AF%B4%E6%98%8E-SM%E5%A4%A7%E7%8E%8BK/amethyst.ai.patch.orison.patch-1798172216017-ee8f661d.jar)
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/orison/%E6%89%8B%E7%89%8C%E5%88%BB%E5%8D%B0%E6%82%AC%E6%B5%AE%E8%AF%B4%E6%98%8E-KSM%E5%A4%A7%E7%8E%8B/amethyst.ai.patch.orison.patch-1798172216017-ee8f661d.jar)
 
 ---
 
