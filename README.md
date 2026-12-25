@@ -1525,11 +1525,11 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 
 
-依赖：Orison（刻印模组）、BaseMod、StSLib
+依赖：Orison（刻印模组，已适配 4\.0\.0）、BaseMod、StSLib
 
-- **补丁版本**：`1.1.2`
+- **补丁版本**：`1.2.1`
 - **作者**：KSM大王
-- **适用版本**：`3.4.0`
+- **适用版本**：`4.0.0`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/orison/%E6%89%8B%E7%89%8C%E5%88%BB%E5%8D%B0%E6%82%AC%E6%B5%AE%E8%AF%B4%E6%98%8E-KSM%E5%A4%A7%E7%8E%8B/amethyst.ai.patch.orison.patch-1798172216017-ee8f661d.jar)
 
 ---
