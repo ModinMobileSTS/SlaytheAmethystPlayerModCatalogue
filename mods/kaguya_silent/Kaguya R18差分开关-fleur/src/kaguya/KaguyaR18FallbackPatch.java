@@ -20,6 +20,14 @@ public final class KaguyaR18FallbackPatch {
     private KaguyaR18FallbackPatch() {
     }
 
+    @SpirePatch2(clz = KaguyaSelect.class, method = "root", paramtypez = {})
+    public static class AssetRoot {
+        @SpirePostfixPatch
+        public static java.nio.file.Path postfix(java.nio.file.Path __result) {
+            return KaguyaAssetRoot.resolve(__result);
+        }
+    }
+
     @SpirePatch2(clz = KaguyaSelect.class, method = "selectVariant", paramtypez = {})
     public static class SelectVariant {
         @SpirePostfixPatch

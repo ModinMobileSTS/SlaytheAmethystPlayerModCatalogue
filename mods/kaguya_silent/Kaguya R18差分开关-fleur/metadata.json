@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "Kaguya R18差分开关",
-  "description": "修复原mod在loadConfig中强制把nsfw写成false且不读取配置的问题：在loadConfig后从独立配置kaguya_silent_r18恢复nsfw（默认开启），并在mod设置面板新增「R18差分」开关，切换后立即持久化并刷新选人动画与营火场景。新增：当安装的素材包缺少R18目录或缺少R18+猫耳组合目录时，选人动画、战斗/商店/营火立绘与营火场景自动回退到最接近的可用差分，避免皮肤不显示。",
-  "version": "0.2.0",
+  "description": "修复原mod在loadConfig中强制把nsfw写成false且不读取配置的问题：在loadConfig后从独立配置kaguya_silent_r18恢复nsfw（默认开启），并在mod设置面板新增「R18差分」开关，切换后立即持久化并刷新选人动画与营火场景。新增：素材根目录解析失败时（如Android上类的CodeSource为空导致退回不存在的相对路径 mods/KaguyaSilent_assets）从类资源URL定位父mod的jar旁的KaguyaSilent_assets；缺失R18目录或R18+猫耳组合目录时，选人动画、战斗/商店/营火立绘与营火场景自动回退到最接近的可用差分。",
+  "version": "0.3.0",
   "author": {
     "name": "fleur",
     "email": "1186331864@qq.com"
