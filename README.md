@@ -1113,9 +1113,9 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 
 ### 决斗者模组卡牌中文化
 
-为 Duelist Mod 提供简体中文本地化：在语言为简体中文时，用父模组自带的 zhs 文本覆盖卡牌/能力/遗物/药水/宝珠/角色/事件字符串（对数组长度不足的条目做安全跳过），并按 cards\_patch\.json 与 cards\_patch\_2\.\.60\.json 分批补充卡牌名称与描述译文。本版新增第 22–32 批卡牌译文（僵尸、复仇死者、不知火、兽族、铁兽战线、栗子球、卡通、捕食植物、旋风、战士族、超重、磁石等系列），至此英文卡牌字符串已全部译完。
+为 Duelist Mod 提供简体中文本地化（卡牌/能力/遗物/药水/宝珠/事件/关键词/小贴士均已覆盖）；修复艾克佐迪亚部件列表片段丢失半角逗号导致战斗开始时 ExodiaPower\.updateDescription 抛 StringIndexOutOfBoundsException 崩溃的问题，并为 UI 译文增加结构字符（逗号、NL）保留校验。
 
-- **补丁版本**：`0.4.0`
+- **补丁版本**：`0.6.3`
 - **作者**：Robin
 - **适用版本**：`4.2.0`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/duelistmod/%E5%86%B3%E6%96%97%E8%80%85%E6%A8%A1%E7%BB%84%E5%8D%A1%E7%89%8C%E4%B8%AD%E6%96%87%E5%8C%96-Robin/amethyst.ai.patch.duelistmod.patch-1798200210338-6597a523.jar)
