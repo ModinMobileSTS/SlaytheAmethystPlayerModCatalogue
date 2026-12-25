@@ -24,8 +24,11 @@ public final class KaguyaR18Resolver {
     private KaguyaR18Resolver() {
     }
 
-    private static List<String> candidates(String prefix, String suffix, boolean nsfw, boolean neko, String r18Prefix) {
+    private static List<String> candidates(String preferred, String prefix, String suffix, boolean nsfw, boolean neko, String r18Prefix) {
         List<String> list = new ArrayList<>();
+        if (preferred != null) {
+            list.add(preferred);
+        }
         if (nsfw && neko) {
             list.add(r18Prefix + suffix);
             list.add(prefix + suffix);
@@ -55,7 +58,7 @@ public final class KaguyaR18Resolver {
         boolean nsfw = preferred.startsWith("select_nsfw");
         boolean neko = preferred.endsWith("_neko");
         String result = preferred;
-        for (String variant : candidates("select", "_neko", nsfw, neko, "select_nsfw")) {
+        for (String variant : candidates(preferred, "select", "_neko", nsfw, neko, "select_nsfw")) {
             if (Files.isRegularFile(KaguyaSelect.root().resolve(variant).resolve("select.properties"))) {
                 result = variant;
                 break;
@@ -78,7 +81,7 @@ public final class KaguyaR18Resolver {
         boolean neko = preferred.endsWith("neko");
         String result = preferred;
         Path base = KaguyaSelect.root().resolve("characters").resolve("theSilent");
-        for (String variant : candidates("idle", "_neko", nsfw, neko, "idle_r18")) {
+        for (String variant : candidates(preferred, "idle", "_neko", nsfw, neko, "idle_r18")) {
             if (Files.isRegularFile(base.resolve(variant).resolve("skeleton.atlas"))) {
                 result = variant;
                 break;
@@ -100,7 +103,7 @@ public final class KaguyaR18Resolver {
         boolean nsfw = preferred.startsWith("merchant_r18");
         boolean neko = preferred.endsWith("_neko");
         String result = preferred;
-        for (String variant : candidates("merchant", "_neko", nsfw, neko, "merchant_r18")) {
+        for (String variant : candidates(preferred, "merchant", "_neko", nsfw, neko, "merchant_r18")) {
             if (Files.isRegularFile(KaguyaSelect.root().resolve(variant).resolve("skeleton.atlas"))) {
                 result = variant;
                 break;
@@ -141,6 +144,28 @@ public final class KaguyaR18Resolver {
         }
         CACHE.put(key, result);
         return result;
+    }
+
+    /**
+     * True when the installed asset pack ships any R18 artwork folder.
+     */
+    static boolean hasR18Assets() {
+        String[] folders = {
+            "select_nsfw",
+            "select_nsfw_neko",
+            "characters/theSilent/idle_r18",
+            "characters/theSilent/idle_r18neko",
+            "merchant_r18",
+            "merchant_r18_neko",
+            "rest_r18",
+            "scenes_r18"
+        };
+        for (String folder : folders) {
+            if (Files.isDirectory(KaguyaSelect.root().resolve(folder))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean hasScenes(String folder) {

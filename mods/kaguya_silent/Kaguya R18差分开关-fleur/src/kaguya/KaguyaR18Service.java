@@ -36,6 +36,16 @@ public final class KaguyaR18Service {
         } catch (Throwable throwable) {
             System.err.println("[Kaguya] Cannot reload campfire scene textures: " + throwable);
         }
-        System.out.println("[Kaguya] R18 switch changed: nsfw=" + enabled);
+        boolean available = false;
+        try {
+            available = KaguyaR18Resolver.hasR18Assets();
+        } catch (Throwable ignored) {
+        }
+        if (enabled && !available) {
+            System.out.println("[Kaguya] R18 switch changed: nsfw=true (R18 assets not installed; normal/neko variants stay active)");
+        } else {
+            System.out.println("[Kaguya] R18 switch changed: nsfw=" + enabled);
+        }
+        KaguyaR18Patch.refreshHint();
     }
 }
