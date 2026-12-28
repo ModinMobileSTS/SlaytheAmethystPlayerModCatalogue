@@ -943,6 +943,15 @@ Bloodstains 新增的「血迹」卡牌（致敬《黑暗之魂》系列）此�
 - **适用版本**：`5.2.3`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/bundle_of_food/Bundle%20Of%20Food%20%E9%81%97%E7%89%A9%E6%97%A0%E6%B3%95%E9%80%89%E4%B8%AD%E4%BF%AE%E5%A4%8D-lution/amethyst.ai.patch.bundle_of_food.patch-1794974802216-7c02b268.jar)
 
+### 掐表限时时长放宽
+
+bundlecore 的「掐表」状态会在玩家回合开始若干秒后强制结束回合（冠军 boss 的限时阶段等技能会施加）。补丁把该秒数上限放大为原来的 100 倍：在掐表状态每帧结算前，把它内部的时限字段重设为状态层数的 100 倍，使回合不再按几十秒被强制结束。状态图标的层数显示及其它状态均不受影响。
+
+- **补丁版本**：`1.0.0`
+- **作者**：lution
+- **适用版本**：`5.2.3`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/bundle_of_food/%E6%8E%90%E8%A1%A8%E9%99%90%E6%97%B6%E6%97%B6%E9%95%BF%E6%94%BE%E5%AE%BD-lution/amethyst.ai.patch.bundle_of_food.patch-1796278051484-ab934bd1.jar)
+
 ---
 
 ## bundle\_of\_potions
