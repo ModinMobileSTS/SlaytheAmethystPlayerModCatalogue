@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "掐表限时时长放宽",
+  "description": "bundlecore 的「掐表」状态会在玩家回合开始若干秒后强制结束回合（冠军 boss 的限时阶段等技能会施加）。补丁把该秒数上限放大为原来的 100 倍：在掐表状态每帧结算前，把它内部的时限字段重设为状态层数的 100 倍，使回合不再按几十秒被强制结束。状态图标的层数显示及其它状态均不受影响。",
+  "version": "1.0.0",
+  "author": {
+    "name": "lution",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "bundle_of_food",
+    "workshopId": "2883637756",
+    "versions": [
+      "5.2.3"
+    ]
+  },
+  "jar": "amethyst.ai.patch.bundle_of_food.patch-1796278051484-ab934bd1.jar"
+}
