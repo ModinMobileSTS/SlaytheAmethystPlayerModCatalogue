@@ -42,6 +42,19 @@
 
 ---
 
+## Azoth
+
+### Azoth 圣物模组汉化
+
+为 Azoth&\#x27;s Reliquariam 提供简体中文本地化，并按实际代码校正/补全遗物描述：新增 zhs 遗物、能力与关键词文本，在中文环境下覆盖模组自带英文文本；修正雪花球伤害倍率、赤牛\+与虚空核心的替换来源、挑战者手套精英房几率、钥匙串几率、黄金牙触发时机、商人单片眼镜奖励等描述，补全合成来源与关键数值；同时汉化遗物统计、模组徽章与设置面板标签、战斗台词中的硬编码英文。
+
+- **补丁版本**：`0.2.0`
+- **作者**：玄羽
+- **适用版本**：`0.4.2`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/Azoth/Azoth%20%E5%9C%A3%E7%89%A9%E6%A8%A1%E7%BB%84%E6%B1%89%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.azoth.patch-1798552955624-6b2bc13d.jar)
+
+---
+
 ## BetterBash
 
 ### 痛击完美升级
