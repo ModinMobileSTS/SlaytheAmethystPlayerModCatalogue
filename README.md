@@ -215,9 +215,9 @@
 
 ### Hallownest守望者骑士复活修复
 
-修复二章精英「守望者骑士」的增员复活卡死：原实现靠 getMove 里 lastMove\(4\) 的招式历史判断回到复活招式，且掷完招式后自己从不调用 createIntent\(\)，一旦「死亡→增员复活」这一步没接上，骑士会停在 nextMove=4 的空过分支，以半死状态（999 血、血条隐藏、不可选中）永远待机，而房间的 cannotLose 只在 Revive\(\) 把复活次数减到 0 时才清除，战斗因此无法结算。补丁改为按 halfDead 状态直接设置复活招式并立刻 createIntent\(\) 同步 nextMove；另加兜底：房间 cannotLose 仍为 true 但场上已无存活或待复活的守望者骑士时，清掉 cannotLose 让战斗正常结束。
+修复二章精英「守望者骑士」增员复活卡死。原实现 FakeDead 后把 nextMove 设为 4，要等 RollMoveAction→getMove 按 lastMove\(4\) 历史选到复活招式、再由 createIntent\(\) 刷新 nextMove 才能复活；这条链一旦没接上，骑士就停在 nextMove=4 的空过分支，以半死状态（999血、血条隐藏、不可选中）一直待机，而房间 cannotLose 只在 Revive\(\) 把 Revive\_COUNTER 减到 0 时才清除，战斗于是无法结算。1\.1\.0 改为：takeTurn\(\) 前缀在半死时直接把 nextMove 设为 3 走原版复活分支（不再依赖招式与意图）；getMove\(\) 前缀在半死时直接选复活招式并立即 createIntent\(\)，非半死时清掉招式历史里遗留的 4 以免重复复活；每帧看门狗：半死后整整一个玩家回合仍是 halfDead（说明它没轮到出手）就反射调用 Revive\(\) 强制复活；以及 cannotLose 兜底：场上已无存活或半死待复活的骑士时清掉 cannotLose。附带把骑士状态变化写入工作区 watcherknight\-diag\.log 便于复查。
 
-- **补丁版本**：`1.0.0`
+- **补丁版本**：`1.1.0`
 - **作者**：lution
 - **适用版本**：`1.0.2`
 - **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/Hallownest/Hallownest%E5%AE%88%E6%9C%9B%E8%80%85%E9%AA%91%E5%A3%AB%E5%A4%8D%E6%B4%BB%E4%BF%AE%E5%A4%8D-lution/amethyst.ai.patch.hallownest.patch-1798553607346-3a0d6918.jar)
