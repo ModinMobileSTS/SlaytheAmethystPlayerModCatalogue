@@ -1838,6 +1838,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## toomanyorbs
+
+### 太多充能球 中文本地化
+
+为 Too many orbs（toomanyorbs）补全简体中文本地化：新增 9 个 zhs 文本资源（20 张卡牌、10 种充能球、7 个能力、2 件遗物 \+ 11 个模组关键字，以及角色/事件/药水/界面模板文本），并重定向模组自身的 localizationPath 使中文环境下加载这些文本与中文关键字；另把 Cloud 充能球描述里硬编码的英文 &quot;None&quot; 在中文下显示为 &quot;无&quot;。
+
+- **补丁版本**：`1.0.1`
+- **作者**：玄羽
+- **适用版本**：`0.0.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/toomanyorbs/%E5%A4%AA%E5%A4%9A%E5%85%85%E8%83%BD%E7%90%83%20%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.toomanyorbs.patch-1798558052563-aaae1da2.jar)
+
+---
+
 ## umapyoi
 
 ### The Uma 中文本地化
