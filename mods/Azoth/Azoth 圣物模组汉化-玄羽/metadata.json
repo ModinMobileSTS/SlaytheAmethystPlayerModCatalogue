@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Azoth 圣物模组汉化",
+  "description": "为 Azoth's Reliquariam 提供简体中文本地化，并按实际代码校正/补全遗物描述：新增 zhs 遗物、能力与关键词文本，在中文环境下覆盖模组自带英文文本；修正雪花球伤害倍率、赤牛+与虚空核心的替换来源、挑战者手套精英房几率、钥匙串几率、黄金牙触发时机、商人单片眼镜奖励等描述，补全合成来源与关键数值；同时汉化遗物统计、模组徽章与设置面板标签、战斗台词中的硬编码英文。",
+  "version": "0.2.0",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "Azoth",
+    "workshopId": "2561386611",
+    "versions": [
+      "0.4.2"
+    ]
+  },
+  "jar": "amethyst.ai.patch.azoth.patch-1798552955624-6b2bc13d.jar"
+}
