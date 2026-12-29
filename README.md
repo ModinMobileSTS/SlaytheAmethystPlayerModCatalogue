@@ -311,6 +311,19 @@
 
 ---
 
+## MoreClassRelics
+
+### More Class Relics 中文本地化
+
+为 More Class Relics 补充简体中文本地化：16 件遗物的名称/描述/风味文本、2 个能力（专注流失、复仇）文本与「复仇」关键词说明；简中环境下还汉化模组配置菜单的 5 个开关/提示标签、模组徽章简介，以及 BaseMod「这是什么模组」在遗物/能力提示顶部显示的模组名（显示为「更多职业遗物」，仅对 MoreClassRelics 包下的类生效）。实现方式为在 receiveEditStrings / receiveEditKeywords 后追加加载汉化 JSON（含异常保护）、注册不带前缀的「复仇」关键词，并翻译 ModLabel、registerModBadge 与 WhatMod\.findModName 中的英文文本。
+
+- **补丁版本**：`1.1.1`
+- **作者**：玄羽
+- **适用版本**：`0.1.2`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/MoreClassRelics/More%20Class%20Relics%20%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.moreclassrelics.patch-1798556716737-0b0aad11.jar)
+
+---
+
 ## Muelsyse\_FimmlpS
 
 ### 溯源钥匙开局自动获取
