@@ -897,6 +897,19 @@ Ascension Reborn（进阶重制）简体中文汉化：补齐模组中仍为英�
 
 ---
 
+## blackshop
+
+### 黑店战斗选择界面卡死修复
+
+修复黑店模组商人战斗（第20次点击买不起的商品触发）中使用攻击/技能/能力/无色药水、他山之石/发现等选牌界面，以及指定丢弃/指定消耗等手牌选择界面时游戏卡死的问题。根因：ShopkeeperFight\.start\(\) 将 AbstractDungeon\.previousScreen 设为非 null 的 CurrentScreen\.NONE，导致原版关闭界面流程不再复位 isScreenUp，战斗中的动作队列与玩家输入被永久跳过。补丁在 start\(\) 成功后把该哨兵值归一化为 null。
+
+- **补丁版本**：`1.0.0`
+- **作者**：yuyefengyang
+- **适用版本**：`1.2.5`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/blackshop/%E9%BB%91%E5%BA%97%E6%88%98%E6%96%97%E9%80%89%E6%8B%A9%E7%95%8C%E9%9D%A2%E5%8D%A1%E6%AD%BB%E4%BF%AE%E5%A4%8D-yuyefengyang/amethyst.ai.patch.blackshop.patch-1798612005228-b31b42f2.jar)
+
+---
+
 ## bloodstains
 
 ### Bloodstains 血迹卡汉化
