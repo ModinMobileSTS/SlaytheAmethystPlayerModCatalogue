@@ -578,6 +578,19 @@ Replay The Spire 自带中文已基本完整，本补丁补齐仍显示英文的
 
 ---
 
+## SomnambulantMod
+
+### 梦游者模组中文本地化
+
+为 The Somnambulant（梦游者）模组补全简体中文本地化：卡牌/能力/遗物/药水文本、关键字（思维屏障/飞行/幻影）、角色名与选人文本、结局与吸血鬼事件文本、卡牌选择界面英文提示、模组设置面板与徽章文本；同时修复加载补丁后父模组类扫描因 CodeSource 缺失导致的启动崩溃。
+
+- **补丁版本**：`0.2.1`
+- **作者**：玄羽
+- **适用版本**：`1.11`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/SomnambulantMod/%E6%A2%A6%E6%B8%B8%E8%80%85%E6%A8%A1%E7%BB%84%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.somnambulantmod.patch-1798642136155-b845ce1b.jar)
+
+---
+
 ## SpearAndShield
 
 ### 商店服务卡与确认键排版优化
