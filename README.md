@@ -1689,6 +1689,19 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ---
 
+## shadowversemod
+
+### Shadowverse 简体中文本地化
+
+Shadowverse Mod 仅提供英文/日文文本，中文环境下全部回退为英文。本补丁内嵌完整简体中文文本（440 张卡牌、77 条能力、5 件遗物、角色与界面文本、14 条关键词），在 BaseMod 字符串/关键词订阅阶段覆盖加载，并把三处硬编码的英文选牌提示改为中文（配合原版「选择一张牌来」前缀）；日语环境保持原样。
+
+- **补丁版本**：`0.1.2`
+- **作者**：玄羽
+- **适用版本**：`0.9.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/shadowversemod/Shadowverse%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.shadowversemod.patch-1798634401420-bf6b8d30.jar)
+
+---
+
 ## simplemap
 
 ### Simple Map 崩坠地图适配
