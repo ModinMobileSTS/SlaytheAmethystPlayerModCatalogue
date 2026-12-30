@@ -936,6 +936,19 @@ Ascension Reborn（进阶重制）简体中文汉化：补齐模组中仍为英�
 
 ---
 
+## blademaster
+
+### 刃舞者中文本地化
+
+为 The Bladedancer: Reforged（blademaster）补充简体中文本地化：新增 zhs 的卡牌/能力/遗物/药水/角色/界面/关键词文本并注册中文关键词，同时在中文语言下修正模组硬编码英文（终结技需求提示、引导词条拼接、姿态名称、模组徽章）。
+
+- **补丁版本**：`1.0.0`
+- **作者**：玄羽
+- **适用版本**：`1.0.14`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/blademaster/%E5%88%83%E8%88%9E%E8%80%85%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.blademaster.patch-1798646088698-2b6148aa.jar)
+
+---
+
 ## bloodstains
 
 ### Bloodstains 血迹卡汉化
