@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Shadowverse 简体中文本地化",
+  "description": "Shadowverse Mod 仅提供英文/日文文本，中文环境下全部回退为英文。本补丁内嵌完整简体中文文本（440 张卡牌、77 条能力、5 件遗物、角色与界面文本、14 条关键词），在 BaseMod 字符串/关键词订阅阶段覆盖加载，并把三处硬编码的英文选牌提示改为中文（配合原版「选择一张牌来」前缀）；日语环境保持原样。",
+  "version": "0.1.2",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "shadowversemod",
+    "workshopId": "2760563230",
+    "versions": [
+      "0.9.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.shadowversemod.patch-1798634401420-bf6b8d30.jar"
+}
