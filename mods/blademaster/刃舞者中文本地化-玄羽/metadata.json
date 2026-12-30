@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "刃舞者中文本地化",
+  "description": "为 The Bladedancer: Reforged（blademaster）补充简体中文本地化：新增 zhs 的卡牌/能力/遗物/药水/角色/界面/关键词文本并注册中文关键词，同时在中文语言下修正模组硬编码英文（终结技需求提示、引导词条拼接、姿态名称、模组徽章）。",
+  "version": "1.0.0",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "blademaster",
+    "workshopId": "2958473160",
+    "versions": [
+      "1.0.14"
+    ]
+  },
+  "jar": "amethyst.ai.patch.blademaster.patch-1798646088698-2b6148aa.jar"
+}
