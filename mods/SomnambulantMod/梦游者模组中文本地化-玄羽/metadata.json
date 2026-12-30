@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "梦游者模组中文本地化",
+  "description": "为 The Somnambulant（梦游者）模组补全简体中文本地化：卡牌/能力/遗物/药水文本、关键字（思维屏障/飞行/幻影）、角色名与选人文本、结局与吸血鬼事件文本、卡牌选择界面英文提示、模组设置面板与徽章文本；同时修复加载补丁后父模组类扫描因 CodeSource 缺失导致的启动崩溃。",
+  "version": "0.2.1",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "SomnambulantMod",
+    "workshopId": "1702374410",
+    "versions": [
+      "1.11"
+    ]
+  },
+  "jar": "amethyst.ai.patch.somnambulantmod.patch-1798642136155-b845ce1b.jar"
+}
