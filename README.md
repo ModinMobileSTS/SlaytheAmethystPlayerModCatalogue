@@ -285,6 +285,19 @@
 
 ---
 
+## IroncladBoosterPackMod
+
+### 铁甲战士扩展包 简体中文本地化
+
+为 The Ironclad Booster Pack 补充简体中文（zhs）本地化资源：在 ironcladboosterpackmod/localization/zhs/ 下提供 8 个字符串 JSON（卡牌、能力、遗物、事件、角色、充能球、药水、UI）与关键词 JSON，覆盖 10 张卡牌与 6 个能力的名称与描述。术语对照游戏内置简中词典（格挡/易伤/消耗/力量/敏捷/晕眩/不能被打出）。父模组会按当前游戏语言自动加载该目录，无需字节码补丁。
+
+- **补丁版本**：`0.1.1`
+- **作者**：玄羽
+- **适用版本**：`1.0.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/IroncladBoosterPackMod/%E9%93%81%E7%94%B2%E6%88%98%E5%A3%AB%E6%89%A9%E5%B1%95%E5%8C%85%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E6%9C%AC%E5%9C%B0%E5%8C%96-%E7%8E%84%E7%BE%BD/amethyst.ai.patch.ironcladboosterpackmod.patch-1798644289098-be7c39c6.jar)
+
+---
+
 ## KimMoca
 
 ### 金莫卡汉化
