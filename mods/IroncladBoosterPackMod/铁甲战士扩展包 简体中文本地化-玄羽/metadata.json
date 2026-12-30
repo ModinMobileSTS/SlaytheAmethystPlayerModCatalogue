@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "铁甲战士扩展包 简体中文本地化",
+  "description": "为 The Ironclad Booster Pack 补充简体中文（zhs）本地化资源：在 ironcladboosterpackmod/localization/zhs/ 下提供 8 个字符串 JSON（卡牌、能力、遗物、事件、角色、充能球、药水、UI）与关键词 JSON，覆盖 10 张卡牌与 6 个能力的名称与描述。术语对照游戏内置简中词典（格挡/易伤/消耗/力量/敏捷/晕眩/不能被打出）。父模组会按当前游戏语言自动加载该目录，无需字节码补丁。",
+  "version": "0.1.1",
+  "author": {
+    "name": "玄羽",
+    "email": "2536729131@qq.com"
+  },
+  "target": {
+    "modId": "IroncladBoosterPackMod",
+    "workshopId": "2995632476",
+    "versions": [
+      "1.0.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.ironcladboosterpackmod.patch-1798644289098-be7c39c6.jar"
+}
