@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "黑店战斗选择界面卡死修复",
+  "description": "修复黑店模组商人战斗（第20次点击买不起的商品触发）中使用攻击/技能/能力/无色药水、他山之石/发现等选牌界面，以及指定丢弃/指定消耗等手牌选择界面时游戏卡死的问题。根因：ShopkeeperFight.start() 将 AbstractDungeon.previousScreen 设为非 null 的 CurrentScreen.NONE，导致原版关闭界面流程不再复位 isScreenUp，战斗中的动作队列与玩家输入被永久跳过。补丁在 start() 成功后把该哨兵值归一化为 null。",
+  "version": "1.0.0",
+  "author": {
+    "name": "yuyefengyang",
+    "email": "2997994540@qq.com"
+  },
+  "target": {
+    "modId": "blackshop",
+    "workshopId": "3843924632",
+    "versions": [
+      "1.2.5"
+    ]
+  },
+  "jar": "amethyst.ai.patch.blackshop.patch-1798612005228-b31b42f2.jar"
+}
