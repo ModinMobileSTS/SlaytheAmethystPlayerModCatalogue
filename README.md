@@ -1469,6 +1469,15 @@ JesterMod 的简体中文汉化。修正卡牌与遗物文本渲染：小丑专�
 
 ## loadout
 
+### Loadout 右上角大按钮
+
+将 Loadout 模组游戏内左侧边缘的竖向标签按钮改为右上角（顶栏图标下方）中等大小方形按钮：替换为更大的方形触控判定框（116 基准像素，可视 96），停靠位置改到右上角、隐藏时滑出屏幕右缘，物品栏仍在左侧展开；用程序生成的圆角方形底图与原有箭头重新绘制按钮（保留循环彩色描边、悬停放大，支持左右键点击）。
+
+- **补丁版本**：`0.1.0`
+- **作者**：Nibbles
+- **适用版本**：`1.2.4`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/loadout/Loadout%20%E5%8F%B3%E4%B8%8A%E8%A7%92%E5%A4%A7%E6%8C%89%E9%92%AE-Nibbles/amethyst.ai.patch.loadout.patch-1798823684351-2a85ab00.jar)
+
 ### Loadout模组卡牌打补丁修复
 
 修复 Loadout 对 mod 卡牌动态打补丁时异常被吞、日志刷出数千条 Error patching 的问题：前缀接管 CardClassPatcher\.run，构造器/upgrade/头像三步各自容错；upgrade 与 getPortraitImage 改为沿继承链查找（不再只用 getDeclaredMethod）；头像插入改为空值安全；真实异常带堆栈输出并打印每批统计。
