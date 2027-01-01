@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "Loadout 右上角大按钮",
+  "description": "将 Loadout 模组游戏内左侧边缘的竖向标签按钮改为右上角（顶栏图标下方）中等大小方形按钮：替换为更大的方形触控判定框（116 基准像素，可视 96），停靠位置改到右上角、隐藏时滑出屏幕右缘，物品栏仍在左侧展开；用程序生成的圆角方形底图与原有箭头重新绘制按钮（保留循环彩色描边、悬停放大，支持左右键点击）。",
+  "version": "0.1.0",
+  "author": {
+    "name": "Nibbles",
+    "email": "g3171241@gmail.com"
+  },
+  "target": {
+    "modId": "loadout",
+    "versions": [
+      "1.2.4"
+    ]
+  },
+  "jar": "amethyst.ai.patch.loadout.patch-1798823684351-2a85ab00.jar"
+}
