@@ -311,6 +311,19 @@
 
 ---
 
+## Mittens
+
+### Mittens关键词悬浮提示
+
+修复 Mittens Mod 中“激光笔、挤奶、黑猫、牛奶、毛线球”五个术语未在卡牌说明框显示悬浮说明的问题：注册中文关键词（原模组只注册了英文关键词），并在非中文语言下把英文卡牌描述中的多词关键词改为不换行空格，使其能像原版防御一样高亮并显示悬浮说明。
+
+- **补丁版本**：`0.1.0`
+- **作者**：啊啊啊
+- **适用版本**：`0.1`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/Mittens/Mittens%E5%85%B3%E9%94%AE%E8%AF%8D%E6%82%AC%E6%B5%AE%E6%8F%90%E7%A4%BA-%E5%95%8A%E5%95%8A%E5%95%8A/amethyst.ai.patch.mittens.patch-1798807378019-7437fb80.jar)
+
+---
+
 ## MonsterToElite
 
 ### 精英带火化
