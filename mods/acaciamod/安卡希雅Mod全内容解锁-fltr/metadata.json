@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "安卡希雅Mod全内容解锁",
+  "description": "解锁安卡希雅Mod的全部条件解锁内容：启动时把婚纱/泳装/地雷装三套衣柜服装的解锁标记写入 Mod 配置，并把全部 30 张卡的签名卡面在 SignatureLib 中解锁并启用，由此同时解锁 12 张卡的 Extreme 变体与全部 30 个签名挑战（批量解锁不弹成就提示）。",
+  "version": "1.0.1",
+  "author": {
+    "name": "fltr",
+    "email": "111@qq.com"
+  },
+  "target": {
+    "modId": "acaciamod",
+    "workshopId": "3719841067",
+    "versions": [
+      "0.9.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.acaciamod.patch-1798801353227-dbc6ce59.jar"
+}
