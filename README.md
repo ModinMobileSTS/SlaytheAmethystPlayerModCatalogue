@@ -777,6 +777,19 @@ The Noh Dancer（Kokoro）模组自带 zhs 翻译不完整，仍有英文残留�
 
 ---
 
+## acaciamod
+
+### 安卡希雅Mod全内容解锁
+
+解锁安卡希雅Mod的全部条件解锁内容：启动时把婚纱/泳装/地雷装三套衣柜服装的解锁标记写入 Mod 配置，并把全部 30 张卡的签名卡面在 SignatureLib 中解锁并启用，由此同时解锁 12 张卡的 Extreme 变体与全部 30 个签名挑战（批量解锁不弹成就提示）。
+
+- **补丁版本**：`1.0.1`
+- **作者**：fltr
+- **适用版本**：`0.9.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/acaciamod/%E5%AE%89%E5%8D%A1%E5%B8%8C%E9%9B%85Mod%E5%85%A8%E5%86%85%E5%AE%B9%E8%A7%A3%E9%94%81-fltr/amethyst.ai.patch.acaciamod.patch-1798801353227-dbc6ce59.jar)
+
+---
+
 ## allcardsupgraded
 
 ### 开局遗物自选与三蛋修复
