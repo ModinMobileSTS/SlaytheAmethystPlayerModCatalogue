@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "移动摇杆控制",
+  "description": "为移动端做了个临时摇杆\n：可能会弃用：",
+  "version": "0.2.2",
+  "author": {
+    "name": "yanx",
+    "email": "yaninme@163.com"
+  },
+  "target": {
+    "modId": "spiresurvivors",
+    "workshopId": "3864216763",
+    "versions": [
+      "0.4.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.spiresurvivors.patch-1798817898030-a3461688.jar"
+}
