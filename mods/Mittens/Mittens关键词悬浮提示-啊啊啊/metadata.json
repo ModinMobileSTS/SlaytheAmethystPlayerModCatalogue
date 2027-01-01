@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Mittens关键词悬浮提示",
+  "description": "修复 Mittens Mod 中“激光笔、挤奶、黑猫、牛奶、毛线球”五个术语未在卡牌说明框显示悬浮说明的问题：注册中文关键词（原模组只注册了英文关键词），并在非中文语言下把英文卡牌描述中的多词关键词改为不换行空格，使其能像原版防御一样高亮并显示悬浮说明。",
+  "version": "0.1.0",
+  "author": {
+    "name": "啊啊啊",
+    "email": "admin@example.com"
+  },
+  "target": {
+    "modId": "Mittens",
+    "workshopId": "3367459929",
+    "versions": [
+      "0.1"
+    ]
+  },
+  "jar": "amethyst.ai.patch.mittens.patch-1798807378019-7437fb80.jar"
+}
