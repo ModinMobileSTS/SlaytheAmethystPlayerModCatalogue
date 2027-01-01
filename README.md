@@ -591,6 +591,19 @@ Replay The Spire 自带中文已基本完整，本补丁补齐仍显示英文的
 
 ---
 
+## ShionUnlock
+
+### Shion地图Boss框空指针修复
+
+修复 VUPShionMod\(ShionMod\) 自定义地图补丁 VUPShionMod\.ui\.Map\.ShionDungeonMap$BossHBPatch\.Insert 在 DungeonMap\.update 中的空指针崩溃：当 Mod 依赖的反射字段 DungeonMap\.mapOffsetY 不可读或 bossHb 为空时，临时让该补丁的触发条件不成立，从而跳过这段危险逻辑，其余 Shion 自定义地图绘制照常工作。
+
+- **补丁版本**：`0.1.1`
+- **作者**：十七
+- **适用版本**：`1.0.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/ShionUnlock/Shion%E5%9C%B0%E5%9B%BEBoss%E6%A1%86%E7%A9%BA%E6%8C%87%E9%92%88%E4%BF%AE%E5%A4%8D-%E5%8D%81%E4%B8%83/amethyst.ai.patch.shionunlock.patch-1798834149617-50ed728b.jar)
+
+---
+
 ## Snowpunk
 
 ### 雪人列车长汉化修正
