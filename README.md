@@ -1890,6 +1890,21 @@ Shadowverse Mod 仅提供英文/日文文本，中文环境下全部回退为英
 
 ---
 
+## spiresurvivors
+
+### 移动摇杆控制
+
+为移动端做了个临时摇杆
+
+：可能会弃用：
+
+- **补丁版本**：`0.2.2`
+- **作者**：yanx
+- **适用版本**：`0.4.0`
+- **下载**：[下载](https://raw.githubusercontent.com/ModinMobileSTS/SlaytheAmethystPlayerModCatalogue/main/mods/spiresurvivors/%E7%A7%BB%E5%8A%A8%E6%91%87%E6%9D%86%E6%8E%A7%E5%88%B6-yanx/amethyst.ai.patch.spiresurvivors.patch-1798817898030-a3461688.jar)
+
+---
+
 ## sts\-metrics
 
 ### 紫音模组兼容
