@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "Shion地图Boss框空指针修复",
+  "description": "修复 VUPShionMod(ShionMod) 自定义地图补丁 VUPShionMod.ui.Map.ShionDungeonMap$BossHBPatch.Insert 在 DungeonMap.update 中的空指针崩溃：当 Mod 依赖的反射字段 DungeonMap.mapOffsetY 不可读或 bossHb 为空时，临时让该补丁的触发条件不成立，从而跳过这段危险逻辑，其余 Shion 自定义地图绘制照常工作。",
+  "version": "0.1.1",
+  "author": {
+    "name": "十七",
+    "email": "19098710182@163.com"
+  },
+  "target": {
+    "modId": "ShionUnlock",
+    "workshopId": "3242631435",
+    "versions": [
+      "1.0.0"
+    ]
+  },
+  "jar": "amethyst.ai.patch.shionunlock.patch-1798834149617-50ed728b.jar"
+}
